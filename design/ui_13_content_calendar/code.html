@@ -1,0 +1,1619 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Calendar — SOCIALYX</title>
+  <meta name="description" content="Plan your social media content, manage publishing schedules, and keep every channel organized in SOCIALYX.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-deep-navy/40 lg:hidden"></div>
+
+  <!-- =====================================================================
+       LEFT SIDEBAR NAVIGATION (Shared App Shell)
+       ===================================================================== -->
+  <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 lg:static lg:z-auto w-[248px] bg-surface-card border-r border-outline flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-state-change">
+    <div class="flex flex-col flex-1 min-h-0">
+      <div class="h-16 px-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <a href="/dashboard" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-sidebar-text data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight truncate">SOCIALYX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex w-8 h-8 items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-sm border-b border-outline">
+        <div class="w-full p-gutter-xs rounded border border-outline bg-surface flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col text-left min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Marketing</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Marketing Agency</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">OVERVIEW</span>
+          <a href="/dashboard" title="Dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">CONTENT</span>
+          <a href="/brands" title="Brand Hub" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">work</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Brand Hub</span>
+          </a>
+          <a href="/trends" title="Trend Discovery" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">trending_up</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Trend Discovery</span>
+          </a>
+          <a href="/content-ideas" title="Content Ideas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lightbulb</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Ideas</span>
+          </a>
+          <a href="/content-studio" title="Content Studio" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Studio</span>
+          </a>
+          <a href="/media" title="Media Library" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">photo_library</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Media Library</span>
+          </a>
+          <a href="/calendar" aria-current="page" title="Content Calendar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-blue text-primary">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Calendar</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">PUBLISHING</span>
+          <a href="/social-accounts" title="Social Accounts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">share</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Social Accounts</span>
+          </a>
+          <a href="/publishing" title="Publishing Center" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">send</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Publishing Center</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">INSIGHTS</span>
+          <a href="/analytics" title="Analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Analytics</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">WORKSPACE</span>
+          <a href="/notifications" title="Notifications" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Notifications</span>
+          </a>
+          <a href="/team" title="Team Management" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Team Management</span>
+          </a>
+          <a href="/settings/workspace" title="Workspace Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Workspace Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-gutter-sm border-t border-outline shrink-0">
+      <div class="p-gutter-xs rounded hover:bg-surface flex items-center justify-between gap-gutter-sm">
+        <a href="/profile" title="Profile &amp; Account Settings" class="flex items-center gap-gutter-sm min-w-0 flex-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-8 h-8 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Owner</span>
+          </div>
+        </a>
+        <a data-sidebar-text href="/login" aria-label="Sign out" class="w-8 h-8 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL
+       ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-card border-b border-outline px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded border border-outline text-deep-navy hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+          <a href="/dashboard" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hover:text-deep-navy hidden sm:inline">Workspace</a>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hidden sm:inline">/</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Content Calendar</span>
+        </nav>
+      </div>
+
+      <div class="hidden md:block flex-1 max-w-md min-w-0">
+        <div class="relative">
+          <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search-input" type="search" placeholder="Search scheduled posts, brands, or platforms..." class="w-full rounded border border-outline bg-surface pl-10 pr-gutter-md py-gutter-xs h-10 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="/help" aria-label="Help" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        </a>
+        <a href="/notifications" aria-label="Notifications" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy relative">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-primary absolute top-2.5 right-2.5" aria-hidden="true"></span>
+        </a>
+        <a href="/profile" aria-label="Profile and account settings" class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- 1. PAGE HEADER -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">Content Calendar</h1>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-light-blue px-gutter-sm py-1 text-primary">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+              <span id="header-timezone-badge" data-design-text-token="label-sm" class="font-label text-label-sm">America/Los_Angeles (PST)</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Plan your social media content, manage publishing schedules, and keep every channel organized.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button id="header-today-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">today</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Today</span>
+          </button>
+
+          <button id="header-schedule-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">event_available</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Schedule Post</span>
+          </button>
+
+          <a href="/content-studio" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Create Content</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. CALENDAR OVERVIEW KPI CARDS -->
+      <section aria-label="Calendar overview" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Scheduled Posts</span>
+            <span id="stat-scheduled" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Ready for publishing</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Drafts</span>
+            <span id="stat-drafts" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Content awaiting planning</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-surface-secondary text-deep-navy inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_note</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Published</span>
+            <span id="stat-published" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Successfully published</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-success-soft text-success inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Needs Attention</span>
+            <span id="stat-attention" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Failed, blocked, or incomplete</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-error-soft text-error inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- 3. CALENDAR TOOLBAR -->
+      <section aria-label="Calendar controls and filters" class="bg-surface-card border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Top Row: Period Navigation, View Switcher, Panel Toggle -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <!-- Date Navigation -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="inline-flex items-center rounded border border-outline bg-surface p-0.5">
+              <button id="prev-period-btn" type="button" aria-label="Previous period" class="w-10 h-10 rounded inline-flex items-center justify-center text-deep-navy hover:bg-surface-card">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <button id="next-period-btn" type="button" aria-label="Next period" class="w-10 h-10 rounded inline-flex items-center justify-center text-deep-navy hover:bg-surface-card">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+            <h2 id="current-period-label" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy px-1">December 2026</h2>
+            <button id="toolbar-today-btn" type="button" class="min-h-[40px] px-gutter-sm rounded border border-outline bg-surface text-deep-navy hover:bg-surface-card whitespace-nowrap shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Today</span>
+            </button>
+          </div>
+
+          <!-- View Switcher + Search + Panel Toggle -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div role="tablist" aria-label="Calendar view" class="inline-flex p-1 rounded-lg bg-surface border border-outline">
+              <button type="button" role="tab" aria-selected="true" data-view-tab="month" class="min-h-[40px] px-gutter-md rounded text-label-md font-label bg-surface-card text-deep-navy shadow-sm whitespace-nowrap shrink-0">
+                Month
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-view-tab="week" class="min-h-[40px] px-gutter-md rounded text-label-md font-label text-on-surface-secondary hover:text-deep-navy whitespace-nowrap shrink-0">
+                Week
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-view-tab="day" class="min-h-[40px] px-gutter-md rounded text-label-md font-label text-on-surface-secondary hover:text-deep-navy whitespace-nowrap shrink-0">
+                Day
+              </button>
+            </div>
+
+            <button id="toggle-planning-panel-btn" type="button" aria-expanded="true" class="hidden xl:inline-flex min-h-[40px] px-gutter-sm rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface items-center gap-1.5 whitespace-nowrap shrink-0">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">side_navigation</span>
+              <span id="toggle-panel-label" data-design-text-token="label-sm" class="font-label text-label-sm">Hide Panel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Filters & Search -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm pt-gutter-sm border-t border-outline">
+          <div class="relative min-w-0">
+            <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="calendar-search-input" type="search" placeholder="Search scheduled content..." class="w-full min-h-[40px] rounded border border-outline bg-surface pl-10 pr-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+          </div>
+
+          <select id="filter-platform" aria-label="Filter by platform" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="all">All Platforms</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="LinkedIn">LinkedIn</option>
+          </select>
+
+          <select id="filter-brand" aria-label="Filter by brand" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="all">All Brands</option>
+            <option value="Acme Cloud">Acme Cloud</option>
+            <option value="Velnix Studio">Velnix Studio</option>
+            <option value="Nova Retail">Nova Retail</option>
+          </select>
+
+          <select id="filter-status" aria-label="Filter by status" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="all">All Statuses</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="Draft">Draft</option>
+            <option value="Publishing">Publishing</option>
+            <option value="Published">Published</option>
+            <option value="Failed">Failed</option>
+            <option value="Needs Attention">Needs Attention</option>
+          </select>
+
+          <select id="filter-type" aria-label="Filter by content type" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="all">All Content Types</option>
+            <option value="Carousel">Carousel</option>
+            <option value="Single Image">Single Image</option>
+            <option value="Video / Reel">Video / Reel</option>
+            <option value="Text Post">Text Post</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- 4. MAIN WORKSPACE: CALENDAR + COLLAPSIBLE RIGHT PLANNING PANEL -->
+      <div class="flex flex-col xl:flex-row items-start gap-gutter-lg">
+
+        <!-- Calendar Canvas Container -->
+        <div class="flex-1 min-w-0 w-full flex flex-col gap-gutter-md">
+
+          <!-- MONTH VIEW -->
+          <section id="month-view-section" aria-label="Monthly content calendar" class="bg-surface-card border border-outline rounded-xl overflow-hidden">
+            <!-- Weekday Headers -->
+            <div class="grid grid-cols-7 border-b border-outline bg-surface">
+              <div class="py-2.5 px-2 text-center font-label text-label-sm text-on-surface-secondary">Mon</div>
+              <div class="py-2.5 px-2 text-center font-label text-label-sm text-on-surface-secondary">Tue</div>
+              <div class="py-2.5 px-2 text-center font-label text-label-sm text-on-surface-secondary">Wed</div>
+              <div class="py-2.5 px-2 text-center font-label text-label-sm text-on-surface-secondary">Thu</div>
+              <div class="py-2.5 px-2 text-center font-label text-label-sm text-on-surface-secondary">Fri</div>
+              <div class="py-2.5 px-2 text-center font-label text-label-sm text-on-surface-secondary">Sat</div>
+              <div class="py-2.5 px-2 text-center font-label text-label-sm text-on-surface-secondary">Sun</div>
+            </div>
+
+            <!-- Month Grid Cells -->
+            <div id="month-grid" class="grid grid-cols-7 divide-x divide-y divide-outline">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- Mobile Selected Day Agenda (shown on small screens below Month grid) -->
+          <section id="mobile-day-agenda" aria-label="Selected day agenda" class="md:hidden bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="mobile-agenda-date" data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Friday, Dec 18</h3>
+              <button id="mobile-agenda-add-btn" type="button" class="min-h-[40px] px-3 rounded bg-light-blue text-primary font-label text-label-sm whitespace-nowrap shrink-0">+ Schedule</button>
+            </div>
+            <div id="mobile-agenda-list" class="flex flex-col gap-gutter-xs"></div>
+          </section>
+
+          <!-- WEEK VIEW -->
+          <section id="week-view-section" hidden aria-label="Weekly content calendar" class="bg-surface-card border border-outline rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <div id="week-grid-container" class="min-w-[840px]">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </section>
+
+          <!-- DAY VIEW -->
+          <section id="day-view-section" hidden aria-label="Daily content schedule" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline">
+              <div class="flex items-center gap-gutter-sm">
+                <h3 id="day-view-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Friday, December 18, 2026</h3>
+                <span id="day-view-count" class="rounded-full bg-light-blue text-primary px-2.5 py-0.5 font-label text-label-sm">2 items</span>
+              </div>
+              <button id="day-view-add-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Schedule for This Day</span>
+              </button>
+            </div>
+            <div id="day-timeline-list" class="flex flex-col gap-gutter-sm">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- EMPTY CALENDAR STATE (when filters return 0 results) -->
+          <section id="calendar-empty-state" hidden class="bg-surface-card border border-outline rounded-xl p-gutter-xl text-center flex flex-col items-center justify-center gap-gutter-md">
+            <span class="w-14 h-14 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">event_busy</span>
+            </span>
+            <div class="flex flex-col gap-1 max-w-md">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Your content calendar is waiting for a plan.</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                No scheduled items match your current filters. Reset filters or start creating new social content.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+              <button id="reset-calendar-filters-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface whitespace-nowrap shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Reset Filters</span>
+              </button>
+              <a href="/content-studio" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Create Content</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT-SIDE PLANNING PANEL (Desktop Collapsible) -->
+        <aside id="right-planning-panel" aria-label="Planning assistant panel" class="w-full xl:w-[320px] shrink-0 flex flex-col gap-gutter-md">
+
+          <!-- Section A: Upcoming Posts -->
+          <section class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Upcoming Posts</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Next 5</span>
+            </div>
+            <div id="upcoming-posts-list" class="flex flex-col gap-gutter-xs">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- Section B: Publishing Activity -->
+          <section class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Publishing Activity</h3>
+              <a href="/publishing" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">View all</a>
+            </div>
+            <div id="publishing-activity-list" class="flex flex-col gap-gutter-xs">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- Section C: Planning Suggestions -->
+          <section class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Planning Suggestions</h3>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">tips_and_updates</span>
+            </div>
+            <div id="planning-suggestions-list" class="flex flex-col gap-gutter-xs">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+        </aside>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       CONTENT DETAIL DRAWER
+       ===================================================================== -->
+  <div id="detail-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex justify-end">
+    <aside id="content-detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-post-title" class="w-full max-w-lg bg-surface-card border-l border-outline h-full flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="drawer-platform-badge" class="inline-flex items-center rounded bg-light-blue px-2 py-0.5 font-label text-label-sm text-primary">LinkedIn</span>
+            <span id="drawer-status-badge" class="inline-flex items-center rounded px-2 py-0.5 font-label text-label-sm bg-light-blue text-primary">Scheduled</span>
+          </div>
+          <h2 id="drawer-post-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy truncate mt-1">Post Title</h2>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close content detail" class="w-10 h-10 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface hover:text-deep-navy shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Content Preview -->
+        <div class="rounded-xl border border-outline bg-surface overflow-hidden flex flex-col">
+          <div id="drawer-media-preview" class="aspect-[16/9] bg-light-blue border-b border-outline overflow-hidden"></div>
+          <div class="p-gutter-md flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span id="drawer-brand-label" data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Acme Cloud</span>
+              <span id="drawer-type-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Carousel</span>
+            </div>
+            <p id="drawer-copy-preview" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface"></p>
+          </div>
+        </div>
+
+        <!-- Scheduling Info -->
+        <div class="rounded-xl border border-outline bg-surface p-gutter-md flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Schedule &amp; Version</h3>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Scheduled Date</span>
+              <span id="drawer-sched-date" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Dec 18, 2026</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Scheduled Time</span>
+              <span id="drawer-sched-time" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">10:30 AM</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Time Zone</span>
+              <span id="drawer-sched-tz" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">America/Los_Angeles</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Locked Version</span>
+              <span id="drawer-sched-version" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">v2 (Approved)</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary pt-1 border-t border-outline">
+            This schedule references a locked content version. Subsequent edits in Content Studio will not alter this scheduled post unless you update the schedule.
+          </p>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a id="drawer-edit-link" href="/content-studio/draft-101" class="min-h-[40px] px-gutter-sm rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">View / Edit Content</span>
+          </a>
+          <button id="drawer-reschedule-btn" type="button" class="min-h-[40px] px-gutter-sm rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Change Schedule</span>
+          </button>
+          <button id="drawer-duplicate-btn" type="button" class="min-h-[40px] px-gutter-sm rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Duplicate</span>
+          </button>
+          <button id="drawer-publish-now-btn" type="button" class="min-h-[40px] px-gutter-sm rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">send</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Publish Now</span>
+          </button>
+        </div>
+
+        <!-- Publishing History -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Publishing History</span>
+          <div id="drawer-history-list" class="flex flex-col gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="px-gutter-lg py-gutter-md border-t border-outline bg-surface flex items-center justify-between gap-gutter-sm shrink-0">
+        <button id="drawer-remove-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-error/30 bg-error-soft text-error hover:bg-error hover:text-on-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_busy</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Remove from Schedule</span>
+        </button>
+        <button id="drawer-done-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Close</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       SCHEDULE CONTENT MODAL
+       ===================================================================== -->
+  <div id="schedule-modal" hidden role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-deep-navy/50">
+    <div class="bg-surface-card border border-outline rounded-xl w-full max-w-lg max-h-[921px] flex flex-col overflow-hidden shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+        <div>
+          <h2 id="schedule-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Schedule Content</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Lock a content version and publishing time for your social channel.</p>
+        </div>
+        <button id="close-schedule-modal-btn" type="button" aria-label="Close schedule modal" class="w-10 h-10 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="schedule-form" class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-md">
+        <div id="schedule-error-banner" hidden class="p-gutter-sm rounded-lg bg-error-soft border border-error/30 text-error">
+          <span id="schedule-error-text" data-design-text-token="label-sm" class="font-label text-label-sm"></span>
+        </div>
+
+        <div id="schedule-conflict-banner" hidden class="p-gutter-sm rounded-lg bg-warning-soft border border-warning/30 text-warning">
+          <span id="schedule-conflict-text" data-design-text-token="label-sm" class="font-label text-label-sm"></span>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="sched-content-select" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Select Content Draft</label>
+          <select id="sched-content-select" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="Q4 AI Analytics Launch — Carousel">Q4 AI Analytics Launch — Carousel (v2)</option>
+            <option value="Design Token Workflow Walkthrough">Design Token Workflow Walkthrough (v1)</option>
+            <option value="Customer Retention Playbook">Customer Retention Playbook (v3)</option>
+            <option value="Weekly Industry Trend Digest">Weekly Industry Trend Digest (v1)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <label for="sched-brand-select" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Brand</label>
+            <select id="sched-brand-select" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+              <option value="Acme Cloud">Acme Cloud</option>
+              <option value="Velnix Studio">Velnix Studio</option>
+              <option value="Nova Retail">Nova Retail</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="sched-platform-select" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Social Platform</label>
+            <select id="sched-platform-select" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+              <option value="LinkedIn">LinkedIn (@acme-cloud)</option>
+              <option value="Instagram">Instagram (@velnix.studio)</option>
+              <option value="Facebook">Facebook (Nova Retail Page)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <label for="sched-date-input" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Publishing Date</label>
+            <input id="sched-date-input" type="date" value="2026-12-21" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="sched-time-input" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Publishing Time</label>
+            <input id="sched-time-input" type="time" value="10:30" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="sched-tz-select" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Time Zone (IANA)</label>
+          <select id="sched-tz-select" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="America/Los_Angeles">America/Los_Angeles (PST, UTC-8)</option>
+            <option value="America/New_York">America/New_York (EST, UTC-5)</option>
+            <option value="Europe/London">Europe/London (GMT, UTC+0)</option>
+            <option value="UTC">UTC (Coordinated Universal Time)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="sched-note-input" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Internal Note (Optional)</label>
+          <input id="sched-note-input" type="text" placeholder="e.g. Coordinate with product announcement email" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+        </div>
+
+        <div class="pt-gutter-sm border-t border-outline flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-schedule-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
+          </button>
+          <button type="submit" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Confirm Schedule</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 max-w-sm bg-deep-navy text-on-dark-surface px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-secondary-blue" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Schedule updated</span>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar Mobile & Collapse
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+        });
+      }
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-[72px]');
+          sidebar.classList.toggle('w-[248px]', !isCollapsed);
+          sidebar.querySelectorAll('[data-sidebar-text]').forEach((el) => {
+            el.hidden = isCollapsed;
+          });
+        });
+      }
+
+      // Inline SVG Thumbnail Generator
+      function getThumbSVG(kind) {
+        if (kind === 'video') {
+          return `<svg viewBox="0 0 160 90" class="w-full h-full object-cover" aria-hidden="true">
+            <rect width="160" height="90" fill="#102A56"/>
+            <circle cx="80" cy="45" r="18" fill="#155EEF"/>
+            <polygon points="75,38 89,45 75,52" fill="#FFFFFF"/>
+          </svg>`;
+        }
+        if (kind === 'carousel') {
+          return `<svg viewBox="0 0 160 90" class="w-full h-full object-cover" aria-hidden="true">
+            <rect width="160" height="90" fill="#EFF6FF"/>
+            <rect x="20" y="14" width="76" height="62" rx="6" fill="#FFFFFF" stroke="#E5EAF2"/>
+            <rect x="30" y="26" width="42" height="8" rx="3" fill="#102A56"/>
+            <rect x="30" y="40" width="54" height="6" rx="3" fill="#627188"/>
+            <rect x="30" y="54" width="36" height="12" rx="4" fill="#155EEF"/>
+            <rect x="104" y="20" width="38" height="50" rx="6" fill="#102A56"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 160 90" class="w-full h-full object-cover" aria-hidden="true">
+          <rect width="160" height="90" fill="#F7F9FC"/>
+          <rect x="16" y="16" width="128" height="58" rx="8" fill="#FFFFFF" stroke="#E5EAF2"/>
+          <rect x="28" y="28" width="64" height="8" rx="3" fill="#155EEF"/>
+          <rect x="28" y="42" width="96" height="6" rx="3" fill="#627188"/>
+          <rect x="28" y="54" width="72" height="6" rx="3" fill="#E5EAF2"/>
+        </svg>`;
+      }
+
+      // Status Style Helpers (Never color alone — always readable label)
+      function getStatusBadgeClass(status) {
+        switch (status) {
+          case 'Scheduled': return 'bg-light-blue text-primary';
+          case 'Published': return 'bg-success-soft text-success';
+          case 'Publishing': return 'bg-info-soft text-info';
+          case 'Failed':
+          case 'Needs Attention': return 'bg-error-soft text-error';
+          case 'Draft':
+          default: return 'bg-surface-secondary text-deep-navy';
+        }
+      }
+
+      function getPlatformIcon(platform) {
+        if (platform === 'Instagram') return 'photo_camera';
+        if (platform === 'Facebook') return 'public';
+        return 'work';
+      }
+
+      // Workspace Calendar Items (December 2026, Today = 2026-12-18)
+      const TODAY_ISO = '2026-12-18';
+      let calendarPosts = [
+        {
+          id: 'cal-1',
+          date: '2026-12-14',
+          time: '09:30',
+          timeLabel: '9:30 AM',
+          title: 'Q4 Analytics Benchmarks',
+          platform: 'LinkedIn',
+          brand: 'Acme Cloud',
+          type: 'Carousel',
+          status: 'Published',
+          version: 'v2 (Locked)',
+          thumb: 'carousel',
+          copy: 'How B2B marketing teams cut reporting overhead by 40% using automated social attribution.',
+          history: ['Published to LinkedIn (@acme-cloud) at 9:30 AM PST', 'Job dispatched via Celery worker']
+        },
+        {
+          id: 'cal-2',
+          date: '2026-12-15',
+          time: '14:00',
+          timeLabel: '2:00 PM',
+          title: 'Design System Token Reel',
+          platform: 'Instagram',
+          brand: 'Velnix Studio',
+          type: 'Video / Reel',
+          status: 'Published',
+          version: 'v1 (Locked)',
+          thumb: 'video',
+          copy: 'Behind the scenes of building a scalable white-and-electric-blue UI system.',
+          history: ['Published to Instagram (@velnix.studio) at 2:00 PM PST']
+        },
+        {
+          id: 'cal-3',
+          date: '2026-12-16',
+          time: '11:00',
+          timeLabel: '11:00 AM',
+          title: 'Winter Retail Lookbook',
+          platform: 'Facebook',
+          brand: 'Nova Retail',
+          type: 'Single Image',
+          status: 'Failed',
+          version: 'v2 (Locked)',
+          thumb: 'card',
+          copy: 'Explore our curated winter collection with sustainable packaging.',
+          history: ['Failed: Facebook OAuth token expired — reconnect account in Social Accounts']
+        },
+        {
+          id: 'cal-4',
+          date: '2026-12-18',
+          time: '10:30',
+          timeLabel: '10:30 AM',
+          title: 'Product Launch Announcement',
+          platform: 'LinkedIn',
+          brand: 'Acme Cloud',
+          type: 'Carousel',
+          status: 'Scheduled',
+          version: 'v3 (Locked)',
+          thumb: 'carousel',
+          copy: 'Introducing real-time AI trend intelligence directly inside your publishing workflow.',
+          history: ['Scheduled for Dec 18, 2026 at 10:30 AM PST']
+        },
+        {
+          id: 'cal-5',
+          date: '2026-12-18',
+          time: '15:15',
+          timeLabel: '3:15 PM',
+          title: 'Weekly Agency Spotlight',
+          platform: 'Instagram',
+          brand: 'Velnix Studio',
+          type: 'Video / Reel',
+          status: 'Draft',
+          version: 'v1 (Draft)',
+          thumb: 'video',
+          copy: 'Three workflow habits our top creative teams rely on every Friday.',
+          history: ['Saved as draft in Content Studio']
+        },
+        {
+          id: 'cal-6',
+          date: '2026-12-19',
+          time: '12:00',
+          timeLabel: '12:00 PM',
+          title: 'Weekend Flash Offer',
+          platform: 'Facebook',
+          brand: 'Nova Retail',
+          type: 'Single Image',
+          status: 'Scheduled',
+          version: 'v1 (Locked)',
+          thumb: 'card',
+          copy: '48-hour member preview for our winter essentials.',
+          history: ['Scheduled for Dec 19, 2026 at 12:00 PM PST']
+        },
+        {
+          id: 'cal-7',
+          date: '2026-12-21',
+          time: '09:00',
+          timeLabel: '9:00 AM',
+          title: 'AI Content Studio Tips',
+          platform: 'LinkedIn',
+          brand: 'Acme Cloud',
+          type: 'Text Post',
+          status: 'Scheduled',
+          version: 'v2 (Locked)',
+          thumb: 'card',
+          copy: 'Five prompts to turn industry trends into high-converting LinkedIn posts.',
+          history: ['Scheduled for Dec 21, 2026 at 9:00 AM PST']
+        },
+        {
+          id: 'cal-8',
+          date: '2026-12-22',
+          time: '16:30',
+          timeLabel: '4:30 PM',
+          title: 'Brand Voice Checklist',
+          platform: 'Instagram',
+          brand: 'Velnix Studio',
+          type: 'Carousel',
+          status: 'Scheduled',
+          version: 'v2 (Locked)',
+          thumb: 'carousel',
+          copy: 'Keep every channel consistent with a clear brand voice matrix.',
+          history: ['Scheduled for Dec 22, 2026 at 4:30 PM PST']
+        },
+        {
+          id: 'cal-9',
+          date: '2026-12-24',
+          time: '10:00',
+          timeLabel: '10:00 AM',
+          title: 'Holiday Shipping Cutoff',
+          platform: 'Facebook',
+          brand: 'Nova Retail',
+          type: 'Single Image',
+          status: 'Draft',
+          version: 'v1 (Draft)',
+          thumb: 'card',
+          copy: 'Last chance for express delivery before the holidays.',
+          history: ['Saved as draft — awaiting final asset approval']
+        },
+        {
+          id: 'cal-10',
+          date: '2026-12-28',
+          time: '11:30',
+          timeLabel: '11:30 AM',
+          title: '2027 Social Strategy Preview',
+          platform: 'LinkedIn',
+          brand: 'Acme Cloud',
+          type: 'Carousel',
+          status: 'Scheduled',
+          version: 'v1 (Locked)',
+          thumb: 'carousel',
+          copy: 'What high-performing B2B teams are prioritizing in Q1 2027.',
+          history: ['Scheduled for Dec 28, 2026 at 11:30 AM PST']
+        }
+      ];
+
+      let suggestions = [
+        { id: 'sug-1', title: '2 days next week have no scheduled posts', desc: 'Dec 23 and Dec 25 are currently open across all brands.', cta: 'Schedule Post', action: 'schedule' },
+        { id: 'sug-2', title: '2 drafts waiting for scheduling', desc: 'Weekly Agency Spotlight and Holiday Shipping Cutoff need dates.', cta: 'Review Drafts', action: 'filter-draft' },
+        { id: 'sug-3', title: '1 failed post needs attention', desc: 'Winter Retail Lookbook failed due to an expired Facebook token.', cta: 'Inspect Post', action: 'inspect-failed' }
+      ];
+
+      let state = {
+        viewMode: 'month', // month | week | day
+        selectedDate: TODAY_ISO,
+        searchQuery: '',
+        platformFilter: 'all',
+        brandFilter: 'all',
+        statusFilter: 'all',
+        typeFilter: 'all',
+        activeDrawerId: null,
+        editingScheduleId: null,
+        panelVisible: true
+      };
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.hidden = true;
+        }, 3200);
+      }
+
+      function getFilteredPosts() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return calendarPosts.filter((p) => {
+          if (state.platformFilter !== 'all' && p.platform !== state.platformFilter) return false;
+          if (state.brandFilter !== 'all' && p.brand !== state.brandFilter) return false;
+          if (state.statusFilter !== 'all' && p.status !== state.statusFilter) return false;
+          if (state.typeFilter !== 'all' && p.type !== state.typeFilter) return false;
+          if (q) {
+            const hay = `${p.title} ${p.brand} ${p.platform} ${p.copy}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function updateOverviewStats() {
+        document.getElementById('stat-scheduled').textContent = String(calendarPosts.filter((p) => p.status === 'Scheduled').length);
+        document.getElementById('stat-drafts').textContent = String(calendarPosts.filter((p) => p.status === 'Draft').length);
+        document.getElementById('stat-published').textContent = String(calendarPosts.filter((p) => p.status === 'Published').length);
+        document.getElementById('stat-attention').textContent = String(calendarPosts.filter((p) => p.status === 'Failed' || p.status === 'Needs Attention').length);
+      }
+
+      // Render Month Grid (Dec 2026 starts on Tuesday Dec 1, so Monday Nov 30 is first cell; 35 cells Nov 30 - Jan 3)
+      function buildDecember2026Cells() {
+        const cells = [];
+        // Nov 30
+        cells.push({ iso: '2026-11-30', day: 30, inMonth: false });
+        // Dec 1..31
+        for (let d = 1; d <= 31; d++) {
+          const iso = `2026-12-${String(d).padStart(2, '0')}`;
+          cells.push({ iso, day: d, inMonth: true });
+        }
+        // Jan 1..3
+        for (let d = 1; d <= 3; d++) {
+          const iso = `2027-01-${String(d).padStart(2, '0')}`;
+          cells.push({ iso, day: d, inMonth: false });
+        }
+        return cells;
+      }
+
+      function renderMonthView(filtered) {
+        const grid = document.getElementById('month-grid');
+        const cells = buildDecember2026Cells();
+
+        grid.innerHTML = cells.map((cell) => {
+          const items = filtered.filter((p) => p.date === cell.iso).sort((a, b) => a.time.localeCompare(b.time));
+          const isToday = cell.iso === TODAY_ISO;
+          const isSelected = cell.iso === state.selectedDate;
+
+          return `
+            <div data-date-cell="${cell.iso}" class="min-h-[84px] md:min-h-[128px] p-1.5 md:p-2 flex flex-col gap-1 ${cell.inMonth ? 'bg-surface-card' : 'bg-surface/70'} ${isSelected ? 'ring-2 ring-inset ring-primary/40' : ''} hover:bg-surface/60 transition-colors cursor-pointer" ondragover="event.preventDefault()" data-drop-date="${cell.iso}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-7 h-7 rounded-full inline-flex items-center justify-center font-label text-label-sm ${isToday ? 'bg-primary text-on-primary' : cell.inMonth ? 'text-deep-navy' : 'text-on-surface-secondary'}">
+                  ${cell.day}
+                </span>
+                ${items.length > 0 ? `<span class="md:hidden w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>` : ''}
+                <button type="button" data-quick-schedule="${cell.iso}" aria-label="Schedule on ${cell.iso}" class="hidden md:inline-flex w-6 h-6 rounded items-center justify-center text-on-surface-secondary hover:bg-light-blue hover:text-primary opacity-70 hover:opacity-100">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <!-- Desktop/Tablet Event Pills -->
+              <div class="hidden md:flex flex-col gap-1">
+                ${items.slice(0, 2).map((item) => `
+                  <button type="button" draggable="true" data-drag-id="${item.id}" data-open-post="${item.id}" class="w-full text-left p-1.5 rounded border border-outline bg-surface hover:border-primary transition-colors flex flex-col gap-1">
+                    <span class="inline-flex items-center gap-1 font-label text-label-sm text-primary-hover whitespace-nowrap">
+                      <span class="material-symbols-outlined text-label-sm shrink-0" aria-hidden="true">${getPlatformIcon(item.platform)}</span>
+                      <span>${item.timeLabel}</span>
+                    </span>
+                    <span class="font-label text-label-sm text-deep-navy truncate">${item.title}</span>
+                    <span class="self-start rounded px-1.5 py-0.5 font-label text-label-sm ${getStatusBadgeClass(item.status)}">${item.status}</span>
+                  </button>
+                `).join('')}
+                ${items.length > 2 ? `<span class="font-label text-label-sm text-primary px-1">+${items.length - 2} more</span>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Mobile Agenda for selectedDate
+        const agendaList = document.getElementById('mobile-agenda-list');
+        const agendaItems = filtered.filter((p) => p.date === state.selectedDate).sort((a, b) => a.time.localeCompare(b.time));
+        document.getElementById('mobile-agenda-date').textContent = formatReadableDate(state.selectedDate);
+        if (agendaItems.length === 0) {
+          agendaList.innerHTML = `<p class="font-body text-body-sm text-on-surface-secondary py-2">Nothing planned for this day.</p>`;
+        } else {
+          agendaList.innerHTML = agendaItems.map((item) => `
+            <button type="button" data-open-post="${item.id}" class="w-full text-left p-gutter-sm rounded-lg border border-outline bg-surface hover:border-primary flex items-center justify-between gap-2">
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-md text-deep-navy truncate">${item.title}</span>
+                <span class="font-body text-body-sm text-on-surface-secondary">${item.platform} · ${item.timeLabel} · ${item.brand}</span>
+              </div>
+              <span class="rounded px-2 py-0.5 font-label text-label-sm shrink-0 ${getStatusBadgeClass(item.status)}">${item.status}</span>
+            </button>
+          `).join('');
+        }
+      }
+
+      function renderWeekView(filtered) {
+        const container = document.getElementById('week-grid-container');
+        const weekDays = [
+          { iso: '2026-12-14', label: 'Mon 14' },
+          { iso: '2026-12-15', label: 'Tue 15' },
+          { iso: '2026-12-16', label: 'Wed 16' },
+          { iso: '2026-12-17', label: 'Thu 17' },
+          { iso: '2026-12-18', label: 'Fri 18 (Today)' },
+          { iso: '2026-12-19', label: 'Sat 19' },
+          { iso: '2026-12-20', label: 'Sun 20' }
+        ];
+        const hours = ['09:00', '11:00', '14:00', '16:00'];
+
+        let html = `<div class="grid grid-cols-8 border-b border-outline bg-surface">
+          <div class="p-3 font-label text-label-sm text-on-surface-secondary">Time</div>
+          ${weekDays.map((d) => `<div class="p-3 text-center font-label text-label-sm ${d.iso === TODAY_ISO ? 'text-primary bg-light-blue/50' : 'text-deep-navy'}">${d.label}</div>`).join('')}
+        </div>`;
+
+        hours.forEach((hr) => {
+          html += `<div class="grid grid-cols-8 border-b border-outline divide-x divide-outline min-h-[108px]">
+            <div class="p-3 font-label text-label-sm text-on-surface-secondary bg-surface/50">${hr}</div>
+            ${weekDays.map((d) => {
+              const slotItems = filtered.filter((p) => p.date === d.iso && p.time.startsWith(hr.slice(0, 2)));
+              return `<div data-quick-schedule="${d.iso}" class="p-2 flex flex-col gap-1.5 hover:bg-surface/60 cursor-pointer">
+                ${slotItems.map((item) => `
+                  <button type="button" data-open-post="${item.id}" class="w-full text-left p-2 rounded border border-outline bg-surface hover:border-primary flex flex-col gap-1">
+                    <span class="font-label text-label-sm text-deep-navy truncate">${item.title}</span>
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="font-body text-label-sm text-on-surface-secondary">${item.platform}</span>
+                      <span class="rounded px-1.5 py-0.5 font-label text-label-sm ${getStatusBadgeClass(item.status)}">${item.status}</span>
+                    </div>
+                  </button>
+                `).join('')}
+              </div>`;
+            }).join('')}
+          </div>`;
+        });
+
+        container.innerHTML = html;
+      }
+
+      function renderDayView(filtered) {
+        const list = document.getElementById('day-timeline-list');
+        const items = filtered.filter((p) => p.date === state.selectedDate).sort((a, b) => a.time.localeCompare(b.time));
+        document.getElementById('day-view-title').textContent = formatReadableDate(state.selectedDate);
+        document.getElementById('day-view-count').textContent = `${items.length} item${items.length === 1 ? '' : 's'}`;
+
+        if (items.length === 0) {
+          list.innerHTML = `
+            <div class="p-gutter-xl rounded-lg border border-dashed border-outline bg-surface text-center flex flex-col items-center gap-2">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">event_available</span>
+              <h4 class="font-title text-title-md text-deep-navy">Nothing planned for this day.</h4>
+              <p class="font-body text-body-sm text-on-surface-secondary">Create new content or schedule an existing draft for ${formatReadableDate(state.selectedDate)}.</p>
+              <a href="/content-studio" class="mt-2 min-h-[40px] px-gutter-md rounded bg-primary text-on-primary inline-flex items-center font-label text-label-md">Create Content</a>
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = items.map((item) => `
+          <div class="p-gutter-md rounded-lg border border-outline bg-surface hover:border-primary flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md min-w-0">
+              <div class="w-20 shrink-0 flex flex-col">
+                <span class="font-label text-label-md text-deep-navy">${item.timeLabel}</span>
+                <span class="font-body text-body-sm text-on-surface-secondary">${item.platform}</span>
+              </div>
+              <div class="w-20 h-12 rounded border border-outline overflow-hidden shrink-0">
+                ${getThumbSVG(item.thumb)}
+              </div>
+              <div class="flex flex-col min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-open-post="${item.id}" class="font-title text-title-md text-deep-navy hover:text-primary text-left truncate">${item.title}</button>
+                  <span class="rounded px-2 py-0.5 font-label text-label-sm ${getStatusBadgeClass(item.status)}">${item.status}</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-secondary truncate">${item.copy}</p>
+                <span class="font-label text-label-sm text-primary mt-0.5">${item.brand} · ${item.type}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-open-post="${item.id}" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm whitespace-nowrap shrink-0">
+                Inspect
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderPlanningPanel() {
+        // Upcoming Posts
+        const upcoming = calendarPosts
+          .filter((p) => p.status === 'Scheduled' && p.date >= TODAY_ISO)
+          .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
+          .slice(0, 5);
+
+        document.getElementById('upcoming-posts-list').innerHTML = upcoming.map((p) => `
+          <button type="button" data-open-post="${p.id}" class="w-full text-left p-2 rounded-lg border border-outline bg-surface hover:border-primary flex items-center gap-2.5">
+            <div class="w-12 h-9 rounded border border-outline overflow-hidden shrink-0">
+              ${getThumbSVG(p.thumb)}
+            </div>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="font-label text-label-sm text-deep-navy truncate">${p.title}</span>
+              <span class="font-body text-label-sm text-on-surface-secondary truncate">${p.platform} · ${p.date.slice(5)} · ${p.timeLabel}</span>
+            </div>
+          </button>
+        `).join('');
+
+        // Publishing Activity
+        const activity = calendarPosts.filter((p) => p.status === 'Published' || p.status === 'Failed' || p.status === 'Publishing').slice(0, 4);
+        document.getElementById('publishing-activity-list').innerHTML = activity.map((p) => `
+          <button type="button" data-open-post="${p.id}" class="w-full text-left p-2 rounded-lg border border-outline bg-surface hover:border-primary flex items-center justify-between gap-2">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-sm text-deep-navy truncate">${p.title}</span>
+              <span class="font-body text-label-sm text-on-surface-secondary">${p.platform} · ${p.date.slice(5)}</span>
+            </div>
+            <span class="rounded px-2 py-0.5 font-label text-label-sm shrink-0 ${getStatusBadgeClass(p.status)}">${p.status}</span>
+          </button>
+        `).join('');
+
+        // Planning Suggestions
+        const sugContainer = document.getElementById('planning-suggestions-list');
+        if (suggestions.length === 0) {
+          sugContainer.innerHTML = `<p class="font-body text-body-sm text-on-surface-secondary">All planning suggestions reviewed.</p>`;
+        } else {
+          sugContainer.innerHTML = suggestions.map((s) => `
+            <div class="p-2.5 rounded-lg border border-outline bg-surface flex flex-col gap-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-label text-label-sm text-deep-navy">${s.title}</span>
+                <button type="button" data-dismiss-sug="${s.id}" aria-label="Dismiss suggestion" class="text-on-surface-secondary hover:text-deep-navy">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <p class="font-body text-label-sm text-on-surface-secondary">${s.desc}</p>
+              <button type="button" data-sug-action="${s.action}" class="self-start font-label text-label-sm text-primary hover:underline">${s.cta}</button>
+            </div>
+          `).join('');
+        }
+      }
+
+      function formatReadableDate(iso) {
+        const parts = iso.split('-');
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
+      function renderCalendar() {
+        updateOverviewStats();
+        const filtered = getFilteredPosts();
+        const emptyEl = document.getElementById('calendar-empty-state');
+        const monthEl = document.getElementById('month-view-section');
+        const weekEl = document.getElementById('week-view-section');
+        const dayEl = document.getElementById('day-view-section');
+
+        if (filtered.length === 0 && (state.searchQuery || state.platformFilter !== 'all' || state.brandFilter !== 'all' || state.statusFilter !== 'all' || state.typeFilter !== 'all')) {
+          emptyEl.hidden = false;
+          monthEl.hidden = true;
+          weekEl.hidden = true;
+          dayEl.hidden = true;
+        } else {
+          emptyEl.hidden = true;
+          monthEl.hidden = state.viewMode !== 'month';
+          weekEl.hidden = state.viewMode !== 'week';
+          dayEl.hidden = state.viewMode !== 'day';
+
+          if (state.viewMode === 'month') renderMonthView(filtered);
+          if (state.viewMode === 'week') renderWeekView(filtered);
+          if (state.viewMode === 'day') renderDayView(filtered);
+        }
+
+        renderPlanningPanel();
+      }
+
+      // View Tabs
+      document.querySelectorAll('[data-view-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.viewMode = tab.dataset.viewTab;
+          document.querySelectorAll('[data-view-tab]').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'min-h-[40px] px-gutter-md rounded text-label-md font-label bg-surface-card text-deep-navy shadow-sm whitespace-nowrap shrink-0'
+              : 'min-h-[40px] px-gutter-md rounded text-label-md font-label text-on-surface-secondary hover:text-deep-navy whitespace-nowrap shrink-0';
+          });
+          document.getElementById('current-period-label').textContent =
+            state.viewMode === 'month' ? 'December 2026' : state.viewMode === 'week' ? 'Dec 14 – Dec 20, 2026' : formatReadableDate(state.selectedDate);
+          renderCalendar();
+        });
+      });
+
+      // Toggle Planning Panel
+      const rightPanel = document.getElementById('right-planning-panel');
+      const togglePanelBtn = document.getElementById('toggle-planning-panel-btn');
+      togglePanelBtn.addEventListener('click', () => {
+        state.panelVisible = !state.panelVisible;
+        rightPanel.hidden = !state.panelVisible;
+        togglePanelBtn.setAttribute('aria-expanded', String(state.panelVisible));
+        document.getElementById('toggle-panel-label').textContent = state.panelVisible ? 'Hide Panel' : 'Show Panel';
+      });
+
+      // Search & Filters
+      const calSearch = document.getElementById('calendar-search-input');
+      const globalSearch = document.getElementById('global-search-input');
+      calSearch.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        if (globalSearch) globalSearch.value = e.target.value;
+        renderCalendar();
+      });
+      if (globalSearch) {
+        globalSearch.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          calSearch.value = e.target.value;
+          renderCalendar();
+        });
+      }
+      document.getElementById('filter-platform').addEventListener('change', (e) => { state.platformFilter = e.target.value; renderCalendar(); });
+      document.getElementById('filter-brand').addEventListener('change', (e) => { state.brandFilter = e.target.value; renderCalendar(); });
+      document.getElementById('filter-status').addEventListener('change', (e) => { state.statusFilter = e.target.value; renderCalendar(); });
+      document.getElementById('filter-type').addEventListener('change', (e) => { state.typeFilter = e.target.value; renderCalendar(); });
+
+      document.getElementById('reset-calendar-filters-btn').addEventListener('click', () => {
+        state.searchQuery = '';
+        state.platformFilter = 'all';
+        state.brandFilter = 'all';
+        state.statusFilter = 'all';
+        state.typeFilter = 'all';
+        calSearch.value = '';
+        if (globalSearch) globalSearch.value = '';
+        document.getElementById('filter-platform').value = 'all';
+        document.getElementById('filter-brand').value = 'all';
+        document.getElementById('filter-status').value = 'all';
+        document.getElementById('filter-type').value = 'all';
+        renderCalendar();
+      });
+
+      // Today Shortcuts
+      function goToday() {
+        state.selectedDate = TODAY_ISO;
+        renderCalendar();
+        showToast('Jumped to Today (Dec 18, 2026)');
+      }
+      document.getElementById('header-today-btn').addEventListener('click', goToday);
+      document.getElementById('toolbar-today-btn').addEventListener('click', goToday);
+
+      // Drag & Drop Rescheduling
+      let draggedId = null;
+      document.addEventListener('dragstart', (e) => {
+        const card = e.target.closest('[data-drag-id]');
+        if (card) draggedId = card.dataset.dragId;
+      });
+      document.addEventListener('drop', (e) => {
+        const cell = e.target.closest('[data-drop-date]');
+        if (cell && draggedId) {
+          e.preventDefault();
+          const newDate = cell.dataset.dropDate;
+          const post = calendarPosts.find((p) => p.id === draggedId);
+          if (post && post.date !== newDate) {
+            post.date = newDate;
+            post.history.unshift(`Rescheduled to ${formatReadableDate(newDate)}`);
+            renderCalendar();
+            showToast(`Moved "${post.title}" to ${formatReadableDate(newDate)}`);
+          }
+          draggedId = null;
+        }
+      });
+
+      // Click Delegation for Opening Drawer, Quick Schedule, Suggestions
+      document.addEventListener('click', (e) => {
+        const postBtn = e.target.closest('[data-open-post]');
+        if (postBtn) {
+          e.stopPropagation();
+          openDetailDrawer(postBtn.dataset.openPost);
+          return;
+        }
+        const quickBtn = e.target.closest('[data-quick-schedule]');
+        if (quickBtn) {
+          e.stopPropagation();
+          openScheduleModal(quickBtn.dataset.quickSchedule);
+          return;
+        }
+        const dateCell = e.target.closest('[data-date-cell]');
+        if (dateCell) {
+          state.selectedDate = dateCell.dataset.dateCell;
+          renderCalendar();
+          return;
+        }
+        const dismissBtn = e.target.closest('[data-dismiss-sug]');
+        if (dismissBtn) {
+          suggestions = suggestions.filter((s) => s.id !== dismissBtn.dataset.dismissSug);
+          renderPlanningPanel();
+          return;
+        }
+        const sugAction = e.target.closest('[data-sug-action]');
+        if (sugAction) {
+          const act = sugAction.dataset.sugAction;
+          if (act === 'schedule') openScheduleModal('2026-12-23');
+          if (act === 'filter-draft') {
+            state.statusFilter = 'Draft';
+            document.getElementById('filter-status').value = 'Draft';
+            renderCalendar();
+          }
+          if (act === 'inspect-failed') openDetailDrawer('cal-3');
+        }
+      });
+
+      // Detail Drawer
+      const drawerBackdrop = document.getElementById('detail-drawer-backdrop');
+      function openDetailDrawer(id) {
+        const item = calendarPosts.find((p) => p.id === id);
+        if (!item) return;
+        state.activeDrawerId = id;
+
+        document.getElementById('drawer-post-title').textContent = item.title;
+        document.getElementById('drawer-platform-badge').textContent = item.platform;
+        const statusBadge = document.getElementById('drawer-status-badge');
+        statusBadge.textContent = item.status;
+        statusBadge.className = `inline-flex items-center rounded px-2 py-0.5 font-label text-label-sm ${getStatusBadgeClass(item.status)}`;
+
+        document.getElementById('drawer-media-preview').innerHTML = getThumbSVG(item.thumb);
+        document.getElementById('drawer-brand-label').textContent = item.brand;
+        document.getElementById('drawer-type-label').textContent = item.type;
+        document.getElementById('drawer-copy-preview').textContent = item.copy;
+
+        document.getElementById('drawer-sched-date').textContent = formatReadableDate(item.date);
+        document.getElementById('drawer-sched-time').textContent = item.timeLabel;
+        document.getElementById('drawer-sched-version').textContent = item.version;
+
+        document.getElementById('drawer-history-list').innerHTML = item.history.map((h) => `
+          <div class="p-2 rounded bg-surface border border-outline font-body text-body-sm text-on-surface-secondary">${h}</div>
+        `).join('');
+
+        drawerBackdrop.hidden = false;
+      }
+
+      function closeDetailDrawer() {
+        drawerBackdrop.hidden = true;
+        state.activeDrawerId = null;
+      }
+
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDetailDrawer);
+      document.getElementById('drawer-done-btn').addEventListener('click', closeDetailDrawer);
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) closeDetailDrawer();
+      });
+
+      document.getElementById('drawer-reschedule-btn').addEventListener('click', () => {
+        const item = calendarPosts.find((p) => p.id === state.activeDrawerId);
+        if (!item) return;
+        state.editingScheduleId = item.id;
+        closeDetailDrawer();
+        openScheduleModal(item.date, item);
+      });
+
+      document.getElementById('drawer-duplicate-btn').addEventListener('click', () => {
+        const item = calendarPosts.find((p) => p.id === state.activeDrawerId);
+        if (!item) return;
+        calendarPosts.push({
+          ...item,
+          id: 'cal-' + Date.now(),
+          title: item.title + ' (Copy)',
+          status: 'Draft',
+          history: ['Duplicated from scheduled post']
+        });
+        closeDetailDrawer();
+        renderCalendar();
+        showToast('Post duplicated as Draft');
+      });
+
+      document.getElementById('drawer-publish-now-btn').addEventListener('click', () => {
+        const item = calendarPosts.find((p) => p.id === state.activeDrawerId);
+        if (!item) return;
+        item.status = 'Publishing';
+        item.history.unshift('Dispatched to publishing worker');
+        openDetailDrawer(item.id);
+        renderCalendar();
+        showToast('Publishing job queued');
+      });
+
+      document.getElementById('drawer-remove-btn').addEventListener('click', () => {
+        calendarPosts = calendarPosts.filter((p) => p.id !== state.activeDrawerId);
+        closeDetailDrawer();
+        renderCalendar();
+        showToast('Removed from schedule');
+      });
+
+      // Schedule Content Modal
+      const scheduleModal = document.getElementById('schedule-modal');
+      const schedErrorBanner = document.getElementById('schedule-error-banner');
+      const schedConflictBanner = document.getElementById('schedule-conflict-banner');
+
+      function openScheduleModal(dateIso, existingItem) {
+        schedErrorBanner.hidden = true;
+        schedConflictBanner.hidden = true;
+        document.getElementById('sched-date-input').value = dateIso || '2026-12-21';
+        if (existingItem) {
+          document.getElementById('schedule-modal-title').textContent = 'Change Schedule';
+          document.getElementById('sched-brand-select').value = existingItem.brand;
+          document.getElementById('sched-platform-select').value = existingItem.platform;
+          document.getElementById('sched-time-input').value = existingItem.time;
+        } else {
+          state.editingScheduleId = null;
+          document.getElementById('schedule-modal-title').textContent = 'Schedule Content';
+        }
+        scheduleModal.hidden = false;
+      }
+
+      function closeScheduleModal() {
+        scheduleModal.hidden = true;
+        state.editingScheduleId = null;
+      }
+
+      document.getElementById('header-schedule-btn').addEventListener('click', () => openScheduleModal(state.selectedDate));
+      document.getElementById('mobile-agenda-add-btn').addEventListener('click', () => openScheduleModal(state.selectedDate));
+      document.getElementById('day-view-add-btn').addEventListener('click', () => openScheduleModal(state.selectedDate));
+      document.getElementById('close-schedule-modal-btn').addEventListener('click', closeScheduleModal);
+      document.getElementById('cancel-schedule-btn').addEventListener('click', closeScheduleModal);
+
+      document.getElementById('schedule-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dateVal = document.getElementById('sched-date-input').value;
+        const timeVal = document.getElementById('sched-time-input').value;
+        const brandVal = document.getElementById('sched-brand-select').value;
+        const platformVal = document.getElementById('sched-platform-select').value;
+        const contentTitle = document.getElementById('sched-content-select').value;
+        const tzVal = document.getElementById('sched-tz-select').value;
+
+        if (!dateVal || dateVal < TODAY_ISO) {
+          document.getElementById('schedule-error-text').textContent = 'Please select today or a future date for scheduling.';
+          schedErrorBanner.hidden = false;
+          return;
+        }
+        schedErrorBanner.hidden = true;
+
+        // Format 12h time label
+        const [hh, mm] = timeVal.split(':').map(Number);
+        const ampm = hh >= 12 ? 'PM' : 'AM';
+        const h12 = hh % 12 || 12;
+        const timeLabel = `${h12}:${String(mm).padStart(2, '0')} ${ampm}`;
+
+        if (state.editingScheduleId) {
+          const item = calendarPosts.find((p) => p.id === state.editingScheduleId);
+          if (item) {
+            item.date = dateVal;
+            item.time = timeVal;
+            item.timeLabel = timeLabel;
+            item.brand = brandVal;
+            item.platform = platformVal;
+            item.status = 'Scheduled';
+            item.history.unshift(`Schedule updated to ${formatReadableDate(dateVal)} at ${timeLabel} (${tzVal})`);
+          }
+        } else {
+          calendarPosts.push({
+            id: 'cal-' + Date.now(),
+            date: dateVal,
+            time: timeVal,
+            timeLabel,
+            title: contentTitle.split(' — ')[0],
+            platform: platformVal,
+            brand: brandVal,
+            type: 'Carousel',
+            status: 'Scheduled',
+            version: 'v1 (Locked)',
+            thumb: 'carousel',
+            copy: 'Scheduled from SOCIALYX Content Calendar.',
+            history: [`Scheduled for ${formatReadableDate(dateVal)} at ${timeLabel} (${tzVal})`]
+          });
+        }
+
+        document.getElementById('header-timezone-badge').textContent = tzVal;
+        closeScheduleModal();
+        renderCalendar();
+        showToast(`Scheduled for ${formatReadableDate(dateVal)} at ${timeLabel}`);
+      });
+
+      // Initial render
+      renderCalendar();
+    })();
+  </script>
+
+
+</body></html>
