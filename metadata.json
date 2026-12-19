@@ -1,0 +1,8 @@
+{
+  "name": "SOCIALYX",
+  "description": "AI-powered social media content intelligence, multi-brand creation, visual planning, publishing, and workspace appearance studio by Velnix Solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
