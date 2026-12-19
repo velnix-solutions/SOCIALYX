@@ -1,0 +1,1282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publishing Center — SOCIALYX</title>
+  <meta name="description" content="Monitor publishing activity, manage scheduled posts, and resolve publishing issues across your connected social accounts in SOCIALYX.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-deep-navy/40 lg:hidden"></div>
+
+  <!-- =====================================================================
+       LEFT SIDEBAR NAVIGATION (Shared App Shell)
+       ===================================================================== -->
+  <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 lg:static lg:z-auto w-[248px] bg-surface-card border-r border-outline flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-state-change">
+    <div class="flex flex-col flex-1 min-h-0">
+      <div class="h-16 px-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <a href="/dashboard" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-sidebar-text data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight truncate">SOCIALYX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex w-8 h-8 items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-sm border-b border-outline">
+        <div class="w-full p-gutter-xs rounded border border-outline bg-surface flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col text-left min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Marketing</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Marketing Agency</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">OVERVIEW</span>
+          <a href="/dashboard" title="Dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">CONTENT</span>
+          <a href="/brands" title="Brand Hub" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">work</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Brand Hub</span>
+          </a>
+          <a href="/trends" title="Trend Discovery" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">trending_up</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Trend Discovery</span>
+          </a>
+          <a href="/content-ideas" title="Content Ideas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lightbulb</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Ideas</span>
+          </a>
+          <a href="/content-studio" title="Content Studio" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Studio</span>
+          </a>
+          <a href="/media" title="Media Library" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">photo_library</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Media Library</span>
+          </a>
+          <a href="/calendar" title="Content Calendar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Calendar</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">PUBLISHING</span>
+          <a href="/social-accounts" title="Social Accounts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">share</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Social Accounts</span>
+          </a>
+          <a href="/publishing" aria-current="page" title="Publishing Center" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-blue text-primary">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">send</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Publishing Center</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">INSIGHTS</span>
+          <a href="/analytics" title="Analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Analytics</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">WORKSPACE</span>
+          <a href="/notifications" title="Notifications" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Notifications</span>
+          </a>
+          <a href="/team" title="Team Management" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Team Management</span>
+          </a>
+          <a href="/settings/workspace" title="Workspace Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Workspace Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-gutter-sm border-t border-outline shrink-0">
+      <div class="p-gutter-xs rounded hover:bg-surface flex items-center justify-between gap-gutter-sm">
+        <a href="/profile" title="Profile &amp; Account Settings" class="flex items-center gap-gutter-sm min-w-0 flex-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-8 h-8 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Owner</span>
+          </div>
+        </a>
+        <a data-sidebar-text href="/login" aria-label="Sign out" class="w-8 h-8 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL
+       ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-card border-b border-outline px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded border border-outline text-deep-navy hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+          <a href="/dashboard" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hover:text-deep-navy hidden sm:inline">Workspace</a>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hidden sm:inline">/</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Publishing Center</span>
+        </nav>
+      </div>
+
+      <div class="hidden md:block flex-1 max-w-md min-w-0">
+        <div class="relative">
+          <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search-input" type="search" placeholder="Search publishing jobs, accounts, or platforms..." class="w-full rounded border border-outline bg-surface pl-10 pr-gutter-md py-gutter-xs h-10 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="/help" aria-label="Help" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        </a>
+        <a href="/notifications" aria-label="Notifications" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy relative">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-primary absolute top-2.5 right-2.5" aria-hidden="true"></span>
+        </a>
+        <a href="/profile" aria-label="Profile and account settings" class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- 1. PAGE HEADER -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy truncate max-w-full">Publishing Center</h1>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-light-blue px-gutter-sm py-1 text-primary">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Worker Queue Active</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Monitor publishing activity, manage scheduled posts, and resolve publishing issues across your connected social accounts.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button id="refresh-jobs-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Refresh Status</span>
+          </button>
+          <a href="/content-studio" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Create Content</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. FIVE PUBLISHING OVERVIEW CARDS -->
+      <section aria-label="Publishing overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-gutter-md">
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Scheduled</span>
+            <span id="stat-scheduled" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Waiting for scheduled time</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Publishing</span>
+            <span id="stat-publishing" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Execution in progress</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-info-soft text-info inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">pending</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Published</span>
+            <span id="stat-published" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Confirmed publications</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-success-soft text-success inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Failed</span>
+            <span id="stat-failed" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Failed publishing jobs</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-error-soft text-error inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">error</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Needs Attention</span>
+            <span id="stat-attention" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Action required</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-warning-soft text-warning inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- 3. PUBLISHING STATUS TABS & FILTER TOOLBAR -->
+      <section aria-label="Filter publishing queue" class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Status Tabs -->
+        <div role="tablist" aria-label="Publishing status tabs" class="flex items-center gap-1 overflow-x-auto pb-1 border-b border-outline">
+          <button type="button" role="tab" aria-selected="true" data-status-tab="all" class="min-h-[40px] px-gutter-md rounded-lg bg-light-blue text-primary font-label text-label-md whitespace-nowrap shrink-0">
+            All (<span data-tab-count="all">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-status-tab="Scheduled" class="min-h-[40px] px-gutter-md rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">
+            Scheduled (<span data-tab-count="Scheduled">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-status-tab="Publishing" class="min-h-[40px] px-gutter-md rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">
+            Publishing (<span data-tab-count="Publishing">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-status-tab="Published" class="min-h-[40px] px-gutter-md rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">
+            Published (<span data-tab-count="Published">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-status-tab="Failed" class="min-h-[40px] px-gutter-md rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">
+            Failed (<span data-tab-count="Failed">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-status-tab="Cancelled" class="min-h-[40px] px-gutter-md rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">
+            Cancelled (<span data-tab-count="Cancelled">0</span>)
+          </button>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+          <div class="relative min-w-0">
+            <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="queue-search-input" type="search" placeholder="Search by content, account, or platform..." class="w-full min-h-[40px] rounded border border-outline bg-surface pl-10 pr-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+          </div>
+
+          <select id="filter-platform" aria-label="Filter by social platform" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="all">All Platforms</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+          </select>
+
+          <select id="filter-brand" aria-label="Filter by brand" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="all">All Brands</option>
+            <option value="Acme Cloud">Acme Cloud</option>
+            <option value="Velnix Studio">Velnix Studio</option>
+            <option value="Nova Retail">Nova Retail</option>
+          </select>
+
+          <select id="filter-type" aria-label="Filter by content type" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="all">All Content Types</option>
+            <option value="Carousel">Carousel</option>
+            <option value="Single Image">Single Image</option>
+            <option value="Video / Reel">Video / Reel</option>
+            <option value="Text Post">Text Post</option>
+          </select>
+
+          <select id="sort-jobs" aria-label="Sort publishing jobs" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="scheduled">Scheduled Time</option>
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="updated">Recently Updated</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- 4. PUBLISHING ISSUES SECTION (Shown when failed jobs exist) -->
+      <section id="publishing-issues-section" aria-label="Publishing issues" class="bg-surface-card border border-error/30 rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="w-10 h-10 rounded-lg bg-error-soft text-error inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">report</span>
+            </span>
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Publishing Issues</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                Review failed publishing jobs and resolve issues before retrying.
+              </p>
+            </div>
+          </div>
+          <a href="/social-accounts" class="self-start sm:self-auto min-h-[40px] px-gutter-md rounded border border-outline bg-surface text-deep-navy hover:bg-surface-card inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">share</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Check Social Accounts</span>
+          </a>
+        </div>
+
+        <div id="issues-list" class="flex flex-col gap-gutter-sm">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- 5. PUBLISHING QUEUE (Desktop Table + Mobile Cards) -->
+      <section aria-label="Publishing queue" class="bg-surface-card border border-outline rounded-xl overflow-hidden flex flex-col">
+        <div class="px-gutter-lg py-gutter-md border-b border-outline flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Publishing Queue</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Track content as it moves through the publishing process.
+            </p>
+          </div>
+          <span id="queue-count-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Showing 6 jobs</span>
+        </div>
+
+        <!-- Desktop Table -->
+        <div id="queue-desktop-table" class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline bg-surface">
+                <th data-design-text-token="label-sm" class="py-3 px-2.5 font-label text-label-sm text-on-surface-secondary">Content</th>
+                <th data-design-text-token="label-sm" class="py-3 px-2.5 font-label text-label-sm text-on-surface-secondary">Platform &amp; Account</th>
+                <th data-design-text-token="label-sm" class="py-3 px-2.5 font-label text-label-sm text-on-surface-secondary">Scheduled For</th>
+                <th data-design-text-token="label-sm" class="py-3 px-2.5 font-label text-label-sm text-on-surface-secondary">Status</th>
+                <th data-design-text-token="label-sm" class="py-3 px-2.5 font-label text-label-sm text-on-surface-secondary">Attempts</th>
+                <th data-design-text-token="label-sm" class="py-3 px-2.5 font-label text-label-sm text-on-surface-secondary">Updated</th>
+                <th data-design-text-token="label-sm" class="py-3 px-2.5 font-label text-label-sm text-on-surface-secondary text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="queue-tbody" class="divide-y divide-outline"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Structured Cards -->
+        <div id="queue-mobile-cards" class="md:hidden p-gutter-md flex flex-col gap-gutter-sm">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="queue-empty-state" hidden class="p-gutter-xl text-center flex flex-col items-center justify-center gap-gutter-md">
+          <span class="w-14 h-14 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">send</span>
+          </span>
+          <div class="flex flex-col gap-1 max-w-md">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Nothing in your publishing queue.</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Schedule content from your Content Calendar or reset your filters to view publishing jobs.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <button id="clear-queue-filters-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface whitespace-nowrap shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Clear Filters</span>
+            </button>
+            <a href="/calendar" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Open Content Calendar</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SECONDARY PANELS: RECENT ACTIVITY & PERFORMANCE SUMMARY -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+        <!-- Recent Publishing Activity -->
+        <section aria-label="Recent publishing activity" class="lg:col-span-2 bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Recent Publishing Activity</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                Chronological feed of worker execution, confirmations, and retries.
+              </p>
+            </div>
+            <span class="self-start sm:self-auto rounded-full bg-surface border border-outline px-gutter-sm py-1 font-label text-label-sm text-on-surface-secondary whitespace-nowrap shrink-0">Outbox &amp; Worker Log</span>
+          </div>
+          <div id="activity-feed-list" class="divide-y divide-outline">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Publishing Performance Summary -->
+        <section aria-label="Publishing performance summary" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Operational Summary</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Derived from completed jobs in the current reporting period.
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex items-center justify-between gap-2">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Confirmed Publications</span>
+              <span id="perf-confirmed" data-design-text-token="title-md" class="font-title text-title-md text-success">2</span>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex items-center justify-between gap-2">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Failed Jobs</span>
+              <span id="perf-failed" data-design-text-token="title-md" class="font-title text-title-md text-error">1</span>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex items-center justify-between gap-2">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Total Attempts</span>
+              <span id="perf-attempts" data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">5</span>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex items-center justify-between gap-2">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Completion Rate (excl. cancelled)</span>
+              <span id="perf-rate" data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">66.7%</span>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex items-center justify-between gap-2">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Avg. Execution Duration</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">2.4s</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       PUBLISHING JOB DETAIL DRAWER
+       ===================================================================== -->
+  <div id="detail-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex justify-end">
+    <aside id="job-detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-job-title" class="w-full max-w-lg bg-surface-card border-l border-outline h-full flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="drawer-platform-badge" class="rounded bg-light-blue px-2 py-0.5 font-label text-label-sm text-primary">LinkedIn</span>
+            <span id="drawer-status-badge" class="rounded px-2 py-0.5 font-label text-label-sm bg-success-soft text-success">Published</span>
+          </div>
+          <h2 id="drawer-job-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy truncate mt-1">Job Title</h2>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close job details" class="w-10 h-10 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface hover:text-deep-navy shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Content Preview -->
+        <div class="rounded-xl border border-outline bg-surface overflow-hidden flex flex-col">
+          <div id="drawer-media-box" class="aspect-[16/9] bg-light-blue border-b border-outline overflow-hidden"></div>
+          <div class="p-gutter-md flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="drawer-brand" class="font-label text-label-sm text-primary">Acme Cloud</span>
+              <span id="drawer-version" class="font-label text-label-sm text-on-surface-secondary">v2 · Locked</span>
+            </div>
+            <p id="drawer-copy" class="font-body text-body-sm text-on-surface"></p>
+          </div>
+        </div>
+
+        <!-- Job Metadata -->
+        <div class="rounded-xl border border-outline bg-surface p-gutter-md grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-secondary">Job Reference</span>
+            <span id="drawer-job-id" class="font-label text-label-md text-deep-navy">job_9012</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-secondary">Destination Account</span>
+            <span id="drawer-account" class="font-label text-label-md text-deep-navy truncate">@acme-cloud</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-secondary">Scheduled For</span>
+            <span id="drawer-scheduled" class="font-label text-label-md text-deep-navy">Dec 18 · 10:30 AM PST</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-secondary">Attempts</span>
+            <span id="drawer-attempts" class="font-label text-label-md text-deep-navy">1 / 3</span>
+          </div>
+        </div>
+
+        <!-- Verified Platform Response (when available) -->
+        <div id="drawer-platform-response-box" hidden class="rounded-xl border border-success/30 bg-success-soft p-gutter-md flex flex-col gap-1">
+          <span class="font-label text-label-md text-deep-navy">Verified Platform Response</span>
+          <span id="drawer-ext-id" class="font-body text-body-sm text-on-surface-secondary">Post ID: urn:li:share:72910482</span>
+          <span id="drawer-confirmed-at" class="font-body text-body-sm text-on-surface-secondary">Confirmed: Dec 14, 2026 at 9:30 AM PST</span>
+        </div>
+
+        <!-- Attempt History Timeline -->
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Attempt History</h3>
+          <div id="drawer-attempt-history" class="flex flex-col gap-2"></div>
+        </div>
+      </div>
+
+      <div class="px-gutter-lg py-gutter-md border-t border-outline bg-surface flex flex-wrap items-center justify-between gap-gutter-sm shrink-0">
+        <a href="/content-studio/draft-101" class="min-h-[40px] px-gutter-sm rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">edit</span>
+          <span class="font-label text-label-sm">Open Content</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="drawer-retry-btn" hidden type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm whitespace-nowrap shrink-0">
+            Retry Publishing
+          </button>
+          <button id="drawer-cancel-btn" hidden type="button" class="min-h-[40px] px-gutter-md rounded border border-error/30 bg-error-soft text-error hover:bg-error hover:text-on-primary font-label text-label-sm whitespace-nowrap shrink-0 transition-colors">
+            Cancel Job
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       RETRY PUBLISHING CONFIRMATION MODAL
+       ===================================================================== -->
+  <div id="retry-modal" hidden role="dialog" aria-modal="true" aria-labelledby="retry-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-deep-navy/50">
+    <div class="bg-surface-card border border-outline rounded-xl w-full max-w-md overflow-hidden shadow-xl">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+          </span>
+          <div class="flex flex-col gap-1">
+            <h2 id="retry-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Retry Publishing?</h2>
+            <p class="font-body text-body-sm text-on-surface-secondary">
+              SOCIALYX will attempt to publish this content again after checking account authorization, content eligibility, and job status.
+            </p>
+          </div>
+        </div>
+        <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col gap-1">
+          <span id="retry-job-name" class="font-label text-label-md text-deep-navy">Winter Retail Lookbook</span>
+          <span id="retry-job-reason" class="font-body text-body-sm text-error">Last error: Authorization expired</span>
+          <span id="retry-job-attempts" class="font-body text-body-sm text-on-surface-secondary">Attempt 1 of 3 · Eligible for retry</span>
+        </div>
+      </div>
+      <div class="px-gutter-lg py-gutter-md border-t border-outline bg-surface flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-retry-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-md">Cancel</button>
+        <button id="confirm-retry-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md">Confirm Retry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CANCEL SCHEDULED JOB MODAL
+       ===================================================================== -->
+  <div id="cancel-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-deep-navy/50">
+    <div class="bg-surface-card border border-outline rounded-xl w-full max-w-md overflow-hidden shadow-xl">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-error-soft text-error inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_busy</span>
+          </span>
+          <div class="flex flex-col gap-1">
+            <h2 id="cancel-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Cancel Scheduled Publishing?</h2>
+            <p class="font-body text-body-sm text-on-surface-secondary">
+              This will stop SOCIALYX from executing this scheduled publishing job, provided it has not already entered an irreversible publishing stage. Underlying content is preserved.
+            </p>
+          </div>
+        </div>
+        <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col gap-1">
+          <span id="cancel-job-name" class="font-label text-label-md text-deep-navy">Product Launch Announcement</span>
+          <span id="cancel-job-meta" class="font-body text-body-sm text-on-surface-secondary">LinkedIn · @acme-cloud · Dec 18, 10:30 AM PST</span>
+        </div>
+      </div>
+      <div class="px-gutter-lg py-gutter-md border-t border-outline bg-surface flex items-center justify-end gap-gutter-sm">
+        <button id="keep-scheduled-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-md">Keep Scheduled</button>
+        <button id="confirm-cancel-job-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-error hover:bg-error/90 text-on-primary font-label text-label-md">Cancel Publishing Job</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 max-w-sm bg-deep-navy text-on-dark-surface px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-secondary-blue" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Queue synchronized</span>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar Mobile & Collapse
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+        });
+      }
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-[72px]');
+          sidebar.classList.toggle('w-[248px]', !isCollapsed);
+          sidebar.querySelectorAll('[data-sidebar-text]').forEach((el) => {
+            el.hidden = isCollapsed;
+          });
+        });
+      }
+
+      function getThumbSVG(kind) {
+        if (kind === 'video') {
+          return `<svg viewBox="0 0 120 72" class="w-full h-full object-cover" aria-hidden="true">
+            <rect width="120" height="72" fill="#102A56"/>
+            <circle cx="60" cy="36" r="14" fill="#155EEF"/>
+            <polygon points="56,30 68,36 56,42" fill="#FFFFFF"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 120 72" class="w-full h-full object-cover" aria-hidden="true">
+          <rect width="120" height="72" fill="#EFF6FF"/>
+          <rect x="14" y="12" width="92" height="48" rx="6" fill="#FFFFFF" stroke="#E5EAF2"/>
+          <rect x="24" y="22" width="44" height="6" rx="3" fill="#102A56"/>
+          <rect x="24" y="34" width="64" height="5" rx="2.5" fill="#627188"/>
+          <rect x="24" y="45" width="32" height="8" rx="3" fill="#155EEF"/>
+        </svg>`;
+      }
+
+      function getStatusBadge(status) {
+        if (status === 'Published') return 'bg-success-soft text-success';
+        if (status === 'Scheduled') return 'bg-light-blue text-primary';
+        if (status === 'Publishing') return 'bg-info-soft text-primary-hover';
+        if (status === 'Failed') return 'bg-error-soft text-error';
+        if (status === 'Needs Attention') return 'bg-warning-soft text-warning';
+        return 'bg-surface-secondary text-on-surface-secondary';
+      }
+
+      let publishingJobs = [
+        {
+          id: 'job_9014',
+          title: 'Product Launch Announcement',
+          brand: 'Acme Cloud',
+          type: 'Carousel',
+          platform: 'LinkedIn',
+          account: '@acme-cloud',
+          scheduledFor: 'Dec 18 · 10:30 AM PST',
+          status: 'Scheduled',
+          attempts: 0,
+          maxAttempts: 3,
+          lastUpdated: '14 mins ago',
+          thumb: 'carousel',
+          version: 'v3 · Locked',
+          copy: 'Introducing real-time AI trend intelligence directly inside your publishing workflow.',
+          history: [
+            { num: 0, label: 'Scheduled', time: 'Dec 18, 9:00 AM PST', detail: 'Job queued in PostgreSQL outbox for scheduled execution.' }
+          ]
+        },
+        {
+          id: 'job_9013',
+          title: 'Weekend Flash Offer',
+          brand: 'Nova Retail',
+          type: 'Single Image',
+          platform: 'Facebook',
+          account: 'Nova Retail Page',
+          scheduledFor: 'Dec 19 · 12:00 PM PST',
+          status: 'Scheduled',
+          attempts: 0,
+          maxAttempts: 3,
+          lastUpdated: '1 hour ago',
+          thumb: 'card',
+          version: 'v1 · Locked',
+          copy: '48-hour member preview for our winter essentials.',
+          history: [
+            { num: 0, label: 'Scheduled', time: 'Dec 18, 8:45 AM PST', detail: 'Accepted schedule waiting for execution.' }
+          ]
+        },
+        {
+          id: 'job_9012',
+          title: 'AI Content Studio Walkthrough',
+          brand: 'Velnix Studio',
+          type: 'Video / Reel',
+          platform: 'Instagram',
+          account: '@velnix.studio',
+          scheduledFor: 'Dec 18 · 10:00 AM PST',
+          status: 'Publishing',
+          attempts: 1,
+          maxAttempts: 3,
+          lastUpdated: 'Just now',
+          thumb: 'video',
+          version: 'v2 · Locked',
+          copy: 'Turn trend signals into ready-to-publish Reels in minutes.',
+          history: [
+            { num: 1, label: 'In Progress', time: 'Dec 18, 10:00 AM PST', detail: 'Celery worker uploading media container to Meta Graph API.' }
+          ]
+        },
+        {
+          id: 'job_9011',
+          title: 'Winter Retail Lookbook',
+          brand: 'Nova Retail',
+          type: 'Single Image',
+          platform: 'Facebook',
+          account: 'Nova Retail Page',
+          scheduledFor: 'Dec 16 · 11:00 AM PST',
+          status: 'Failed',
+          attempts: 2,
+          maxAttempts: 3,
+          lastUpdated: '2 hours ago',
+          thumb: 'card',
+          version: 'v2 · Locked',
+          errorCategory: 'Authorization expired',
+          errorSummary: 'Facebook Page OAuth authorization expired. Reauthorize the account before retrying.',
+          retryEligible: true,
+          copy: 'Explore our curated winter collection with sustainable packaging.',
+          history: [
+            { num: 2, label: 'Failed', time: 'Dec 16, 11:05 AM PST', detail: 'Authorization expired (Meta OAuth token invalid). Retry paused pending reauthorization.' },
+            { num: 1, label: 'Failed', time: 'Dec 16, 11:00 AM PST', detail: 'Platform returned 401 Unauthorized.' }
+          ]
+        },
+        {
+          id: 'job_9010',
+          title: 'Design System Token Reel',
+          brand: 'Velnix Studio',
+          type: 'Video / Reel',
+          platform: 'Instagram',
+          account: '@velnix.studio',
+          scheduledFor: 'Dec 15 · 2:00 PM PST',
+          status: 'Published',
+          attempts: 1,
+          maxAttempts: 3,
+          lastUpdated: 'Dec 15',
+          thumb: 'video',
+          version: 'v1 · Locked',
+          extId: 'ig_media_1804920184',
+          confirmedAt: 'Dec 15, 2026 at 2:00:04 PM PST',
+          copy: 'Behind the scenes of building a scalable white-and-electric-blue UI system.',
+          history: [
+            { num: 1, label: 'Published', time: 'Dec 15, 2:00 PM PST', detail: 'Platform confirmed publication (Duration: 2.1s).' }
+          ]
+        },
+        {
+          id: 'job_9009',
+          title: 'Q4 Analytics Benchmarks',
+          brand: 'Acme Cloud',
+          type: 'Carousel',
+          platform: 'LinkedIn',
+          account: '@acme-cloud',
+          scheduledFor: 'Dec 14 · 9:30 AM PST',
+          status: 'Published',
+          attempts: 1,
+          maxAttempts: 3,
+          lastUpdated: 'Dec 14',
+          thumb: 'carousel',
+          version: 'v2 · Locked',
+          extId: 'urn:li:share:72910482',
+          confirmedAt: 'Dec 14, 2026 at 9:30:02 AM PST',
+          copy: 'How B2B marketing teams cut reporting overhead by 40% using automated social attribution.',
+          history: [
+            { num: 1, label: 'Published', time: 'Dec 14, 9:30 AM PST', detail: 'Platform confirmed publication (Duration: 2.7s).' }
+          ]
+        }
+      ];
+
+      let activityFeed = [
+        { id: 'ev-1', icon: 'sync', tone: 'text-info bg-info-soft', title: 'AI Content Studio Walkthrough', meta: 'Instagram (@velnix.studio) · Just now', status: 'Publishing' },
+        { id: 'ev-2', icon: 'error', tone: 'text-error bg-error-soft', title: 'Winter Retail Lookbook', meta: 'Facebook (Nova Retail Page) · 2 hours ago', status: 'Failed' },
+        { id: 'ev-3', icon: 'check_circle', tone: 'text-success bg-success-soft', title: 'Design System Token Reel', meta: 'Instagram (@velnix.studio) · Dec 15', status: 'Published' },
+        { id: 'ev-4', icon: 'check_circle', tone: 'text-success bg-success-soft', title: 'Q4 Analytics Benchmarks', meta: 'LinkedIn (@acme-cloud) · Dec 14', status: 'Published' }
+      ];
+
+      let state = {
+        statusTab: 'all',
+        searchQuery: '',
+        platformFilter: 'all',
+        brandFilter: 'all',
+        typeFilter: 'all',
+        sortBy: 'scheduled',
+        activeDrawerId: null,
+        pendingRetryId: null,
+        pendingCancelId: null
+      };
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.hidden = true;
+        }, 3200);
+      }
+
+      function updateCounts() {
+        const counts = {
+          all: publishingJobs.length,
+          Scheduled: publishingJobs.filter((j) => j.status === 'Scheduled').length,
+          Publishing: publishingJobs.filter((j) => j.status === 'Publishing').length,
+          Published: publishingJobs.filter((j) => j.status === 'Published').length,
+          Failed: publishingJobs.filter((j) => j.status === 'Failed').length,
+          Cancelled: publishingJobs.filter((j) => j.status === 'Cancelled').length,
+          Attention: publishingJobs.filter((j) => j.status === 'Failed' || j.status === 'Needs Attention').length
+        };
+
+        document.getElementById('stat-scheduled').textContent = String(counts.Scheduled);
+        document.getElementById('stat-publishing').textContent = String(counts.Publishing);
+        document.getElementById('stat-published').textContent = String(counts.Published);
+        document.getElementById('stat-failed').textContent = String(counts.Failed);
+        document.getElementById('stat-attention').textContent = String(counts.Attention);
+
+        Object.keys(counts).forEach((k) => {
+          const el = document.querySelector(`[data-tab-count="${k}"]`);
+          if (el) el.textContent = String(counts[k]);
+        });
+
+        // Operational Summary
+        const denom = counts.Published + counts.Failed;
+        const rate = denom > 0 ? ((counts.Published / denom) * 100).toFixed(1) + '%' : 'N/A';
+        const totalAttempts = publishingJobs.reduce((s, j) => s + j.attempts, 0);
+        document.getElementById('perf-confirmed').textContent = String(counts.Published);
+        document.getElementById('perf-failed').textContent = String(counts.Failed);
+        document.getElementById('perf-attempts').textContent = String(totalAttempts);
+        document.getElementById('perf-rate').textContent = rate;
+      }
+
+      function getFilteredJobs() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return publishingJobs.filter((j) => {
+          if (state.statusTab !== 'all' && j.status !== state.statusTab) return false;
+          if (state.platformFilter !== 'all' && j.platform !== state.platformFilter) return false;
+          if (state.brandFilter !== 'all' && j.brand !== state.brandFilter) return false;
+          if (state.typeFilter !== 'all' && j.type !== state.typeFilter) return false;
+          if (q) {
+            const hay = `${j.title} ${j.brand} ${j.platform} ${j.account} ${j.id}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderQueue() {
+        updateCounts();
+        const filtered = getFilteredJobs();
+        document.getElementById('queue-count-label').textContent = `Showing ${filtered.length} job${filtered.length === 1 ? '' : 's'}`;
+
+        // Render Issues Section
+        const failedJobs = publishingJobs.filter((j) => j.status === 'Failed');
+        const issuesSection = document.getElementById('publishing-issues-section');
+        issuesSection.hidden = failedJobs.length === 0;
+        document.getElementById('issues-list').innerHTML = failedJobs.map((j) => `
+          <div class="p-gutter-md rounded-lg border border-outline bg-surface flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-title text-title-md text-deep-navy">${j.title}</span>
+                <span class="rounded px-2 py-0.5 bg-error-soft text-error font-label text-label-sm">${j.errorCategory || 'Publishing Failed'}</span>
+                <span class="font-label text-label-sm text-on-surface-secondary">Ref: ${j.id}</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-secondary">${j.errorSummary}</p>
+              <span class="font-label text-label-sm text-on-surface-secondary">${j.platform} · ${j.account} · Attempt ${j.attempts} of ${j.maxAttempts}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" data-open-job="${j.id}" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm whitespace-nowrap shrink-0">Error Details</button>
+              <button type="button" data-retry-job="${j.id}" class="min-h-[40px] px-3 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm whitespace-nowrap shrink-0">Retry Publishing</button>
+            </div>
+          </div>
+        `).join('');
+
+        // Render Queue Table & Mobile Cards
+        const desktopEl = document.getElementById('queue-desktop-table');
+        const mobileEl = document.getElementById('queue-mobile-cards');
+        const emptyEl = document.getElementById('queue-empty-state');
+
+        if (filtered.length === 0) {
+          desktopEl.className = 'hidden';
+          mobileEl.className = 'hidden';
+          emptyEl.hidden = false;
+        } else {
+          desktopEl.className = 'hidden md:block overflow-x-auto';
+          mobileEl.className = 'md:hidden p-gutter-md flex flex-col gap-gutter-sm';
+          emptyEl.hidden = true;
+
+          document.getElementById('queue-tbody').innerHTML = filtered.map((j) => `
+            <tr class="hover:bg-surface/70 transition-colors">
+              <td class="py-3 px-2.5 max-w-[220px]">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="w-11 h-7 rounded border border-outline overflow-hidden shrink-0 cursor-pointer" data-open-job="${j.id}">
+                    ${getThumbSVG(j.thumb)}
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <button type="button" data-open-job="${j.id}" class="text-left font-label text-label-md text-deep-navy hover:text-primary truncate">${j.title}</button>
+                    <span class="font-body text-body-sm text-on-surface-secondary truncate">${j.brand} · ${j.type}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-2.5 whitespace-nowrap">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-deep-navy">${j.platform}</span>
+                  <span class="font-body text-body-sm text-on-surface-secondary">${j.account}</span>
+                </div>
+              </td>
+              <td class="py-3 px-2.5 whitespace-nowrap font-body text-body-sm text-deep-navy">${j.scheduledFor}</td>
+              <td class="py-3 px-2.5 whitespace-nowrap">
+                <span class="rounded px-2 py-0.5 font-label text-label-sm ${getStatusBadge(j.status)}">${j.status}</span>
+              </td>
+              <td class="py-3 px-2.5 whitespace-nowrap font-body text-body-sm text-on-surface-secondary">${j.attempts} / ${j.maxAttempts}</td>
+              <td class="py-3 px-2.5 whitespace-nowrap font-body text-body-sm text-on-surface-secondary">${j.lastUpdated}</td>
+              <td class="py-3 px-2.5 whitespace-nowrap text-right">
+                <div class="inline-flex items-center justify-end gap-1.5">
+                  <button type="button" data-open-job="${j.id}" class="min-h-[40px] px-2.5 rounded border border-outline bg-surface text-deep-navy hover:bg-surface-card font-label text-label-sm">Details</button>
+                  ${j.status === 'Failed' ? `<button type="button" data-retry-job="${j.id}" class="min-h-[40px] px-2.5 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm">Retry</button>` : ''}
+                  ${j.status === 'Scheduled' ? `<button type="button" data-cancel-job="${j.id}" class="min-h-[40px] px-2.5 rounded border border-error/30 bg-error-soft text-error hover:bg-error hover:text-on-primary font-label text-label-sm transition-colors">Cancel</button>` : ''}
+                </div>
+              </td>
+            </tr>
+          `).join('');
+
+          mobileEl.innerHTML = filtered.map((j) => `
+            <article class="p-gutter-md rounded-xl border border-outline bg-surface flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <button type="button" data-open-job="${j.id}" class="text-left font-title text-title-md text-deep-navy hover:text-primary truncate min-w-0">${j.title}</button>
+                <span class="rounded px-2 py-0.5 font-label text-label-sm shrink-0 ${getStatusBadge(j.status)}">${j.status}</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-secondary">${j.platform} (${j.account}) · ${j.brand}</span>
+              <span class="font-label text-label-sm text-deep-navy">Scheduled: ${j.scheduledFor} · Attempts: ${j.attempts}/${j.maxAttempts}</span>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" data-open-job="${j.id}" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy font-label text-label-sm">View Details</button>
+                ${j.status === 'Failed' ? `<button type="button" data-retry-job="${j.id}" class="min-h-[40px] px-3 rounded bg-primary text-on-primary font-label text-label-sm">Retry</button>` : ''}
+                ${j.status === 'Scheduled' ? `<button type="button" data-cancel-job="${j.id}" class="min-h-[40px] px-3 rounded border border-error/30 bg-error-soft text-error font-label text-label-sm">Cancel</button>` : ''}
+              </div>
+            </article>
+          `).join('');
+        }
+
+        // Activity Feed
+        document.getElementById('activity-feed-list').innerHTML = activityFeed.map((ev) => `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="w-9 h-9 rounded-lg ${ev.tone} inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">${ev.icon}</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-md text-deep-navy truncate">${ev.title}</span>
+                <span class="font-body text-body-sm text-on-surface-secondary truncate">${ev.meta}</span>
+              </div>
+            </div>
+            <span class="self-start sm:self-auto rounded px-2 py-0.5 font-label text-label-sm shrink-0 ${getStatusBadge(ev.status)}">${ev.status}</span>
+          </div>
+        `).join('');
+      }
+
+      // Tabs & Filters
+      document.querySelectorAll('[data-status-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.statusTab = tab.dataset.statusTab;
+          document.querySelectorAll('[data-status-tab]').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'min-h-[40px] px-gutter-md rounded-lg bg-light-blue text-primary font-label text-label-md whitespace-nowrap shrink-0'
+              : 'min-h-[40px] px-gutter-md rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0';
+          });
+          renderQueue();
+        });
+      });
+
+      const qSearch = document.getElementById('queue-search-input');
+      const gSearch = document.getElementById('global-search-input');
+      qSearch.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        if (gSearch) gSearch.value = e.target.value;
+        renderQueue();
+      });
+      if (gSearch) {
+        gSearch.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          qSearch.value = e.target.value;
+          renderQueue();
+        });
+      }
+      document.getElementById('filter-platform').addEventListener('change', (e) => { state.platformFilter = e.target.value; renderQueue(); });
+      document.getElementById('filter-brand').addEventListener('change', (e) => { state.brandFilter = e.target.value; renderQueue(); });
+      document.getElementById('filter-type').addEventListener('change', (e) => { state.typeFilter = e.target.value; renderQueue(); });
+      document.getElementById('sort-jobs').addEventListener('change', (e) => { state.sortBy = e.target.value; renderQueue(); });
+
+      document.getElementById('clear-queue-filters-btn').addEventListener('click', () => {
+        state.searchQuery = '';
+        state.platformFilter = 'all';
+        state.brandFilter = 'all';
+        state.typeFilter = 'all';
+        qSearch.value = '';
+        if (gSearch) gSearch.value = '';
+        document.getElementById('filter-platform').value = 'all';
+        document.getElementById('filter-brand').value = 'all';
+        document.getElementById('filter-type').value = 'all';
+        document.querySelector('[data-status-tab="all"]').click();
+      });
+
+      document.getElementById('refresh-jobs-btn').addEventListener('click', () => {
+        showToast('Synchronized publishing queue status');
+      });
+
+      // Detail Drawer
+      const drawerBackdrop = document.getElementById('detail-drawer-backdrop');
+      function openJobDrawer(id) {
+        const job = publishingJobs.find((j) => j.id === id);
+        if (!job) return;
+        state.activeDrawerId = id;
+
+        document.getElementById('drawer-job-title').textContent = job.title;
+        document.getElementById('drawer-platform-badge').textContent = job.platform;
+        const stBadge = document.getElementById('drawer-status-badge');
+        stBadge.textContent = job.status;
+        stBadge.className = `rounded px-2 py-0.5 font-label text-label-sm ${getStatusBadge(job.status)}`;
+
+        document.getElementById('drawer-media-box').innerHTML = getThumbSVG(job.thumb);
+        document.getElementById('drawer-brand').textContent = job.brand;
+        document.getElementById('drawer-version').textContent = job.version;
+        document.getElementById('drawer-copy').textContent = job.copy;
+        document.getElementById('drawer-job-id').textContent = job.id;
+        document.getElementById('drawer-account').textContent = job.account;
+        document.getElementById('drawer-scheduled').textContent = job.scheduledFor;
+        document.getElementById('drawer-attempts').textContent = `${job.attempts} / ${job.maxAttempts}`;
+
+        const respBox = document.getElementById('drawer-platform-response-box');
+        if (job.status === 'Published' && job.extId) {
+          respBox.hidden = false;
+          document.getElementById('drawer-ext-id').textContent = `Post ID: ${job.extId}`;
+          document.getElementById('drawer-confirmed-at').textContent = `Confirmed: ${job.confirmedAt}`;
+        } else {
+          respBox.hidden = true;
+        }
+
+        document.getElementById('drawer-attempt-history').innerHTML = job.history.map((h) => `
+          <div class="p-gutter-sm rounded-lg border border-outline bg-surface flex flex-col gap-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-deep-navy">${h.num > 0 ? `Attempt ${h.num} — ${h.label}` : h.label}</span>
+              <span class="font-body text-label-sm text-on-surface-secondary">${h.time}</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-secondary">${h.detail}</p>
+          </div>
+        `).join('');
+
+        document.getElementById('drawer-retry-btn').hidden = job.status !== 'Failed';
+        document.getElementById('drawer-cancel-btn').hidden = job.status !== 'Scheduled';
+
+        drawerBackdrop.hidden = false;
+      }
+
+      function closeJobDrawer() {
+        drawerBackdrop.hidden = true;
+        state.activeDrawerId = null;
+      }
+
+      document.getElementById('close-drawer-btn').addEventListener('click', closeJobDrawer);
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) closeJobDrawer();
+      });
+
+      // Retry Modal
+      const retryModal = document.getElementById('retry-modal');
+      function openRetryModal(id) {
+        const job = publishingJobs.find((j) => j.id === id);
+        if (!job) return;
+        state.pendingRetryId = id;
+        document.getElementById('retry-job-name').textContent = `${job.title} (${job.account})`;
+        document.getElementById('retry-job-reason').textContent = `Last error: ${job.errorCategory || 'Publishing failed'}`;
+        document.getElementById('retry-job-attempts').textContent = `Attempt ${job.attempts} of ${job.maxAttempts} · Eligible for retry`;
+        retryModal.hidden = false;
+      }
+      document.getElementById('cancel-retry-btn').addEventListener('click', () => { retryModal.hidden = true; });
+      document.getElementById('confirm-retry-btn').addEventListener('click', () => {
+        const job = publishingJobs.find((j) => j.id === state.pendingRetryId);
+        if (job) {
+          job.status = 'Publishing';
+          job.attempts += 1;
+          job.lastUpdated = 'Just now';
+          job.history.unshift({ num: job.attempts, label: 'Queued Retry', time: 'Just now', detail: 'Retry request accepted; verifying authorization and dispatching worker.' });
+          activityFeed.unshift({ id: 'ev-' + Date.now(), icon: 'replay', tone: 'text-info bg-info-soft', title: job.title, meta: `${job.platform} (${job.account}) · Just now`, status: 'Publishing' });
+        }
+        retryModal.hidden = true;
+        if (state.activeDrawerId === state.pendingRetryId) openJobDrawer(state.pendingRetryId);
+        renderQueue();
+        showToast('Retry queued for execution');
+      });
+
+      // Cancel Job Modal
+      const cancelModal = document.getElementById('cancel-modal');
+      function openCancelModal(id) {
+        const job = publishingJobs.find((j) => j.id === id);
+        if (!job) return;
+        state.pendingCancelId = id;
+        document.getElementById('cancel-job-name').textContent = job.title;
+        document.getElementById('cancel-job-meta').textContent = `${job.platform} · ${job.account} · ${job.scheduledFor}`;
+        cancelModal.hidden = false;
+      }
+      document.getElementById('keep-scheduled-btn').addEventListener('click', () => { cancelModal.hidden = true; });
+      document.getElementById('confirm-cancel-job-btn').addEventListener('click', () => {
+        const job = publishingJobs.find((j) => j.id === state.pendingCancelId);
+        if (job) {
+          job.status = 'Cancelled';
+          job.lastUpdated = 'Just now';
+          job.history.unshift({ num: 0, label: 'Cancelled', time: 'Just now', detail: 'Scheduled publishing job cancelled by Alex Morgan.' });
+          activityFeed.unshift({ id: 'ev-' + Date.now(), icon: 'event_busy', tone: 'text-on-surface-secondary bg-surface-secondary', title: job.title, meta: `${job.platform} (${job.account}) · Just now`, status: 'Cancelled' });
+        }
+        cancelModal.hidden = true;
+        if (state.activeDrawerId === state.pendingCancelId) openJobDrawer(state.pendingCancelId);
+        renderQueue();
+        showToast('Scheduled publishing job cancelled');
+      });
+
+      document.getElementById('drawer-retry-btn').addEventListener('click', () => {
+        if (state.activeDrawerId) openRetryModal(state.activeDrawerId);
+      });
+      document.getElementById('drawer-cancel-btn').addEventListener('click', () => {
+        if (state.activeDrawerId) openCancelModal(state.activeDrawerId);
+      });
+
+      // Global Click Delegation
+      document.addEventListener('click', (e) => {
+        const openBtn = e.target.closest('[data-open-job]');
+        if (openBtn) { openJobDrawer(openBtn.dataset.openJob); return; }
+        const retryBtn = e.target.closest('[data-retry-job]');
+        if (retryBtn) { openRetryModal(retryBtn.dataset.retryJob); return; }
+        const cancelBtn = e.target.closest('[data-cancel-job]');
+        if (cancelBtn) { openCancelModal(cancelBtn.dataset.cancelJob); }
+      });
+
+      renderQueue();
+    })();
+  </script>
+
+
+</body></html>
