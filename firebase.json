@@ -1,0 +1,8 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-remixuntitled-84212175-bebe-4bca-9383-4b2e98423590",
+      "rules": "firestore.rules"
+    }
+  ]
+}
