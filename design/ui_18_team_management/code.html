@@ -1,0 +1,1153 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Management — SOCIALYX</title>
+  <meta name="description" content="Manage your workspace members, invitations, roles, and access permissions in SOCIALYX.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-deep-navy/40 lg:hidden"></div>
+
+  <!-- =====================================================================
+       LEFT SIDEBAR NAVIGATION (Shared App Shell)
+       ===================================================================== -->
+  <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 lg:static lg:z-auto w-[248px] bg-surface-card border-r border-outline flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-state-change">
+    <div class="flex flex-col flex-1 min-h-0">
+      <div class="h-16 px-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <a href="/dashboard" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-sidebar-text data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight truncate">SOCIALYX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex w-8 h-8 items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-sm border-b border-outline">
+        <div class="w-full p-gutter-xs rounded border border-outline bg-surface flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col text-left min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Marketing</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Marketing Agency</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">OVERVIEW</span>
+          <a href="/dashboard" title="Dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">CONTENT</span>
+          <a href="/brands" title="Brand Hub" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">work</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Brand Hub</span>
+          </a>
+          <a href="/trends" title="Trend Discovery" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">trending_up</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Trend Discovery</span>
+          </a>
+          <a href="/content-ideas" title="Content Ideas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lightbulb</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Ideas</span>
+          </a>
+          <a href="/content-studio" title="Content Studio" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Studio</span>
+          </a>
+          <a href="/media" title="Media Library" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">photo_library</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Media Library</span>
+          </a>
+          <a href="/calendar" title="Content Calendar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Calendar</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">PUBLISHING</span>
+          <a href="/social-accounts" title="Social Accounts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">share</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Social Accounts</span>
+          </a>
+          <a href="/publishing" title="Publishing Center" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">send</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Publishing Center</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">INSIGHTS</span>
+          <a href="/analytics" title="Analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Analytics</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">WORKSPACE</span>
+          <a href="/notifications" title="Notifications" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Notifications</span>
+          </a>
+          <a href="/team" aria-current="page" title="Team Management" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-blue text-primary">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Team Management</span>
+          </a>
+          <a href="/settings/workspace" title="Workspace Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Workspace Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-gutter-sm border-t border-outline shrink-0">
+      <div class="p-gutter-xs rounded hover:bg-surface flex items-center justify-between gap-gutter-sm">
+        <a href="/profile" title="Profile &amp; Account Settings" class="flex items-center gap-gutter-sm min-w-0 flex-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-8 h-8 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Owner</span>
+          </div>
+        </a>
+        <a data-sidebar-text href="/login" aria-label="Sign out" class="w-8 h-8 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL
+       ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-card border-b border-outline px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded border border-outline text-deep-navy hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+          <a href="/dashboard" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hover:text-deep-navy hidden sm:inline">Workspace</a>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hidden sm:inline">/</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Team Management</span>
+        </nav>
+      </div>
+
+      <div class="hidden md:block flex-1 max-w-md min-w-0">
+        <div class="relative">
+          <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search-input" type="search" placeholder="Search by name or email..." class="w-full rounded border border-outline bg-surface pl-10 pr-gutter-md py-gutter-xs h-10 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="/help" aria-label="Help" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        </a>
+        <a href="/notifications" aria-label="Notifications" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy relative">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-primary absolute top-2.5 right-2.5" aria-hidden="true"></span>
+        </a>
+        <a href="/profile" aria-label="Profile and account settings" class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- 1. PAGE HEADER -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy truncate max-w-full">Team Management</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Manage your workspace members, invitations, roles, and access permissions.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button id="open-activity-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md text-on-surface-secondary" aria-hidden="true">history</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Team Activity</span>
+          </button>
+          <button id="open-invite-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Invite Member</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. FOUR TEAM OVERVIEW CARDS -->
+      <section aria-label="Team overview" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Total Members</span>
+            <span id="stat-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">5</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">People in this workspace.</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Workspace Owners &amp; Admins</span>
+            <span id="stat-admins" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Manage workspace access.</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Pending Invitations</span>
+            <span id="stat-pending" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Invitations not yet accepted.</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-warning-soft text-warning inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Editors</span>
+            <span id="stat-editors" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Members who can create and manage content.</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-surface-secondary text-deep-navy inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- 3. TEAM NAVIGATION TABS -->
+      <section aria-label="Team workspace views" class="bg-surface-card border border-outline rounded-xl overflow-hidden flex flex-col">
+        <div role="tablist" aria-label="Team sections" class="px-gutter-md pt-gutter-sm border-b border-outline flex items-center gap-1 overflow-x-auto">
+          <button type="button" data-main-tab="members" role="tab" aria-selected="true" class="min-h-[40px] px-3 rounded-t-lg border-b-2 border-primary bg-light-blue/60 text-primary font-label text-label-md whitespace-nowrap shrink-0">
+            All Members (<span data-tab-count="members">5</span>)
+          </button>
+          <button type="button" data-main-tab="invitations" role="tab" aria-selected="false" class="min-h-[40px] px-3 rounded-t-lg border-b-2 border-transparent text-on-surface-secondary hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">
+            Pending Invitations (<span data-tab-count="invitations">2</span>)
+          </button>
+          <button type="button" data-main-tab="roles" role="tab" aria-selected="false" class="min-h-[40px] px-3 rounded-t-lg border-b-2 border-transparent text-on-surface-secondary hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">
+            Roles &amp; Permissions
+          </button>
+        </div>
+
+        <!-- TAB 1: ALL MEMBERS -->
+        <div id="panel-members" class="flex flex-col">
+          <div class="p-gutter-md border-b border-outline grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+            <div class="relative">
+              <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="member-search-input" type="search" placeholder="Search by name or email..." class="w-full h-10 rounded border border-outline bg-surface pl-10 pr-3 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <select id="filter-role" aria-label="Filter by role" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Roles</option>
+              <option value="Owner">Owner</option>
+              <option value="Admin">Admin</option>
+              <option value="Editor">Editor</option>
+              <option value="Viewer">Viewer</option>
+            </select>
+            <select id="filter-status" aria-label="Filter by status" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+            <select id="sort-members" aria-label="Sort members" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="name">Sort: Name (A–Z)</option>
+              <option value="newest">Sort: Date Added</option>
+            </select>
+          </div>
+
+          <!-- Desktop Members Table -->
+          <div id="members-table-wrap" class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface">
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Member</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Role</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Status</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Date Added</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Last Active</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="members-tbody" class="divide-y divide-outline"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Members Cards -->
+          <div id="members-mobile-cards" class="md:hidden p-gutter-md flex flex-col gap-gutter-sm"></div>
+
+          <!-- Members Empty State -->
+          <div id="members-empty-state" hidden class="p-gutter-xl text-center flex flex-col items-center justify-center gap-gutter-sm">
+            <span class="w-14 h-14 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person_search</span>
+            </span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">No members found.</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary max-w-md">
+              Try another name, email address, or filter.
+            </p>
+            <button id="clear-member-filters-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm">Clear Filters</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: PENDING INVITATIONS -->
+        <div id="panel-invitations" hidden class="flex flex-col">
+          <div class="p-gutter-md border-b border-outline bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span id="inv-summary-label" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">2 pending invitations awaiting acceptance</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Invitation tokens are stored securely server-side.</span>
+          </div>
+
+          <div id="inv-table-wrap" class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface">
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Email</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Assigned Role</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Invited By</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Sent Date</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Expires</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Status</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inv-tbody" class="divide-y divide-outline"></tbody>
+            </table>
+          </div>
+
+          <div id="inv-mobile-cards" class="md:hidden p-gutter-md flex flex-col gap-gutter-sm"></div>
+
+          <div id="inv-empty-state" hidden class="p-gutter-xl text-center flex flex-col items-center justify-center gap-gutter-sm">
+            <span class="w-14 h-14 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mark_email_read</span>
+            </span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">No pending invitations.</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary max-w-md">
+              Invitations awaiting acceptance will appear here.
+            </p>
+          </div>
+        </div>
+
+        <!-- TAB 3: ROLES & PERMISSIONS -->
+        <div id="panel-roles" hidden class="p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-md rounded-xl border border-outline bg-surface flex flex-col gap-1">
+              <span class="self-start rounded px-2 py-0.5 bg-deep-navy text-on-deep-navy font-label text-label-sm">Owner</span>
+              <p class="font-body text-body-sm text-on-surface-secondary pt-1">Full control over the workspace, including ownership transfer and administrative settings.</p>
+            </div>
+            <div class="p-gutter-md rounded-xl border border-outline bg-surface flex flex-col gap-1">
+              <span class="self-start rounded px-2 py-0.5 bg-light-blue border border-soft-blue text-primary-hover font-label text-label-sm">Admin</span>
+              <p class="font-body text-body-sm text-on-surface-secondary pt-1">Manages workspace operations, members, and configuration, subject to ownership safeguards.</p>
+            </div>
+            <div class="p-gutter-md rounded-xl border border-outline bg-surface flex flex-col gap-1">
+              <span class="self-start rounded px-2 py-0.5 bg-info-soft text-primary-hover font-label text-label-sm">Editor</span>
+              <p class="font-body text-body-sm text-on-surface-secondary pt-1">Creates and manages content within assigned workspace permissions.</p>
+            </div>
+            <div class="p-gutter-md rounded-xl border border-outline bg-surface flex flex-col gap-1">
+              <span class="self-start rounded px-2 py-0.5 bg-surface-secondary text-on-surface-secondary font-label text-label-sm">Viewer</span>
+              <p class="font-body text-body-sm text-on-surface-secondary pt-1">Has read-only access to authorized workspace information and analytics.</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-outline rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface">
+                  <th data-design-text-token="label-sm" class="py-3 px-4 font-label text-label-sm text-on-surface-secondary">Capability</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-4 font-label text-label-sm text-deep-navy">Owner</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-4 font-label text-label-sm text-deep-navy">Admin</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-4 font-label text-label-sm text-deep-navy">Editor</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-4 font-label text-label-sm text-deep-navy">Viewer</th>
+                </tr>
+              </thead>
+              <tbody id="permissions-tbody" class="divide-y divide-outline"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       INVITE MEMBER DRAWER
+       ===================================================================== -->
+  <div id="invite-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="invite-drawer-title" class="w-full max-w-md bg-surface-card h-full border-l border-outline flex flex-col justify-between overflow-y-auto">
+      <form id="invite-form" class="flex flex-col flex-1 justify-between">
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2 pb-gutter-sm border-b border-outline">
+            <div>
+              <h2 id="invite-drawer-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Invite Team Member</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Give someone access to your workspace and choose what they can manage.</p>
+            </div>
+            <button id="close-invite-btn" type="button" aria-label="Close invite drawer" class="w-10 h-10 rounded border border-outline inline-flex items-center justify-center text-on-surface-secondary hover:text-deep-navy shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="invite-email" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Email Address <span class="text-error">*</span></label>
+            <input id="invite-email" type="email" required placeholder="colleague@company.com" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="invite-error" hidden class="font-label text-label-sm text-error"></span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="invite-role" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Workspace Role <span class="text-error">*</span></label>
+            <select id="invite-role" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Admin">Admin</option>
+              <option value="Editor" selected>Editor</option>
+              <option value="Viewer">Viewer</option>
+            </select>
+            <div class="p-3 rounded-lg bg-light-blue border border-soft-blue mt-1">
+              <p id="invite-role-desc" class="font-body text-body-sm text-deep-navy">
+                Create, edit, organize, and manage content according to workspace permissions.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <label for="invite-message" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Personal Message (Optional)</label>
+              <span id="invite-char-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">0 / 240</span>
+            </div>
+            <textarea id="invite-message" maxlength="240" rows="3" placeholder="Join our SOCIALYX workspace to collaborate on Q1 campaigns..." class="rounded border border-outline bg-surface p-3 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+        </div>
+
+        <div class="p-gutter-md border-t border-outline bg-surface flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-invite-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy font-label text-label-sm">Cancel</button>
+          <button type="submit" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm">Send Invitation</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       MEMBER DETAILS DRAWER
+       ===================================================================== -->
+  <div id="member-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="member-drawer-title" class="w-full max-w-md bg-surface-card h-full border-l border-outline flex flex-col justify-between overflow-y-auto">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2 pb-gutter-sm border-b border-outline">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span id="md-initials" class="w-11 h-11 rounded-full bg-light-blue border border-soft-blue text-primary inline-flex items-center justify-center font-label text-label-md shrink-0">AL</span>
+            <div class="flex flex-col min-w-0">
+              <h2 id="member-drawer-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy truncate">Member Name</h2>
+              <span id="md-email" class="font-body text-body-sm text-on-surface-secondary truncate">email@company.com</span>
+            </div>
+          </div>
+          <button id="close-member-drawer-btn" type="button" aria-label="Close member details" class="w-10 h-10 rounded border border-outline inline-flex items-center justify-center text-on-surface-secondary hover:text-deep-navy shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="member-drawer-body" class="flex flex-col gap-gutter-md"></div>
+      </div>
+      <div id="member-drawer-footer" class="p-gutter-md border-t border-outline bg-surface flex flex-wrap items-center justify-end gap-gutter-sm"></div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       TEAM ACTIVITY DRAWER
+       ===================================================================== -->
+  <div id="activity-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="activity-drawer-title" class="w-full max-w-md bg-surface-card h-full border-l border-outline flex flex-col justify-between overflow-y-auto">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2 pb-gutter-sm border-b border-outline">
+          <div>
+            <h2 id="activity-drawer-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Team Activity</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Audit log of membership, invitations, and role changes.</p>
+          </div>
+          <button id="close-activity-btn" type="button" aria-label="Close team activity" class="w-10 h-10 rounded border border-outline inline-flex items-center justify-center text-on-surface-secondary hover:text-deep-navy shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="activity-list" class="divide-y divide-outline"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       CHANGE ROLE MODAL
+       ===================================================================== -->
+  <div id="role-modal-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex items-center justify-center p-gutter-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="role-modal-title" class="w-full max-w-md bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 id="role-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Change Member Role</h2>
+      <p id="role-modal-member" class="font-body text-body-sm text-on-surface-secondary"></p>
+      <div class="flex flex-col gap-1">
+        <label for="change-role-select" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">New Workspace Role</label>
+        <select id="change-role-select" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <option value="Admin">Admin</option>
+          <option value="Editor">Editor</option>
+          <option value="Viewer">Viewer</option>
+        </select>
+      </div>
+      <div id="role-downgrade-warning" hidden class="p-3 rounded-lg bg-warning-soft border border-warning/30 text-warning font-body text-body-sm">
+        Reducing this member&#39;s role will immediately restrict their administrative or editing permissions.
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-2 border-t border-outline">
+        <button id="cancel-role-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface text-deep-navy font-label text-label-sm">Cancel</button>
+        <button id="save-role-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm">Save Role</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CONFIRM REMOVE / REVOKE MODAL
+       ===================================================================== -->
+  <div id="confirm-modal-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex items-center justify-center p-gutter-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="w-full max-w-md bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 id="confirm-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Confirm Action</h2>
+      <p id="confirm-modal-desc" class="font-body text-body-sm text-on-surface-secondary"></p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-2 border-t border-outline">
+        <button id="cancel-confirm-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface text-deep-navy font-label text-label-sm">Cancel</button>
+        <button id="execute-confirm-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-error text-on-primary font-label text-label-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 bg-deep-navy text-on-deep-navy px-gutter-md py-3 rounded-lg border border-outline flex items-center gap-2">
+    <span class="material-symbols-outlined text-title-md text-secondary-blue" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Updated</span>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+        });
+      }
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-[72px]');
+          sidebar.classList.toggle('w-[248px]', !isCollapsed);
+          sidebar.querySelectorAll('[data-sidebar-text]').forEach((el) => {
+            el.hidden = isCollapsed;
+          });
+        });
+      }
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastBanner.hidden = true; }, 3200);
+      }
+
+      let members = [
+        { id: 'usr_1', initials: 'AM', name: 'Alex Morgan', email: 'alex.morgan@acmemarketing.io', role: 'Owner', status: 'Active', added: 'Aug 12, 2026', lastActive: 'Just now', invitedBy: 'Workspace Founder' },
+        { id: 'usr_2', initials: 'SR', name: 'Sophia Reyes', email: 'sophia.reyes@acmemarketing.io', role: 'Admin', status: 'Active', added: 'Sep 03, 2026', lastActive: '18 mins ago', invitedBy: 'Alex Morgan' },
+        { id: 'usr_3', initials: 'JL', name: 'Jordan Lee', email: 'jordan.lee@acmemarketing.io', role: 'Editor', status: 'Active', added: 'Dec 17, 2026', lastActive: '2 hours ago', invitedBy: 'Alex Morgan' },
+        { id: 'usr_4', initials: 'MC', name: 'Marcus Chen', email: 'marcus.chen@acmemarketing.io', role: 'Editor', status: 'Active', added: 'Oct 21, 2026', lastActive: 'Yesterday', invitedBy: 'Sophia Reyes' },
+        { id: 'usr_5', initials: 'NP', name: 'Nadia Patel', email: 'nadia.patel@acmemarketing.io', role: 'Viewer', status: 'Active', added: 'Nov 14, 2026', lastActive: 'Dec 15, 2026', invitedBy: 'Sophia Reyes' }
+      ];
+
+      let invitations = [
+        { id: 'inv_1', email: 'elena.vance@acmemarketing.io', role: 'Editor', invitedBy: 'Alex Morgan', sent: 'Dec 17, 2026', expires: 'Dec 24, 2026', status: 'Pending' },
+        { id: 'inv_2', email: 'david.kim@partneragency.co', role: 'Viewer', invitedBy: 'Sophia Reyes', sent: 'Dec 15, 2026', expires: 'Dec 22, 2026', status: 'Pending' }
+      ];
+
+      let activityLog = [
+        { id: 'act_1', actor: 'Alex Morgan', desc: 'Invited elena.vance@acmemarketing.io as Editor', time: 'Dec 17, 2026 · 3:10 PM PST', cat: 'Member invited' },
+        { id: 'act_2', actor: 'Jordan Lee', desc: 'Accepted workspace invitation (Editor)', time: 'Dec 17, 2026 · 11:20 AM PST', cat: 'Invitation accepted' },
+        { id: 'act_3', actor: 'Alex Morgan', desc: 'Updated workspace timezone to America/Los_Angeles', time: 'Dec 14, 2026 · 4:15 PM PST', cat: 'Workspace settings updated' },
+        { id: 'act_4', actor: 'Sophia Reyes', desc: 'Assigned Viewer role to Nadia Patel', time: 'Nov 14, 2026 · 9:40 AM PST', cat: 'Role changed' }
+      ];
+
+      const permissionsMatrix = [
+        { cap: 'View Workspace', owner: 'Yes', admin: 'Yes', editor: 'Yes', viewer: 'Yes' },
+        { cap: 'Manage Workspace Settings', owner: 'Yes', admin: 'Yes', editor: 'No', viewer: 'No' },
+        { cap: 'Manage Team Members', owner: 'Yes', admin: 'Yes', editor: 'No', viewer: 'No' },
+        { cap: 'Manage Member Roles', owner: 'Yes', admin: 'Yes (Safeguarded)', editor: 'No', viewer: 'No' },
+        { cap: 'Manage Brands', owner: 'Yes', admin: 'Yes', editor: 'As permitted', viewer: 'View' },
+        { cap: 'Discover Trends & Ideas', owner: 'Yes', admin: 'Yes', editor: 'Yes', viewer: 'View' },
+        { cap: 'Create & Edit Content', owner: 'Yes', admin: 'Yes', editor: 'Yes', viewer: 'No' },
+        { cap: 'Schedule & Publish Content', owner: 'Yes', admin: 'Yes', editor: 'As permitted', viewer: 'No' },
+        { cap: 'Manage Social Accounts', owner: 'Yes', admin: 'Yes', editor: 'No', viewer: 'No' },
+        { cap: 'View Analytics', owner: 'Yes', admin: 'Yes', editor: 'Yes', viewer: 'Yes' },
+        { cap: 'Manage Workspace Ownership', owner: 'Yes', admin: 'No', editor: 'No', viewer: 'No' }
+      ];
+
+      const roleDescriptions = {
+        Admin: 'Manage workspace settings, team members, brands, and content workflows.',
+        Editor: 'Create, edit, organize, and manage content according to workspace permissions.',
+        Viewer: 'View workspace information and content without making changes.'
+      };
+
+      let state = {
+        mainTab: 'members',
+        search: '',
+        roleFilter: 'all',
+        statusFilter: 'all',
+        sort: 'name',
+        pendingRoleId: null,
+        pendingConfirm: null
+      };
+
+      function getRoleBadge(role) {
+        if (role === 'Owner') return '<span class="inline-flex items-center gap-1 rounded px-2 py-0.5 bg-deep-navy text-on-deep-navy font-label text-label-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">shield_person</span>Owner</span>';
+        if (role === 'Admin') return '<span class="inline-flex items-center gap-1 rounded px-2 py-0.5 bg-light-blue border border-soft-blue text-primary-hover font-label text-label-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">admin_panel_settings</span>Admin</span>';
+        if (role === 'Editor') return '<span class="inline-flex items-center gap-1 rounded px-2 py-0.5 bg-info-soft text-primary-hover font-label text-label-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">edit</span>Editor</span>';
+        return '<span class="inline-flex items-center gap-1 rounded px-2 py-0.5 bg-surface-secondary text-on-surface-secondary font-label text-label-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">visibility</span>Viewer</span>';
+      }
+
+      function updateCounts() {
+        document.getElementById('stat-total').textContent = String(members.length);
+        document.getElementById('stat-admins').textContent = String(members.filter((m) => m.role === 'Owner' || m.role === 'Admin').length);
+        document.getElementById('stat-pending').textContent = String(invitations.length);
+        document.getElementById('stat-editors').textContent = String(members.filter((m) => m.role === 'Editor').length);
+        document.querySelector('[data-tab-count="members"]').textContent = String(members.length);
+        document.querySelector('[data-tab-count="invitations"]').textContent = String(invitations.length);
+      }
+
+      function renderMembers() {
+        updateCounts();
+        const q = state.search.trim().toLowerCase();
+        let list = members.filter((m) => {
+          if (state.roleFilter !== 'all' && m.role !== state.roleFilter) return false;
+          if (state.statusFilter !== 'all' && m.status !== state.statusFilter) return false;
+          if (q && !`${m.name} ${m.email} ${m.role}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+
+        const tableWrap = document.getElementById('members-table-wrap');
+        const mobileWrap = document.getElementById('members-mobile-cards');
+        const emptyWrap = document.getElementById('members-empty-state');
+
+        if (list.length === 0) {
+          tableWrap.className = 'hidden';
+          mobileWrap.className = 'hidden';
+          emptyWrap.hidden = false;
+          return;
+        }
+
+        tableWrap.className = 'hidden md:block overflow-x-auto';
+        mobileWrap.className = 'md:hidden p-gutter-md flex flex-col gap-gutter-sm';
+        emptyWrap.hidden = true;
+
+        document.getElementById('members-tbody').innerHTML = list.map((m) => `
+          <tr class="hover:bg-surface/70 transition-colors">
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 rounded-full bg-light-blue border border-soft-blue text-primary inline-flex items-center justify-center font-label text-label-sm shrink-0">${m.initials}</span>
+                <div class="flex flex-col min-w-0">
+                  <button type="button" data-open-member="${m.id}" class="text-left font-label text-label-md text-deep-navy hover:text-primary truncate">${m.name}</button>
+                  <span class="font-body text-body-sm text-on-surface-secondary truncate">${m.email}</span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">${getRoleBadge(m.role)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="rounded px-2 py-0.5 bg-success-soft text-success font-label text-label-sm">${m.status}</span>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap font-body text-body-sm text-on-surface-secondary">${m.added}</td>
+            <td class="py-3 px-3 whitespace-nowrap font-body text-body-sm text-on-surface-secondary">${m.lastActive}</td>
+            <td class="py-3 px-3 whitespace-nowrap text-right">
+              <div class="inline-flex items-center justify-end gap-1.5">
+                <button type="button" data-open-member="${m.id}" class="min-h-[40px] px-2.5 rounded border border-outline bg-surface text-deep-navy hover:bg-surface-card font-label text-label-sm">Details</button>
+                ${m.role !== 'Owner' ? `<button type="button" data-change-role="${m.id}" class="min-h-[40px] px-2.5 rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm">Change Role</button>` : ''}
+                ${m.role !== 'Owner' ? `<button type="button" data-remove-member="${m.id}" class="min-h-[40px] px-2.5 rounded border border-error/30 bg-error-soft text-error hover:bg-error hover:text-on-primary font-label text-label-sm transition-colors">Remove</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        mobileWrap.innerHTML = list.map((m) => `
+          <article class="p-gutter-md rounded-xl border border-outline bg-surface flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-9 h-9 rounded-full bg-light-blue border border-soft-blue text-primary inline-flex items-center justify-center font-label text-label-sm shrink-0">${m.initials}</span>
+                <div class="flex flex-col min-w-0">
+                  <button type="button" data-open-member="${m.id}" class="text-left font-title text-title-md text-deep-navy hover:text-primary truncate">${m.name}</button>
+                  <span class="font-body text-body-sm text-on-surface-secondary truncate">${m.email}</span>
+                </div>
+              </div>
+              ${getRoleBadge(m.role)}
+            </div>
+            <span class="font-label text-label-sm text-on-surface-secondary">Added: ${m.added} · Last active: ${m.lastActive}</span>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" data-open-member="${m.id}" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy font-label text-label-sm">Details</button>
+              ${m.role !== 'Owner' ? `<button type="button" data-change-role="${m.id}" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy font-label text-label-sm">Change Role</button>` : ''}
+              ${m.role !== 'Owner' ? `<button type="button" data-remove-member="${m.id}" class="min-h-[40px] px-3 rounded border border-error/30 bg-error-soft text-error font-label text-label-sm">Remove</button>` : ''}
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderInvitations() {
+        updateCounts();
+        document.getElementById('inv-summary-label').textContent = `${invitations.length} pending invitation${invitations.length === 1 ? '' : 's'} awaiting acceptance`;
+        const tableWrap = document.getElementById('inv-table-wrap');
+        const mobileWrap = document.getElementById('inv-mobile-cards');
+        const emptyWrap = document.getElementById('inv-empty-state');
+
+        if (invitations.length === 0) {
+          tableWrap.className = 'hidden';
+          mobileWrap.className = 'hidden';
+          emptyWrap.hidden = false;
+          return;
+        }
+
+        tableWrap.className = 'hidden md:block overflow-x-auto';
+        mobileWrap.className = 'md:hidden p-gutter-md flex flex-col gap-gutter-sm';
+        emptyWrap.hidden = true;
+
+        document.getElementById('inv-tbody').innerHTML = invitations.map((inv) => `
+          <tr class="hover:bg-surface/70 transition-colors">
+            <td class="py-3 px-3 font-label text-label-md text-deep-navy">${inv.email}</td>
+            <td class="py-3 px-3 whitespace-nowrap">${getRoleBadge(inv.role)}</td>
+            <td class="py-3 px-3 whitespace-nowrap font-body text-body-sm text-on-surface-secondary">${inv.invitedBy}</td>
+            <td class="py-3 px-3 whitespace-nowrap font-body text-body-sm text-on-surface-secondary">${inv.sent}</td>
+            <td class="py-3 px-3 whitespace-nowrap font-body text-body-sm text-on-surface-secondary">${inv.expires}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="rounded px-2 py-0.5 bg-warning-soft text-warning font-label text-label-sm">${inv.status}</span>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap text-right">
+              <div class="inline-flex items-center justify-end gap-1.5">
+                <button type="button" data-resend-inv="${inv.id}" class="min-h-[40px] px-2.5 rounded border border-outline bg-surface text-deep-navy hover:bg-surface-card font-label text-label-sm">Resend</button>
+                <button type="button" data-revoke-inv="${inv.id}" class="min-h-[40px] px-2.5 rounded border border-error/30 bg-error-soft text-error hover:bg-error hover:text-on-primary font-label text-label-sm transition-colors">Revoke</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        mobileWrap.innerHTML = invitations.map((inv) => `
+          <article class="p-gutter-md rounded-xl border border-outline bg-surface flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-title text-title-md text-deep-navy truncate min-w-0">${inv.email}</span>
+              <span class="rounded px-2 py-0.5 bg-warning-soft text-warning font-label text-label-sm shrink-0">${inv.status}</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-secondary">Role: ${inv.role} · Invited by ${inv.invitedBy}</span>
+            <span class="font-label text-label-sm text-on-surface-secondary">Sent ${inv.sent} · Expires ${inv.expires}</span>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" data-resend-inv="${inv.id}" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy font-label text-label-sm">Resend</button>
+              <button type="button" data-revoke-inv="${inv.id}" class="min-h-[40px] px-3 rounded border border-error/30 bg-error-soft text-error font-label text-label-sm">Revoke</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderPermissions() {
+        const cell = (val) => {
+          if (val === 'No') return `<span class="inline-flex items-center gap-1 font-body text-body-sm text-on-surface-secondary"><span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>No</span>`;
+          if (val.startsWith('Yes')) return `<span class="inline-flex items-center gap-1 font-label text-label-sm text-success"><span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>${val}</span>`;
+          return `<span class="font-label text-label-sm text-primary-hover">${val}</span>`;
+        };
+        document.getElementById('permissions-tbody').innerHTML = permissionsMatrix.map((row) => `
+          <tr class="hover:bg-surface/60">
+            <td class="py-3 px-4 font-label text-label-md text-deep-navy">${row.cap}</td>
+            <td class="py-3 px-4 whitespace-nowrap">${cell(row.owner)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">${cell(row.admin)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">${cell(row.editor)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">${cell(row.viewer)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderActivity() {
+        document.getElementById('activity-list').innerHTML = activityLog.map((a) => `
+          <div class="py-3 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-primary-hover">${a.cat}</span>
+              <span class="font-label text-label-sm text-on-surface-secondary">${a.time}</span>
+            </div>
+            <p class="font-body text-body-sm text-deep-navy">${a.desc}</p>
+            <span class="font-label text-label-sm text-on-surface-secondary">Actor: ${a.actor}</span>
+          </div>
+        `).join('');
+      }
+
+      // Tabs
+      document.querySelectorAll('[data-main-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.mainTab = tab.dataset.mainTab;
+          document.querySelectorAll('[data-main-tab]').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'min-h-[40px] px-3 rounded-t-lg border-b-2 border-primary bg-light-blue/60 text-primary font-label text-label-md whitespace-nowrap shrink-0'
+              : 'min-h-[40px] px-3 rounded-t-lg border-b-2 border-transparent text-on-surface-secondary hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0';
+          });
+          document.getElementById('panel-members').hidden = state.mainTab !== 'members';
+          document.getElementById('panel-invitations').hidden = state.mainTab !== 'invitations';
+          document.getElementById('panel-roles').hidden = state.mainTab !== 'roles';
+        });
+      });
+
+      // Invite Drawer
+      const inviteBackdrop = document.getElementById('invite-drawer-backdrop');
+      const inviteRole = document.getElementById('invite-role');
+      const inviteMsg = document.getElementById('invite-message');
+      const inviteErr = document.getElementById('invite-error');
+
+      document.getElementById('open-invite-btn').addEventListener('click', () => { inviteBackdrop.hidden = false; });
+      document.getElementById('close-invite-btn').addEventListener('click', () => { inviteBackdrop.hidden = true; });
+      document.getElementById('cancel-invite-btn').addEventListener('click', () => { inviteBackdrop.hidden = true; });
+      inviteRole.addEventListener('change', () => {
+        document.getElementById('invite-role-desc').textContent = roleDescriptions[inviteRole.value];
+      });
+      inviteMsg.addEventListener('input', () => {
+        document.getElementById('invite-char-count').textContent = `${inviteMsg.value.length} / 240`;
+      });
+      document.getElementById('invite-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('invite-email').value.trim().toLowerCase();
+        if (members.some((m) => m.email.toLowerCase() === email) || invitations.some((i) => i.email.toLowerCase() === email)) {
+          inviteErr.textContent = 'This email already belongs to a member or pending invitation.';
+          inviteErr.hidden = false;
+          return;
+        }
+        inviteErr.hidden = true;
+        invitations.unshift({
+          id: 'inv_' + Date.now(),
+          email,
+          role: inviteRole.value,
+          invitedBy: 'Alex Morgan',
+          sent: 'Dec 18, 2026',
+          expires: 'Dec 25, 2026',
+          status: 'Pending'
+        });
+        activityLog.unshift({
+          id: 'act_' + Date.now(),
+          actor: 'Alex Morgan',
+          desc: `Invited ${email} as ${inviteRole.value}`,
+          time: 'Just now',
+          cat: 'Member invited'
+        });
+        document.getElementById('invite-form').reset();
+        document.getElementById('invite-char-count').textContent = '0 / 240';
+        inviteBackdrop.hidden = true;
+        renderInvitations();
+        renderActivity();
+        showToast(`Invitation sent to ${email}`);
+      });
+
+      // Member Details Drawer
+      const memberBackdrop = document.getElementById('member-drawer-backdrop');
+      function openMemberDrawer(id) {
+        const m = members.find((x) => x.id === id);
+        if (!m) return;
+        document.getElementById('md-initials').textContent = m.initials;
+        document.getElementById('member-drawer-title').textContent = m.name;
+        document.getElementById('md-email').textContent = m.email;
+        document.getElementById('member-drawer-body').innerHTML = `
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-3 rounded-lg bg-surface border border-outline">
+              <span class="block font-label text-label-sm text-on-surface-secondary">Role</span>
+              <div class="pt-1">${getRoleBadge(m.role)}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline">
+              <span class="block font-label text-label-sm text-on-surface-secondary">Status</span>
+              <span class="font-label text-label-md text-success">${m.status}</span>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline">
+              <span class="block font-label text-label-sm text-on-surface-secondary">Date Joined</span>
+              <span class="font-label text-label-md text-deep-navy">${m.added}</span>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline">
+              <span class="block font-label text-label-sm text-on-surface-secondary">Invited By</span>
+              <span class="font-label text-label-md text-deep-navy">${m.invitedBy}</span>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-surface border border-outline">
+            <span class="block font-label text-label-sm text-on-surface-secondary">Last Active</span>
+            <span class="font-body text-body-sm text-deep-navy">${m.lastActive}</span>
+          </div>
+        `;
+        document.getElementById('member-drawer-footer').innerHTML = m.role === 'Owner'
+          ? `<span class="font-label text-label-sm text-on-surface-secondary">Final workspace Owner is protected.</span>`
+          : `<button type="button" data-change-role="${m.id}" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy font-label text-label-sm">Change Role</button>
+             <button type="button" data-remove-member="${m.id}" class="min-h-[40px] px-3 rounded bg-error text-on-primary font-label text-label-sm">Remove Member</button>`;
+        memberBackdrop.hidden = false;
+      }
+      document.getElementById('close-member-drawer-btn').addEventListener('click', () => { memberBackdrop.hidden = true; });
+      memberBackdrop.addEventListener('click', (e) => { if (e.target === memberBackdrop) memberBackdrop.hidden = true; });
+
+      // Activity Drawer
+      const activityBackdrop = document.getElementById('activity-drawer-backdrop');
+      document.getElementById('open-activity-btn').addEventListener('click', () => { renderActivity(); activityBackdrop.hidden = false; });
+      document.getElementById('close-activity-btn').addEventListener('click', () => { activityBackdrop.hidden = true; });
+      activityBackdrop.addEventListener('click', (e) => { if (e.target === activityBackdrop) activityBackdrop.hidden = true; });
+
+      // Change Role Modal
+      const roleBackdrop = document.getElementById('role-modal-backdrop');
+      const roleSelect = document.getElementById('change-role-select');
+      const roleWarn = document.getElementById('role-downgrade-warning');
+      roleSelect.addEventListener('change', () => {
+        roleWarn.hidden = roleSelect.value === 'Admin';
+      });
+      document.getElementById('cancel-role-btn').addEventListener('click', () => { roleBackdrop.hidden = true; });
+      document.getElementById('save-role-btn').addEventListener('click', () => {
+        const m = members.find((x) => x.id === state.pendingRoleId);
+        if (m) {
+          m.role = roleSelect.value;
+          renderMembers();
+          showToast(`Updated ${m.name} to ${m.role}`);
+        }
+        roleBackdrop.hidden = true;
+      });
+
+      // Confirm Modal
+      const confirmBackdrop = document.getElementById('confirm-modal-backdrop');
+      document.getElementById('cancel-confirm-btn').addEventListener('click', () => { confirmBackdrop.hidden = true; });
+      document.getElementById('execute-confirm-btn').addEventListener('click', () => {
+        if (state.pendingConfirm) state.pendingConfirm();
+        confirmBackdrop.hidden = true;
+      });
+
+      // Delegated clicks
+      document.addEventListener('click', (e) => {
+        const openM = e.target.closest('[data-open-member]');
+        if (openM) openMemberDrawer(openM.dataset.openMember);
+
+        const chg = e.target.closest('[data-change-role]');
+        if (chg) {
+          const m = members.find((x) => x.id === chg.dataset.changeRole);
+          if (!m) return;
+          memberBackdrop.hidden = true;
+          state.pendingRoleId = m.id;
+          document.getElementById('role-modal-member').textContent = `${m.name} (${m.email}) — Current role: ${m.role}`;
+          roleSelect.value = m.role === 'Owner' ? 'Admin' : m.role;
+          roleWarn.hidden = true;
+          roleBackdrop.hidden = false;
+        }
+
+        const rem = e.target.closest('[data-remove-member]');
+        if (rem) {
+          const m = members.find((x) => x.id === rem.dataset.removeMember);
+          if (!m) return;
+          memberBackdrop.hidden = true;
+          document.getElementById('confirm-modal-title').textContent = 'Remove Team Member?';
+          document.getElementById('confirm-modal-desc').textContent = `${m.name} (${m.email}) will lose access to this workspace. Their existing content and workspace records will remain subject to the workspace retention policy.`;
+          document.getElementById('execute-confirm-btn').textContent = 'Remove Member';
+          state.pendingConfirm = () => {
+            members = members.filter((x) => x.id !== m.id);
+            renderMembers();
+            showToast(`${m.name} removed from workspace`);
+          };
+          confirmBackdrop.hidden = false;
+        }
+
+        const res = e.target.closest('[data-resend-inv]');
+        if (res) {
+          showToast('Invitation resent');
+        }
+
+        const rev = e.target.closest('[data-revoke-inv]');
+        if (rev) {
+          const inv = invitations.find((x) => x.id === rev.dataset.revokeInv);
+          if (!inv) return;
+          document.getElementById('confirm-modal-title').textContent = 'Revoke Invitation?';
+          document.getElementById('confirm-modal-desc').textContent = `This invitation for ${inv.email} will no longer be usable. The recipient will need a new invitation to join this workspace.`;
+          document.getElementById('execute-confirm-btn').textContent = 'Revoke Invitation';
+          state.pendingConfirm = () => {
+            invitations = invitations.filter((x) => x.id !== inv.id);
+            renderInvitations();
+            showToast(`Revoked invitation for ${inv.email}`);
+          };
+          confirmBackdrop.hidden = false;
+        }
+      });
+
+      // Filters
+      const mSearch = document.getElementById('member-search-input');
+      const gSearch = document.getElementById('global-search-input');
+      mSearch.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        if (gSearch) gSearch.value = e.target.value;
+        renderMembers();
+      });
+      if (gSearch) {
+        gSearch.addEventListener('input', (e) => {
+          state.search = e.target.value;
+          mSearch.value = e.target.value;
+          renderMembers();
+        });
+      }
+      document.getElementById('filter-role').addEventListener('change', (e) => { state.roleFilter = e.target.value; renderMembers(); });
+      document.getElementById('filter-status').addEventListener('change', (e) => { state.statusFilter = e.target.value; renderMembers(); });
+      document.getElementById('sort-members').addEventListener('change', (e) => { state.sort = e.target.value; renderMembers(); });
+      document.getElementById('clear-member-filters-btn').addEventListener('click', () => {
+        state.search = '';
+        state.roleFilter = 'all';
+        state.statusFilter = 'all';
+        mSearch.value = '';
+        if (gSearch) gSearch.value = '';
+        document.getElementById('filter-role').value = 'all';
+        document.getElementById('filter-status').value = 'all';
+        renderMembers();
+      });
+
+      // Init
+      renderMembers();
+      renderInvitations();
+      renderPermissions();
+    })();
+  </script>
+
+
+</body></html>
