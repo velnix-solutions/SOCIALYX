@@ -1,0 +1,1206 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Content Studio — SOCIALYX</title>
+  <meta name="description" content="Turn your ideas into compelling, brand-aligned social content with AI assistance in SOCIALYX.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-deep-navy/40 lg:hidden"></div>
+
+  <!-- =====================================================================
+       LEFT SIDEBAR NAVIGATION (Shared App Shell)
+       ===================================================================== -->
+  <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 lg:static lg:z-auto w-[248px] bg-surface-card border-r border-outline flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-state-change">
+    <div class="flex flex-col flex-1 min-h-0">
+      <div class="h-16 px-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <a href="/dashboard" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-sidebar-text data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight truncate">SOCIALYX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex w-8 h-8 items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-sm border-b border-outline">
+        <div class="w-full p-gutter-xs rounded border border-outline bg-surface flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col text-left min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Marketing</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Marketing Agency</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">OVERVIEW</span>
+          <a href="/dashboard" title="Dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">CONTENT</span>
+          <a href="/brands" title="Brand Hub" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">work</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Brand Hub</span>
+          </a>
+          <a href="/trends" title="Trend Discovery" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">trending_up</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Trend Discovery</span>
+          </a>
+          <a href="/content-ideas" title="Content Ideas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lightbulb</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Ideas</span>
+          </a>
+          <a href="/content-studio" aria-current="page" title="Content Studio" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-blue text-primary">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Studio</span>
+          </a>
+          <a href="/media" title="Media Library" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">photo_library</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Media Library</span>
+          </a>
+          <a href="/calendar" title="Content Calendar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Calendar</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">PUBLISHING</span>
+          <a href="/social-accounts" title="Social Accounts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">share</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Social Accounts</span>
+          </a>
+          <a href="/publishing" title="Publishing Center" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">send</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Publishing Center</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">INSIGHTS</span>
+          <a href="/analytics" title="Analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Analytics</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">WORKSPACE</span>
+          <a href="/notifications" title="Notifications" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Notifications</span>
+          </a>
+          <a href="/team" title="Team Management" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Team Management</span>
+          </a>
+          <a href="/settings/workspace" title="Workspace Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Workspace Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-gutter-sm border-t border-outline shrink-0">
+      <div class="p-gutter-xs rounded hover:bg-surface flex items-center justify-between gap-gutter-sm">
+        <a href="/profile" title="Profile &amp; Account Settings" class="flex items-center gap-gutter-sm min-w-0 flex-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-8 h-8 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Owner</span>
+          </div>
+        </a>
+        <a data-sidebar-text href="/login" aria-label="Sign out" class="w-8 h-8 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL
+       ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-card border-b border-outline px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden w-9 h-9 inline-flex items-center justify-center rounded border border-outline text-deep-navy hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+          <a href="/dashboard" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hover:text-deep-navy hidden sm:inline">Dashboard</a>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hidden sm:inline">/</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">AI Content Studio</span>
+        </nav>
+      </div>
+
+      <div class="hidden md:block flex-1 max-w-md">
+        <div class="relative">
+          <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search content, brands, or activity..." class="w-full rounded border border-outline bg-surface pl-10 pr-gutter-md py-gutter-xs h-10 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="/help" aria-label="Help" class="w-9 h-9 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        </a>
+        <a href="/notifications" aria-label="Notifications" class="w-9 h-9 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy relative">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-primary absolute top-2 right-2" aria-hidden="true"></span>
+        </a>
+        <a href="/profile" aria-label="Profile and account settings" class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-md">
+
+      <!-- 4. PAGE HEADER -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">AI Content Studio</h1>
+            <span id="doc-status-pill" class="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-gutter-sm py-0.5 text-success">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span id="doc-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">Saved · 9:38 AM</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Turn your ideas into compelling, brand-aligned social content with AI assistance.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button id="toggle-preview-btn" type="button" class="hidden xl:inline-flex items-center gap-1.5 rounded border border-outline bg-surface-card hover:bg-surface text-on-surface-secondary hover:text-deep-navy px-gutter-sm min-h-[40px]">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+            <span id="toggle-preview-label" data-design-text-token="label-sm" class="font-label text-label-sm">Hide Preview</span>
+          </button>
+          <button id="open-drafts-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded border border-outline bg-surface-card hover:bg-light-blue text-deep-navy px-gutter-md min-h-[40px] transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">My Drafts</span>
+          </button>
+          <button id="create-new-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg min-h-[40px] shadow-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Create New</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Studio Panel Tabs -->
+      <div id="mobile-studio-tabs" role="tablist" aria-label="Studio workspace panels" class="xl:hidden grid grid-cols-3 rounded-lg border border-outline bg-surface-card p-1 gap-1">
+        <button type="button" role="tab" aria-selected="false" data-panel="config" class="rounded py-2 text-on-surface-secondary hover:text-deep-navy text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Content Setup</span>
+        </button>
+        <button type="button" role="tab" aria-selected="true" data-panel="editor" class="rounded py-2 bg-light-blue text-primary text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Editor</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-panel="preview" class="rounded py-2 text-on-surface-secondary hover:text-deep-navy text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Live Preview</span>
+        </button>
+      </div>
+
+      <!-- =================================================================
+           5. THREE-PANEL STUDIO WORKSPACE
+           ================================================================= -->
+      <div id="studio-grid" class="grid grid-cols-1 xl:grid-cols-[268px_minmax(0,1fr)_296px] 2xl:grid-cols-[300px_minmax(0,1fr)_340px] gap-gutter-md items-start">
+
+        <!-- ===============================================================
+             LEFT PANEL: CONTENT SETUP
+             =============================================================== -->
+        <aside id="panel-config" aria-label="Content Setup" class="hidden xl:flex flex-col gap-gutter-md p-gutter-md rounded-lg border border-outline bg-surface-card shadow-sm">
+          <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Content Setup</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">AI Context</span>
+          </div>
+
+          <!-- A. Select Brand -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="cfg-brand" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Select Brand</label>
+              <a href="/brands/new" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">+ New Brand</a>
+            </div>
+            <select id="cfg-brand" class="w-full rounded border border-outline bg-surface-card px-gutter-sm h-10 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none">
+              <option value="Velnix Cloud" selected>Velnix Cloud (B2B SaaS)</option>
+              <option value="Nordic Roast">Nordic Roast (Coffee Roaster)</option>
+              <option value="Lumina Health">Lumina Health (Digital Health)</option>
+              <option value>No Brand (Workspace Default)</option>
+            </select>
+            <div id="brand-context-card" class="p-gutter-xs rounded border border-soft-blue bg-light-blue flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span id="brand-ctx-name" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Velnix Cloud</span>
+                <span id="brand-ctx-lang" data-design-text-token="label-sm" class="font-label text-label-sm text-primary">EN-US</span>
+              </div>
+              <p id="brand-ctx-voice" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Voice: Clear, authoritative, practical B2B</p>
+              <p id="brand-ctx-restricted" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Restricted: &#34;revolutionary&#34;, &#34;10x guaranteed&#34;</p>
+            </div>
+          </div>
+
+          <!-- B. Content Source -->
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Content Source</span>
+            <div role="group" aria-label="Content source" class="grid grid-cols-3 rounded border border-outline bg-surface p-0.5 gap-0.5">
+              <button type="button" data-source="scratch" aria-pressed="false" class="rounded-sm py-1.5 text-on-surface-secondary hover:text-deep-navy text-label-sm font-label">Scratch</button>
+              <button type="button" data-source="idea" aria-pressed="true" class="rounded-sm py-1.5 bg-surface-card text-primary shadow-sm text-label-sm font-label">Idea</button>
+              <button type="button" data-source="trend" aria-pressed="false" class="rounded-sm py-1.5 text-on-surface-secondary hover:text-deep-navy text-label-sm font-label">Trend</button>
+            </div>
+
+            <div id="source-idea-wrap" class="flex flex-col gap-1">
+              <select id="cfg-idea-select" aria-label="Select saved idea" class="w-full rounded border border-outline bg-surface-card px-gutter-sm h-10 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none">
+                <option value="idea-1" selected>5-Step Human-in-the-Loop AI Review Checklist</option>
+                <option value="idea-2">45-Second Workspace Walkthrough: Trend to Draft</option>
+                <option value="idea-3">Single-Origin Winter Pour-Over Brewing Guide</option>
+              </select>
+            </div>
+
+            <div id="source-trend-wrap" hidden class="flex flex-col gap-1">
+              <select id="cfg-trend-select" aria-label="Select trending topic" class="w-full rounded border border-outline bg-surface-card px-gutter-sm h-10 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none">
+                <option value="AI Workflow Transparency in B2B Teams">AI Workflow Transparency in B2B Teams</option>
+                <option value="Short-Form Product Walkthrough Reels">Short-Form Product Walkthrough Reels</option>
+                <option value="Asynchronous Marketing Collaboration">Asynchronous Marketing Collaboration</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- C. Topic or Subject -->
+          <div class="flex flex-col gap-1.5">
+            <label for="cfg-topic" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Topic or Subject <span class="text-error">*</span></label>
+            <textarea id="cfg-topic" rows="3" placeholder="Describe what you want to create..." class="w-full rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none">Break down how B2B marketing teams combine AI drafting with a 5-step human editorial QA checklist so brand voice never drifts.</textarea>
+          </div>
+
+          <!-- D. Platform Selection -->
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Target Platforms</span>
+            <div id="cfg-platforms" class="flex flex-wrap gap-1.5">
+              <button type="button" data-plat="LinkedIn" aria-pressed="true" class="rounded-full px-gutter-sm py-1 bg-light-blue border border-soft-blue text-primary text-label-sm font-label">LinkedIn</button>
+              <button type="button" data-plat="Instagram" aria-pressed="true" class="rounded-full px-gutter-sm py-1 bg-light-blue border border-soft-blue text-primary text-label-sm font-label">Instagram</button>
+              <button type="button" data-plat="Facebook" aria-pressed="false" class="rounded-full px-gutter-sm py-1 bg-surface border border-outline text-on-surface-secondary text-label-sm font-label">Facebook</button>
+              <button type="button" data-plat="TikTok" aria-pressed="false" class="rounded-full px-gutter-sm py-1 bg-surface border border-outline text-on-surface-secondary text-label-sm font-label">TikTok</button>
+              <button type="button" data-plat="YouTube" aria-pressed="false" class="rounded-full px-gutter-sm py-1 bg-surface border border-outline text-on-surface-secondary text-label-sm font-label">YouTube</button>
+              <button type="button" data-plat="Pinterest" aria-pressed="false" class="rounded-full px-gutter-sm py-1 bg-surface border border-outline text-on-surface-secondary text-label-sm font-label">Pinterest</button>
+              <button type="button" data-plat="X" aria-pressed="false" class="rounded-full px-gutter-sm py-1 bg-surface border border-outline text-on-surface-secondary text-label-sm font-label">X</button>
+            </div>
+          </div>
+
+          <!-- E. Content Format -->
+          <div class="flex flex-col gap-1.5">
+            <label for="cfg-format" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Content Format</label>
+            <select id="cfg-format" class="w-full rounded border border-outline bg-surface-card px-gutter-sm h-10 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none">
+              <option value="Carousel Outline" selected>Carousel Outline</option>
+              <option value="Professional Update">Professional Update</option>
+              <option value="Educational Post">Educational Post</option>
+              <option value="Text Post">Text Post</option>
+              <option value="Poll">Poll</option>
+            </select>
+          </div>
+
+          <!-- F. Tone & Writing Style -->
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Tone &amp; Style</span>
+            <div id="cfg-tones" class="flex flex-wrap gap-1.5">
+              <button type="button" data-tone="Professional" aria-pressed="true" class="rounded-full px-2.5 py-1 bg-light-blue border border-soft-blue text-primary text-label-sm font-label">Professional</button>
+              <button type="button" data-tone="Educational" aria-pressed="true" class="rounded-full px-2.5 py-1 bg-light-blue border border-soft-blue text-primary text-label-sm font-label">Educational</button>
+              <button type="button" data-tone="Conversational" aria-pressed="false" class="rounded-full px-2.5 py-1 bg-surface border border-outline text-on-surface-secondary text-label-sm font-label">Conversational</button>
+              <button type="button" data-tone="Authoritative" aria-pressed="false" class="rounded-full px-2.5 py-1 bg-surface border border-outline text-on-surface-secondary text-label-sm font-label">Authoritative</button>
+              <button type="button" data-tone="Bold" aria-pressed="false" class="rounded-full px-2.5 py-1 bg-surface border border-outline text-on-surface-secondary text-label-sm font-label">Bold</button>
+              <button type="button" data-tone="Minimal" aria-pressed="false" class="rounded-full px-2.5 py-1 bg-surface border border-outline text-on-surface-secondary text-label-sm font-label">Minimal</button>
+            </div>
+          </div>
+
+          <!-- G & H. Language & Collapsible Advanced Settings -->
+          <details class="rounded border border-outline bg-surface p-gutter-sm">
+            <summary class="cursor-pointer flex items-center justify-between list-none">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Generation Settings &amp; Language</span>
+              <span class="material-symbols-outlined text-body-md text-on-surface-secondary" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-sm flex flex-col gap-gutter-sm">
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <div class="flex flex-col gap-1">
+                  <label for="cfg-variations" class="text-label-sm font-label text-on-surface-secondary">Variations</label>
+                  <select id="cfg-variations" class="rounded border border-outline bg-surface-card px-2 h-9 text-label-sm font-label text-deep-navy">
+                    <option value="1">1 Variation</option>
+                    <option value="3" selected>3 Variations</option>
+                    <option value="5">5 Variations</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="cfg-length" class="text-label-sm font-label text-on-surface-secondary">Length</label>
+                  <select id="cfg-length" class="rounded border border-outline bg-surface-card px-2 h-9 text-label-sm font-label text-deep-navy">
+                    <option value="Short">Short</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Long">Long</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="cfg-language" class="text-label-sm font-label text-on-surface-secondary">Language</label>
+                <select id="cfg-language" class="rounded border border-outline bg-surface-card px-2 h-9 text-label-sm font-label text-deep-navy">
+                  <option value="English (US)" selected>English (US)</option>
+                  <option value="English (UK)">English (UK)</option>
+                  <option value="Spanish">Spanish</option>
+                  <option value="French">French</option>
+                  <option value="German">German</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5 pt-1">
+                <label class="inline-flex items-center justify-between text-label-sm font-label text-deep-navy">
+                  <span>Include Hashtags</span>
+                  <input id="cfg-hashtags" type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                </label>
+                <label class="inline-flex items-center justify-between text-label-sm font-label text-deep-navy">
+                  <span>Include CTA</span>
+                  <input id="cfg-cta" type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                </label>
+                <label class="inline-flex items-center justify-between text-label-sm font-label text-deep-navy">
+                  <span>Include Emoji</span>
+                  <input id="cfg-emoji" type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+                </label>
+              </div>
+            </div>
+          </details>
+
+          <button id="generate-content-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded bg-primary hover:bg-primary-hover disabled:bg-surface-secondary disabled:text-on-surface-secondary text-on-primary px-gutter-md min-h-[44px] shadow-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Generate Content</span>
+          </button>
+        </aside>
+
+        <!-- ===============================================================
+             CENTER PANEL: CONTENT EDITOR
+             =============================================================== -->
+        <section id="panel-editor" aria-label="Content Editor" class="flex flex-col gap-gutter-md min-w-0">
+
+          <!-- Generation Loading Banner -->
+          <div id="ai-gen-loading" hidden class="p-gutter-md rounded-lg border border-soft-blue bg-light-blue flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-primary animate-spin" aria-hidden="true">progress_activity</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Creating your content...</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Applying Velnix Cloud voice and LinkedIn carousel structure</span>
+              </div>
+            </div>
+            <button id="cancel-gen-btn" type="button" class="rounded border border-outline bg-surface-card px-gutter-sm py-1 text-label-sm font-label text-deep-navy hover:bg-surface">Cancel</button>
+          </div>
+
+          <!-- Variation Selector Tabs -->
+          <div id="variation-bar" class="p-gutter-sm rounded-lg border border-outline bg-surface-card shadow-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div id="variation-tabs" role="tablist" aria-label="Generated variations" class="flex flex-wrap items-center gap-1.5">
+              <button type="button" role="tab" aria-selected="true" data-var="0" class="rounded-full px-gutter-sm py-1 bg-primary text-on-primary text-label-sm font-label">Variation 1</button>
+              <button type="button" role="tab" aria-selected="false" data-var="1" class="rounded-full px-gutter-sm py-1 bg-surface border border-outline text-on-surface-secondary hover:text-deep-navy text-label-sm font-label">Variation 2</button>
+              <button type="button" role="tab" aria-selected="false" data-var="2" class="rounded-full px-gutter-sm py-1 bg-surface border border-outline text-on-surface-secondary hover:text-deep-navy text-label-sm font-label">Variation 3</button>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button id="copy-var-btn" type="button" class="inline-flex items-center gap-1 rounded border border-outline bg-surface hover:bg-surface-secondary px-gutter-sm py-1 text-label-sm font-label text-deep-navy">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                <span>Copy</span>
+              </button>
+              <button id="regen-var-btn" type="button" class="inline-flex items-center gap-1 rounded border border-outline bg-surface hover:bg-light-blue px-gutter-sm py-1 text-label-sm font-label text-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+                <span>Regenerate</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Document Card -->
+          <div class="rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col">
+            <!-- Editor Header -->
+            <div class="p-gutter-md border-b border-outline flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1 min-w-0">
+                <input id="editor-title" type="text" value="5-Step Human-in-the-Loop AI Review Checklist" aria-label="Content title" class="w-full border-0 p-0 bg-transparent font-title text-title-lg text-deep-navy focus:ring-0 focus:outline-none">
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                  <span id="editor-brand-chip" class="rounded bg-light-blue px-2 py-0.5 text-label-sm font-label text-primary whitespace-nowrap">Velnix Cloud</span>
+                  <span id="editor-platform-chip" class="rounded bg-surface border border-outline px-2 py-0.5 text-label-sm font-label text-on-surface-secondary whitespace-nowrap">LinkedIn · Carousel Outline</span>
+                  <span class="rounded bg-surface border border-outline px-2 py-0.5 text-label-sm font-label text-on-surface-secondary whitespace-nowrap">Draft</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button id="undo-btn" type="button" aria-label="Undo" class="w-9 h-9 rounded border border-outline bg-surface hover:bg-surface-secondary text-on-surface-secondary hover:text-deep-navy inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">undo</span>
+                  </button>
+                  <button id="redo-btn" type="button" aria-label="Redo" class="w-9 h-9 rounded border border-outline bg-surface hover:bg-surface-secondary text-on-surface-secondary hover:text-deep-navy inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">redo</span>
+                  </button>
+                  <button id="header-save-btn" type="button" class="inline-flex items-center gap-1 rounded bg-primary hover:bg-primary-hover text-on-primary px-gutter-md min-h-[36px] text-label-sm font-label whitespace-nowrap">
+                    <span>Save Draft</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Writing Assistant Toolbar -->
+            <div class="px-gutter-md py-gutter-xs border-b border-outline bg-surface flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center gap-1 text-primary pr-1">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Assist:</span>
+              </span>
+              <button type="button" data-ai-assist="improve" class="rounded bg-surface-card border border-outline hover:border-primary hover:text-primary px-2.5 py-1 text-label-sm font-label text-deep-navy transition-colors duration-state-change">Improve Writing</button>
+              <button type="button" data-ai-assist="shorter" class="rounded bg-surface-card border border-outline hover:border-primary hover:text-primary px-2.5 py-1 text-label-sm font-label text-deep-navy transition-colors duration-state-change">Make Shorter</button>
+              <button type="button" data-ai-assist="expand" class="rounded bg-surface-card border border-outline hover:border-primary hover:text-primary px-2.5 py-1 text-label-sm font-label text-deep-navy transition-colors duration-state-change">Expand</button>
+              <button type="button" data-ai-assist="grammar" class="rounded bg-surface-card border border-outline hover:border-primary hover:text-primary px-2.5 py-1 text-label-sm font-label text-deep-navy transition-colors duration-state-change">Fix Grammar</button>
+              <button type="button" data-ai-assist="hooks" class="rounded bg-surface-card border border-outline hover:border-primary hover:text-primary px-2.5 py-1 text-label-sm font-label text-deep-navy transition-colors duration-state-change">Generate Hooks</button>
+              <button type="button" data-ai-assist="cta" class="rounded bg-surface-card border border-outline hover:border-primary hover:text-primary px-2.5 py-1 text-label-sm font-label text-deep-navy transition-colors duration-state-change">Add CTA</button>
+              <button type="button" data-ai-assist="hashtags" class="rounded bg-surface-card border border-outline hover:border-primary hover:text-primary px-2.5 py-1 text-label-sm font-label text-deep-navy transition-colors duration-state-change">Generate Hashtags</button>
+            </div>
+
+            <!-- AI Revision Proposal Box (Controlled non-destructive apply) -->
+            <div id="ai-revision-box" hidden class="m-gutter-md p-gutter-md rounded-lg border border-soft-blue bg-light-blue flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="ai-revision-label" data-design-text-token="label-md" class="font-label text-label-md text-primary">AI Suggestion</span>
+                <button id="ai-rev-dismiss" type="button" class="text-label-sm font-label text-on-surface-secondary hover:text-deep-navy">Dismiss</button>
+              </div>
+              <p id="ai-revision-text" data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy whitespace-pre-line"></p>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button id="ai-rev-replace" type="button" class="rounded bg-primary hover:bg-primary-hover text-on-primary px-gutter-sm py-1 text-label-sm font-label">Replace</button>
+                <button id="ai-rev-insert" type="button" class="rounded border border-primary bg-surface-card hover:bg-surface text-primary px-gutter-sm py-1 text-label-sm font-label">Insert Below</button>
+                <button id="ai-rev-copy" type="button" class="rounded border border-outline bg-surface-card hover:bg-surface text-deep-navy px-gutter-sm py-1 text-label-sm font-label">Copy</button>
+              </div>
+            </div>
+
+            <!-- Document Sections -->
+            <div class="p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <label for="editor-hook" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary uppercase tracking-wide">Opening Hook</label>
+                <input id="editor-hook" type="text" value="AI can draft a social post in 10 seconds—but without human review, your brand voice drifts." class="w-full rounded border border-outline bg-surface px-gutter-sm h-10 text-body-sm text-deep-navy focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <label for="editor-body" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary uppercase tracking-wide">Main Content &amp; Slide Outline</label>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-fmt="bold" aria-label="Bold" class="w-7 h-7 rounded hover:bg-surface text-on-surface-secondary hover:text-deep-navy inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">format_bold</span></button>
+                    <button type="button" data-fmt="italic" aria-label="Italic" class="w-7 h-7 rounded hover:bg-surface text-on-surface-secondary hover:text-deep-navy inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">format_italic</span></button>
+                    <button type="button" data-fmt="list" aria-label="Bullet list" class="w-7 h-7 rounded hover:bg-surface text-on-surface-secondary hover:text-deep-navy inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">format_list_bulleted</span></button>
+                  </div>
+                </div>
+                <textarea id="editor-body" rows="8" class="w-full rounded border border-outline bg-surface-card p-gutter-sm text-body-md leading-relaxed text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none">Here is the 5-step editorial QA checklist our marketing team runs before anything goes live:
+
+1. Brand Voice Check — Does it sound like our team, not a generic template?
+2. Claim Verification — Is every product detail or metric grounded in real data?
+3. Audience Utility — Can a B2B operator apply this today?
+4. Restricted Terms Scan — Zero hype words or unsupported promises.
+5. Platform Fit — Formatted cleanly for scannable mobile reading.</textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="flex flex-col gap-1">
+                  <label for="editor-cta" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary uppercase tracking-wide">Call to Action</label>
+                  <input id="editor-cta" type="text" value="Save this checklist for your next team review—and share your #1 QA step below." class="w-full rounded border border-outline bg-surface px-gutter-sm h-10 text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="editor-hashtags" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary uppercase tracking-wide">Hashtags</label>
+                  <input id="editor-hashtags" type="text" value="#B2BMarketing #ContentOps #AIWorkflows #SocialMediaStrategy" class="w-full rounded border border-outline bg-surface px-gutter-sm h-10 text-body-sm text-primary focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+                </div>
+              </div>
+
+              <!-- Media Attachment Bar -->
+              <div class="p-gutter-sm rounded border border-outline bg-surface flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div id="attached-media-info" class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">collections</span>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <span id="media-name-label" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy truncate">qa-checklist-carousel-cover.png</span>
+                    <span id="media-meta-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">PNG · 1080 × 1350 px</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button id="open-media-btn" type="button" class="rounded border border-outline bg-surface-card hover:bg-light-blue text-primary px-gutter-sm py-1.5 text-label-sm font-label">Change Media</button>
+                  <button id="remove-media-btn" type="button" class="rounded border border-outline bg-surface-card hover:bg-error-soft text-error px-gutter-sm py-1.5 text-label-sm font-label">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editor Footer / Counters & Save Bar -->
+            <div class="px-gutter-md py-gutter-sm border-t border-outline bg-surface flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <span id="char-count-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary tabular-nums">598 characters</span>
+                <span id="word-count-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary tabular-nums">94 words</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button id="send-review-btn" type="button" class="rounded border border-outline bg-surface-card hover:bg-surface text-deep-navy px-gutter-sm py-1.5 text-label-sm font-label">Send for Review</button>
+                <button id="footer-save-btn" type="button" class="rounded bg-primary hover:bg-primary-hover text-on-primary px-gutter-md py-1.5 text-label-sm font-label">Save Draft</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             RIGHT PANEL: LIVE PLATFORM PREVIEW & CONTENT QUALITY
+             =============================================================== -->
+        <aside id="panel-preview" aria-label="Live Platform Preview" class="hidden xl:flex flex-col gap-gutter-md">
+
+          <!-- Live Preview Card -->
+          <div class="p-gutter-md rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Live Preview</h2>
+              <div id="preview-platform-tabs" class="inline-flex rounded border border-outline bg-surface p-0.5 gap-0.5">
+                <button type="button" data-prev-plat="LinkedIn" aria-pressed="true" class="rounded-sm px-2 py-1 bg-surface-card text-primary shadow-sm text-label-sm font-label">LinkedIn</button>
+                <button type="button" data-prev-plat="Instagram" aria-pressed="false" class="rounded-sm px-2 py-1 text-on-surface-secondary hover:text-deep-navy text-label-sm font-label">Instagram</button>
+              </div>
+            </div>
+
+            <!-- Social Post Mockup -->
+            <div class="rounded-lg border border-outline bg-surface p-gutter-sm flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-9 h-9 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">VC</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <span id="preview-account-name" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Velnix Cloud</span>
+                  <span id="preview-meta" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">LinkedIn · Draft Preview</span>
+                </div>
+              </div>
+
+              <div id="preview-copy" class="text-body-sm font-body text-on-surface whitespace-pre-line break-words"></div>
+
+              <!-- Media Preview Placeholder -->
+              <div id="preview-media-box" class="rounded border border-soft-blue bg-light-blue p-gutter-md flex flex-col items-center justify-center text-center gap-1 min-h-[140px]">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">view_carousel</span>
+                <span id="preview-media-caption" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">qa-checklist-carousel-cover.png</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">1080 × 1350 · Attached Asset</span>
+              </div>
+
+              <div id="preview-hashtags" class="text-label-sm font-label text-primary break-words"></div>
+
+              <div class="pt-gutter-xs border-t border-outline flex items-center justify-between text-on-surface-secondary">
+                <span class="inline-flex items-center gap-1 text-label-sm font-label"><span class="material-symbols-outlined text-body-md" aria-hidden="true">thumb_up</span>Like</span>
+                <span class="inline-flex items-center gap-1 text-label-sm font-label"><span class="material-symbols-outlined text-body-md" aria-hidden="true">chat_bubble_outline</span>Comment</span>
+                <span class="inline-flex items-center gap-1 text-label-sm font-label"><span class="material-symbols-outlined text-body-md" aria-hidden="true">share</span>Share</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span id="preview-limit-status" data-design-text-token="label-sm" class="font-label text-label-sm text-success whitespace-nowrap">Length: Within limit</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary whitespace-nowrap">Approximation</span>
+            </div>
+          </div>
+
+          <!-- 11. Content Quality Assistant -->
+          <div class="p-gutter-md rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Content Quality</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">AI Suggestions</span>
+            </div>
+            <div id="quality-checklist" class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between py-1 border-b border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Brand Voice Alignment</span>
+                <span class="rounded-full bg-success-soft px-2 py-0.5 text-label-sm font-label text-success">Passed</span>
+              </div>
+              <div class="flex items-center justify-between py-1 border-b border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Audience Relevance</span>
+                <span class="rounded-full bg-success-soft px-2 py-0.5 text-label-sm font-label text-success">Passed</span>
+              </div>
+              <div class="flex items-center justify-between py-1 border-b border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">CTA Presence</span>
+                <span id="qc-cta" class="rounded-full bg-success-soft px-2 py-0.5 text-label-sm font-label text-success">Passed</span>
+              </div>
+              <div class="flex items-center justify-between py-1 border-b border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Hashtag Relevance</span>
+                <span id="qc-hashtags" class="rounded-full bg-success-soft px-2 py-0.5 text-label-sm font-label text-success">Passed</span>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Restricted Term Scan</span>
+                <span id="qc-restricted" class="rounded-full bg-success-soft px-2 py-0.5 text-label-sm font-label text-success">Passed</span>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: MY DRAFTS (/content-studio/drafts)
+       ===================================================================== -->
+  <div id="drafts-modal" hidden role="dialog" aria-modal="true" aria-labelledby="drafts-modal-title" class="fixed inset-0 z-50 bg-deep-navy/40 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-2xl rounded-lg border border-outline bg-surface-card shadow-lg flex flex-col max-h-[870px]" data-stitch-vh="max-h-[870px]===max-h-[85vh]">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+        <div>
+          <h2 id="drafts-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">My Drafts</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Resume, duplicate, or archive saved content drafts.</p>
+        </div>
+        <button id="close-drafts-btn" type="button" aria-label="Close drafts" class="w-9 h-9 rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="drafts-list" class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-sm"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: MEDIA ASSET PICKER (/media)
+       ===================================================================== -->
+  <div id="media-modal" hidden role="dialog" aria-modal="true" aria-labelledby="media-modal-title" class="fixed inset-0 z-50 bg-deep-navy/40 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-xl rounded-lg border border-outline bg-surface-card shadow-lg flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+        <h2 id="media-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Select Media Asset</h2>
+        <button id="close-media-btn" type="button" aria-label="Close media picker" class="w-9 h-9 rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+        <button type="button" data-pick-media="qa-checklist-carousel-cover.png|PNG · 1080 × 1350 px" class="p-gutter-sm rounded border border-outline hover:border-primary bg-surface flex items-center justify-between text-left">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">image</span></span>
+            <div>
+              <span class="block text-label-md font-label text-deep-navy">qa-checklist-carousel-cover.png</span>
+              <span class="block text-label-sm font-label text-on-surface-secondary">PNG · 1080 × 1350 px</span>
+            </div>
+          </div>
+          <span class="text-label-sm font-label text-primary">Select</span>
+        </button>
+        <button type="button" data-pick-media="product-walkthrough-reel.mp4|MP4 · 0:45 · 1080 × 1920 px" class="p-gutter-sm rounded border border-outline hover:border-primary bg-surface flex items-center justify-between text-left">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">videocam</span></span>
+            <div>
+              <span class="block text-label-md font-label text-deep-navy">product-walkthrough-reel.mp4</span>
+              <span class="block text-label-sm font-label text-on-surface-secondary">MP4 · 0:45 · 1080 × 1920 px</span>
+            </div>
+          </div>
+          <span class="text-label-sm font-label text-primary">Select</span>
+        </button>
+        <a href="/media" class="pt-2 text-center text-label-sm font-label text-primary hover:underline">Open Full Media Library →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 rounded-lg border border-outline bg-deep-navy text-on-deep-navy px-gutter-md py-gutter-sm shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-secondary-blue" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Draft saved successfully.</span>
+  </div>
+
+  <script>
+    (function () {
+      var BRANDS = {
+        'Velnix Cloud': { lang: 'EN-US', voice: 'Clear, authoritative, practical B2B', restricted: '"revolutionary", "10x guaranteed"' },
+        'Nordic Roast': { lang: 'EN-US', voice: 'Warm, craft-focused, sensory storytelling', restricted: '"cheap", "instant"' },
+        'Lumina Health': { lang: 'EN-US', voice: 'Empathetic, evidence-based, accessible', restricted: '"miracle cure", "guaranteed results"' }
+      };
+
+      var PLATFORM_FORMATS = {
+        LinkedIn: ['Carousel Outline', 'Professional Update', 'Educational Post', 'Text Post', 'Poll'],
+        Instagram: ['Caption', 'Carousel Outline', 'Story Copy', 'Short-form Video Script'],
+        Facebook: ['Text Post', 'Promotional Post', 'Educational Post'],
+        TikTok: ['Short-form Video Script', 'Caption'],
+        YouTube: ['Video Description', 'Short-form Video Script'],
+        Pinterest: ['Educational Post', 'Promotional Post'],
+        X: ['Text Post', 'Poll']
+      };
+
+      var variations = [
+        {
+          hook: 'AI can draft a social post in 10 seconds—but without human review, your brand voice drifts.',
+          body: 'Here is the 5-step editorial QA checklist our marketing team runs before anything goes live:\n\n1. Brand Voice Check — Does it sound like our team, not a generic template?\n2. Claim Verification — Is every product detail or metric grounded in real data?\n3. Audience Utility — Can a B2B operator apply this today?\n4. Restricted Terms Scan — Zero hype words or unsupported promises.\n5. Platform Fit — Formatted cleanly for scannable mobile reading.',
+          cta: 'Save this checklist for your next team review—and share your #1 QA step below.',
+          hashtags: '#B2BMarketing #ContentOps #AIWorkflows #SocialMediaStrategy'
+        },
+        {
+          hook: 'Speed without editorial standards just produces faster noise.',
+          body: 'Most B2B teams don’t need more AI prompts—they need a repeatable review gate.\n\nOur 5-point check before publishing:\n• Voice & tone match\n• Source-backed claims\n• Clear takeaway in the first 2 lines\n• Zero restricted buzzwords\n• Mobile-ready spacing',
+          cta: 'Which review step catches the most issues on your team?',
+          hashtags: '#ContentStrategy #B2BSaaS #MarketingOps'
+        },
+        {
+          hook: '5 quick checks that keep AI-assisted content sharp and on-brand:',
+          body: 'Slide 1: The AI speed vs. brand trust gap\nSlide 2: Verify every claim against real product docs\nSlide 3: Strip generic filler from the opening hook\nSlide 4: Run a restricted-terms check\nSlide 5: Preview on mobile before scheduling',
+          cta: 'Bookmark this outline for your next LinkedIn carousel.',
+          hashtags: '#LinkedInMarketing #AIContent #EditorialWorkflow'
+        }
+      ];
+
+      var savedDrafts = [
+        { id: 'd1', title: '5-Step Human-in-the-Loop AI Review Checklist', brand: 'Velnix Cloud', platform: 'LinkedIn', updated: 'Today, 9:38 AM', status: 'Draft' },
+        { id: 'd2', title: 'Single-Origin Winter Pour-Over Brewing Guide', brand: 'Nordic Roast', platform: 'Instagram', updated: 'Dec 17, 2026', status: 'In Review' }
+      ];
+
+      var state = {
+        activePlatPreview: 'LinkedIn',
+        activeVar: 0,
+        dirty: false,
+        attachedMedia: { name: 'qa-checklist-carousel-cover.png', meta: 'PNG · 1080 × 1350 px' },
+        pendingRevision: null
+      };
+
+      // Sidebar & Mobile Drawer
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      var collapseBtn = document.getElementById('sidebar-collapse-btn');
+
+      if (mobileMenuBtn && sidebar && backdrop) {
+        mobileMenuBtn.addEventListener('click', function () {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+        backdrop.addEventListener('click', function () {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+        });
+      }
+      if (collapseBtn && sidebar) {
+        collapseBtn.addEventListener('click', function () {
+          var collapsed = sidebar.classList.toggle('w-[72px]');
+          sidebar.classList.toggle('w-[248px]', !collapsed);
+          sidebar.querySelectorAll('[data-sidebar-text]').forEach(function (el) { el.hidden = collapsed; });
+        });
+      }
+
+      // Mobile Studio Panel Tabs
+      var mobileTabs = document.querySelectorAll('#mobile-studio-tabs [data-panel]');
+      mobileTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-panel');
+          mobileTabs.forEach(function (t) {
+            var active = t === btn;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active ? 'rounded py-2 bg-light-blue text-primary text-center' : 'rounded py-2 text-on-surface-secondary hover:text-deep-navy text-center';
+          });
+          document.getElementById('panel-config').classList.toggle('hidden', target !== 'config');
+          document.getElementById('panel-config').classList.toggle('flex', target === 'config');
+          document.getElementById('panel-editor').classList.toggle('hidden', target !== 'editor');
+          document.getElementById('panel-editor').classList.toggle('flex', target === 'editor');
+          document.getElementById('panel-preview').classList.toggle('hidden', target !== 'preview');
+          document.getElementById('panel-preview').classList.toggle('flex', target === 'preview');
+        });
+      });
+
+      // Desktop Preview Collapse
+      var togglePreviewBtn = document.getElementById('toggle-preview-btn');
+      var previewPanel = document.getElementById('panel-preview');
+      var studioGrid = document.getElementById('studio-grid');
+      if (togglePreviewBtn) {
+        togglePreviewBtn.addEventListener('click', function () {
+          var hiding = !previewPanel.classList.contains('xl:hidden');
+          previewPanel.classList.toggle('xl:hidden', hiding);
+          previewPanel.classList.toggle('xl:flex', !hiding);
+          studioGrid.className = hiding
+            ? 'grid grid-cols-1 xl:grid-cols-[304px_minmax(0,1fr)] gap-gutter-md items-start'
+            : 'grid grid-cols-1 xl:grid-cols-[304px_minmax(0,1fr)_340px] gap-gutter-md items-start';
+          document.getElementById('toggle-preview-label').textContent = hiding ? 'Show Preview' : 'Hide Preview';
+        });
+      }
+
+      var toastTimer;
+      function showToast(msg) {
+        var toast = document.getElementById('toast');
+        document.getElementById('toast-message').textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.hidden = true; }, 3000);
+      }
+
+      function markDirty() {
+        state.dirty = true;
+        var pill = document.getElementById('doc-status-pill');
+        pill.className = 'inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-gutter-sm py-0.5 text-warning';
+        pill.querySelector('span').className = 'w-1.5 h-1.5 rounded-full bg-warning';
+        document.getElementById('doc-status-text').textContent = 'Unsaved Changes';
+        syncPreview();
+      }
+
+      function saveDraft() {
+        var pill = document.getElementById('doc-status-pill');
+        pill.className = 'inline-flex items-center gap-1.5 rounded-full bg-light-blue px-gutter-sm py-0.5 text-primary';
+        document.getElementById('doc-status-text').textContent = 'Saving...';
+        setTimeout(function () {
+          state.dirty = false;
+          pill.className = 'inline-flex items-center gap-1.5 rounded-full bg-success-soft px-gutter-sm py-0.5 text-success';
+          pill.querySelector('span').className = 'w-1.5 h-1.5 rounded-full bg-success';
+          document.getElementById('doc-status-text').textContent = 'Saved · Just now';
+          showToast('Draft saved successfully.');
+        }, 300);
+      }
+
+      // Brand context switching
+      document.getElementById('cfg-brand').addEventListener('change', function (e) {
+        var b = e.target.value;
+        var card = document.getElementById('brand-context-card');
+        if (!b || !BRANDS[b]) {
+          card.hidden = true;
+          document.getElementById('editor-brand-chip').textContent = 'No Brand';
+          document.getElementById('preview-account-name').textContent = 'Acme Marketing';
+        } else {
+          card.hidden = false;
+          document.getElementById('brand-ctx-name').textContent = b;
+          document.getElementById('brand-ctx-lang').textContent = BRANDS[b].lang;
+          document.getElementById('brand-ctx-voice').textContent = 'Voice: ' + BRANDS[b].voice;
+          document.getElementById('brand-ctx-restricted').textContent = 'Restricted: ' + BRANDS[b].restricted;
+          document.getElementById('editor-brand-chip').textContent = b;
+          document.getElementById('preview-account-name').textContent = b;
+        }
+        syncPreview();
+      });
+
+      // Source switching
+      document.querySelectorAll('[data-source]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-source');
+          document.querySelectorAll('[data-source]').forEach(function (b) {
+            var act = b === btn;
+            b.setAttribute('aria-pressed', act ? 'true' : 'false');
+            b.className = act ? 'rounded-sm py-1.5 bg-surface-card text-primary shadow-sm text-label-sm font-label' : 'rounded-sm py-1.5 text-on-surface-secondary hover:text-deep-navy text-label-sm font-label';
+          });
+          document.getElementById('source-idea-wrap').hidden = src !== 'idea';
+          document.getElementById('source-trend-wrap').hidden = src !== 'trend';
+        });
+      });
+
+      // Platform multi-select
+      document.querySelectorAll('#cfg-platforms [data-plat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pressed = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+          btn.className = !pressed
+            ? 'rounded-full px-gutter-sm py-1 bg-light-blue border border-soft-blue text-primary text-label-sm font-label'
+            : 'rounded-full px-gutter-sm py-1 bg-surface border border-outline text-on-surface-secondary text-label-sm font-label';
+
+          var activePlats = Array.from(document.querySelectorAll('#cfg-platforms [aria-pressed="true"]')).map(function (b) { return b.getAttribute('data-plat'); });
+          if (activePlats.length === 0) activePlats = ['LinkedIn'];
+          var first = activePlats[0];
+          var fmtSelect = document.getElementById('cfg-format');
+          fmtSelect.innerHTML = (PLATFORM_FORMATS[first] || ['Text Post']).map(function (f) { return '<option value="' + f + '">' + f + '</option>'; }).join('');
+          document.getElementById('editor-platform-chip').textContent = first + ' · ' + fmtSelect.value;
+
+          var prevTabs = document.getElementById('preview-platform-tabs');
+          prevTabs.innerHTML = activePlats.map(function (p, idx) {
+            return '<button type="button" data-prev-plat="' + p + '" aria-pressed="' + (idx === 0 ? 'true' : 'false') + '" class="rounded-sm px-2 py-1 ' + (idx === 0 ? 'bg-surface-card text-primary shadow-sm' : 'text-on-surface-secondary hover:text-deep-navy') + ' text-label-sm font-label">' + p + '</button>';
+          }).join('');
+          state.activePlatPreview = first;
+          syncPreview();
+        });
+      });
+
+      document.getElementById('preview-platform-tabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-prev-plat]');
+        if (!btn) return;
+        state.activePlatPreview = btn.getAttribute('data-prev-plat');
+        document.querySelectorAll('#preview-platform-tabs [data-prev-plat]').forEach(function (b) {
+          var act = b === btn;
+          b.setAttribute('aria-pressed', act ? 'true' : 'false');
+          b.className = act ? 'rounded-sm px-2 py-1 bg-surface-card text-primary shadow-sm text-label-sm font-label' : 'rounded-sm px-2 py-1 text-on-surface-secondary hover:text-deep-navy text-label-sm font-label';
+        });
+        syncPreview();
+      });
+
+      // Tone chips
+      document.querySelectorAll('#cfg-tones [data-tone]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', p ? 'false' : 'true');
+          btn.className = !p
+            ? 'rounded-full px-2.5 py-1 bg-light-blue border border-soft-blue text-primary text-label-sm font-label'
+            : 'rounded-full px-2.5 py-1 bg-surface border border-outline text-on-surface-secondary text-label-sm font-label';
+        });
+      });
+
+      // Variation switching
+      document.getElementById('variation-tabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-var]');
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute('data-var'), 10);
+        state.activeVar = idx;
+        document.querySelectorAll('#variation-tabs [data-var]').forEach(function (b) {
+          var act = b === btn;
+          b.setAttribute('aria-selected', act ? 'true' : 'false');
+          b.className = act ? 'rounded-full px-gutter-sm py-1 bg-primary text-on-primary text-label-sm font-label' : 'rounded-full px-gutter-sm py-1 bg-surface border border-outline text-on-surface-secondary hover:text-deep-navy text-label-sm font-label';
+        });
+        var v = variations[idx % variations.length];
+        document.getElementById('editor-hook').value = v.hook;
+        document.getElementById('editor-body').value = v.body;
+        document.getElementById('editor-cta').value = v.cta;
+        document.getElementById('editor-hashtags').value = v.hashtags;
+        syncPreview();
+      });
+
+      // Generate Content
+      document.getElementById('generate-content-btn').addEventListener('click', function () {
+        var loading = document.getElementById('ai-gen-loading');
+        loading.hidden = false;
+        setTimeout(function () {
+          loading.hidden = true;
+          showToast('Generated fresh content variations.');
+          syncPreview();
+        }, 650);
+      });
+      document.getElementById('cancel-gen-btn').addEventListener('click', function () {
+        document.getElementById('ai-gen-loading').hidden = true;
+      });
+
+      // AI Assist Toolbar
+      var AI_REVISIONS = {
+        improve: 'AI drafts in seconds—yet without a human editorial check, brand voice drifts. Use this 5-step QA gate before every publish.',
+        shorter: '5 quick QA checks before your AI-assisted post goes live:\n1. Brand voice\n2. Verified claims\n3. Clear takeaway\n4. Zero hype words\n5. Mobile formatting',
+        expand: 'Before hitting publish, run every AI-assisted draft through five editorial checkpoints: verify voice consistency, ground every metric in real product data, sharpen the opening hook, scan for restricted terms, and preview on mobile.',
+        grammar: 'AI can draft a social post in 10 seconds, but without human review, your brand voice drifts.',
+        hooks: 'Option A: Most B2B teams don’t have an AI speed problem—they have an editorial QA gap.\nOption B: 5 checks we run before any AI-assisted post goes live.',
+        cta: 'Save this 5-step QA checklist for your next content sprint, and drop your team’s #1 review rule below.',
+        hashtags: '#B2BMarketing #ContentOperations #AIWorkflows #BrandVoice #SocialStrategy'
+      };
+
+      document.querySelectorAll('[data-ai-assist]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-ai-assist');
+          state.pendingRevision = { key: key, text: AI_REVISIONS[key] };
+          document.getElementById('ai-revision-label').textContent = 'AI Suggestion — ' + btn.textContent;
+          document.getElementById('ai-revision-text').textContent = AI_REVISIONS[key];
+          document.getElementById('ai-revision-box').hidden = false;
+        });
+      });
+
+      document.getElementById('ai-rev-dismiss').addEventListener('click', function () {
+        document.getElementById('ai-revision-box').hidden = true;
+      });
+      document.getElementById('ai-rev-replace').addEventListener('click', function () {
+        if (!state.pendingRevision) return;
+        if (state.pendingRevision.key === 'cta') document.getElementById('editor-cta').value = state.pendingRevision.text;
+        else if (state.pendingRevision.key === 'hashtags') document.getElementById('editor-hashtags').value = state.pendingRevision.text;
+        else if (state.pendingRevision.key === 'hooks') document.getElementById('editor-hook').value = state.pendingRevision.text.split('\n')[0].replace('Option A: ', '');
+        else document.getElementById('editor-body').value = state.pendingRevision.text;
+        document.getElementById('ai-revision-box').hidden = true;
+        markDirty();
+        showToast('Applied AI suggestion.');
+      });
+      document.getElementById('ai-rev-insert').addEventListener('click', function () {
+        if (!state.pendingRevision) return;
+        var bodyEl = document.getElementById('editor-body');
+        bodyEl.value = bodyEl.value + '\n\n' + state.pendingRevision.text;
+        document.getElementById('ai-revision-box').hidden = true;
+        markDirty();
+        showToast('Inserted AI suggestion.');
+      });
+
+      // Live Preview & Quality Sync
+      function syncPreview() {
+        var hook = document.getElementById('editor-hook').value.trim();
+        var body = document.getElementById('editor-body').value.trim();
+        var cta = document.getElementById('editor-cta').value.trim();
+        var tags = document.getElementById('editor-hashtags').value.trim();
+
+        var full = [hook, body, cta].filter(Boolean).join('\n\n');
+        document.getElementById('preview-copy').textContent = full;
+        document.getElementById('preview-hashtags').textContent = tags;
+        document.getElementById('preview-meta').textContent = state.activePlatPreview + ' · Draft Preview';
+
+        var totalChars = full.length + (tags ? tags.length + 1 : 0);
+        var words = full ? full.split(/\s+/).length : 0;
+        document.getElementById('char-count-label').textContent = totalChars + ' characters';
+        document.getElementById('word-count-label').textContent = words + ' words';
+
+        document.getElementById('qc-cta').textContent = cta ? 'Passed' : 'Needs Review';
+        document.getElementById('qc-cta').className = cta ? 'rounded-full bg-success-soft px-2 py-0.5 text-label-sm font-label text-success' : 'rounded-full bg-warning-soft px-2 py-0.5 text-label-sm font-label text-warning';
+
+        document.getElementById('qc-hashtags').textContent = tags ? 'Passed' : 'Needs Review';
+        document.getElementById('qc-hashtags').className = tags ? 'rounded-full bg-success-soft px-2 py-0.5 text-label-sm font-label text-success' : 'rounded-full bg-warning-soft px-2 py-0.5 text-label-sm font-label text-warning';
+
+        var hasRestricted = /revolutionary|10x guaranteed/i.test(full);
+        document.getElementById('qc-restricted').textContent = hasRestricted ? 'Needs Review' : 'Passed';
+        document.getElementById('qc-restricted').className = hasRestricted ? 'rounded-full bg-error-soft px-2 py-0.5 text-label-sm font-label text-error' : 'rounded-full bg-success-soft px-2 py-0.5 text-label-sm font-label text-success';
+      }
+
+      ['editor-title', 'editor-hook', 'editor-body', 'editor-cta', 'editor-hashtags'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', markDirty);
+      });
+
+      // Save & Drafts
+      document.getElementById('header-save-btn').addEventListener('click', saveDraft);
+      document.getElementById('footer-save-btn').addEventListener('click', saveDraft);
+      document.getElementById('send-review-btn').addEventListener('click', function () {
+        showToast('Draft sent to team review queue.');
+      });
+      document.getElementById('create-new-btn').addEventListener('click', function () {
+        document.getElementById('editor-title').value = 'Untitled Content Draft';
+        document.getElementById('editor-hook').value = '';
+        document.getElementById('editor-body').value = '';
+        document.getElementById('editor-cta').value = '';
+        document.getElementById('editor-hashtags').value = '';
+        markDirty();
+      });
+
+      // Media Modal
+      var mediaModal = document.getElementById('media-modal');
+      document.getElementById('open-media-btn').addEventListener('click', function () { mediaModal.hidden = false; });
+      document.getElementById('close-media-btn').addEventListener('click', function () { mediaModal.hidden = true; });
+      document.getElementById('remove-media-btn').addEventListener('click', function () {
+        document.getElementById('media-name-label').textContent = 'No media attached';
+        document.getElementById('media-meta-label').textContent = 'Optional visual asset';
+        document.getElementById('preview-media-box').hidden = true;
+        markDirty();
+      });
+      document.querySelectorAll('[data-pick-media]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var parts = btn.getAttribute('data-pick-media').split('|');
+          document.getElementById('media-name-label').textContent = parts[0];
+          document.getElementById('media-meta-label').textContent = parts[1];
+          document.getElementById('preview-media-caption').textContent = parts[0];
+          document.getElementById('preview-media-box').hidden = false;
+          mediaModal.hidden = true;
+          markDirty();
+        });
+      });
+
+      // Drafts Modal
+      var draftsModal = document.getElementById('drafts-modal');
+      document.getElementById('open-drafts-btn').addEventListener('click', function () {
+        document.getElementById('drafts-list').innerHTML = savedDrafts.map(function (d) {
+          return (
+            '<div class="p-gutter-sm rounded border border-outline bg-surface flex items-center justify-between gap-gutter-sm">' +
+              '<div class="flex flex-col">' +
+                '<span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">' + d.title + '</span>' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">' + d.brand + ' · ' + d.platform + ' · ' + d.updated + '</span>' +
+              '</div>' +
+              '<button type="button" onclick="document.getElementById(\'drafts-modal\').hidden=true" class="rounded bg-primary text-on-primary px-gutter-sm py-1 text-label-sm font-label">Open</button>' +
+            '</div>'
+          );
+        }).join('');
+        draftsModal.hidden = false;
+      });
+      document.getElementById('close-drafts-btn').addEventListener('click', function () { draftsModal.hidden = true; });
+
+      syncPreview();
+    })();
+  </script>
+
+
+</body></html>
