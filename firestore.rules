@@ -1,0 +1,765 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidMembershipId(id) {
+      return id is string && id.size() >= 3 && id.size() <= 258 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidBoundedList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function authEmailLower() {
+      return ('email' in request.auth.token && request.auth.token.email is string)
+        ? request.auth.token.email.lower()
+        : '';
+    }
+
+    function isBootstrapSuperAdminEmail() {
+      return isVerified() && authEmailLower() == 'velnixsolutions@gmail.com';
+    }
+
+    function isSuperAdmin() {
+      return isVerified() && (
+        isBootstrapSuperAdminEmail() ||
+        (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'super_admin'
+        )
+      );
+    }
+
+    function membershipDocPath(workspaceId, userId) {
+      return /databases/$(database)/documents/memberships/$(workspaceId + '_' + userId);
+    }
+
+    function hasMembershipDoc(workspaceId) {
+      return isValidId(workspaceId) && exists(membershipDocPath(workspaceId, request.auth.uid));
+    }
+
+    function getMembershipDoc(workspaceId) {
+      return get(membershipDocPath(workspaceId, request.auth.uid)).data;
+    }
+
+    function isActiveMember(workspaceId) {
+      return hasMembershipDoc(workspaceId) && getMembershipDoc(workspaceId).status == 'active';
+    }
+
+    function hasWorkspaceRole(workspaceId, allowedRoles) {
+      return isActiveMember(workspaceId) && getMembershipDoc(workspaceId).role in allowedRoles;
+    }
+
+    function isWorkspaceOwner(workspaceId) {
+      return isValidId(workspaceId) &&
+        exists(/databases/$(database)/documents/workspaces/$(workspaceId)) &&
+        get(/databases/$(database)/documents/workspaces/$(workspaceId)).data.ownerId == request.auth.uid;
+    }
+
+    function canReadWorkspace(workspaceId) {
+      return isSuperAdmin() || isWorkspaceOwner(workspaceId) || isActiveMember(workspaceId);
+    }
+
+    function canWriteWorkspaceContent(workspaceId) {
+      return isSuperAdmin() ||
+        isWorkspaceOwner(workspaceId) ||
+        hasWorkspaceRole(workspaceId, ['org_admin', 'manager', 'member']);
+    }
+
+    function canManageWorkspace(workspaceId) {
+      return isSuperAdmin() ||
+        isWorkspaceOwner(workspaceId) ||
+        hasWorkspaceRole(workspaceId, ['org_admin', 'manager']);
+    }
+
+    function canAdministerWorkspace(workspaceId) {
+      return isSuperAdmin() ||
+        isWorkspaceOwner(workspaceId) ||
+        hasWorkspaceRole(workspaceId, ['org_admin']);
+    }
+
+    // Entity Validation Blueprints
+    function isValidUserProfile(data, userId) {
+      return data.uid == userId &&
+        isValidId(data.uid) &&
+        isValidString(data.email, 3, 254) &&
+        isValidString(data.fullName, 1, 120) &&
+        isValidString(data.initials, 1, 4) &&
+        isValidString(data.role, 1, 60) &&
+        data.onboardingCompleted is bool &&
+        (!('goals' in data) || isValidBoundedList(data.goals, 10)) &&
+        (!('platforms' in data) || isValidBoundedList(data.platforms, 10)) &&
+        (!('activeWorkspaceId' in data) || isValidId(data.activeWorkspaceId)) &&
+        (!('themePreference' in data) || data.themePreference in ['light', 'dark', 'system']) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data, userId) {
+      return data.uid == userId &&
+        isValidId(data.uid) &&
+        isValidString(data.email, 3, 254) &&
+        data.role == 'super_admin' &&
+        (!('grantedBy' in data) || isValidString(data.grantedBy, 1, 128)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOrganization(data, orgId) {
+      return data.id == orgId &&
+        isValidId(data.id) &&
+        isValidId(data.ownerId) &&
+        isValidString(data.name, 1, 120) &&
+        (!('slug' in data) || isValidString(data.slug, 1, 80)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspace(data, workspaceId) {
+      return data.id == workspaceId &&
+        isValidId(data.id) &&
+        (!('orgId' in data) || isValidId(data.orgId)) &&
+        isValidId(data.ownerId) &&
+        isValidString(data.name, 1, 120) &&
+        (!('description' in data) || isValidString(data.description, 0, 500)) &&
+        isValidString(data.industry, 1, 80) &&
+        isValidString(data.timezone, 1, 80) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMembership(data, membershipId) {
+      return data.id == membershipId &&
+        isValidMembershipId(data.id) &&
+        isValidId(data.workspaceId) &&
+        isValidId(data.orgId) &&
+        isValidId(data.userId) &&
+        membershipId == (data.workspaceId + '_' + data.userId) &&
+        isValidString(data.email, 3, 254) &&
+        isValidString(data.fullName, 1, 120) &&
+        isValidString(data.initials, 1, 4) &&
+        data.role in ['super_admin', 'org_admin', 'manager', 'member', 'viewer'] &&
+        data.status in ['active', 'suspended'] &&
+        (!('invitedBy' in data) || isValidString(data.invitedBy, 0, 120)) &&
+        (!('invitationId' in data) || isValidId(data.invitationId)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInvitation(data, invitationId) {
+      return data.id == invitationId &&
+        isValidId(data.id) &&
+        isValidId(data.orgId) &&
+        isValidId(data.workspaceId) &&
+        isValidString(data.workspaceName, 1, 120) &&
+        isValidString(data.email, 3, 254) &&
+        data.role in ['org_admin', 'manager', 'member', 'viewer'] &&
+        data.status in ['pending', 'accepted', 'declined', 'revoked'] &&
+        isValidId(data.invitedByUid) &&
+        isValidString(data.invitedByName, 1, 120) &&
+        isValidString(data.expiresAt, 1, 40) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data, logId) {
+      return data.id == logId &&
+        isValidId(data.id) &&
+        (!('orgId' in data) || isValidString(data.orgId, 0, 128)) &&
+        (!('workspaceId' in data) || isValidString(data.workspaceId, 0, 128)) &&
+        isValidId(data.actorUid) &&
+        isValidString(data.actorEmail, 0, 254) &&
+        isValidString(data.actorRole, 1, 40) &&
+        isValidString(data.action, 1, 80) &&
+        isValidString(data.targetType, 1, 60) &&
+        (!('targetId' in data) || isValidString(data.targetId, 0, 128)) &&
+        data.outcome in ['allowed', 'denied'] &&
+        (!('details' in data) || isValidString(data.details, 0, 500)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidBrand(data, workspaceId, brandId) {
+      return data.id == brandId &&
+        isValidId(data.id) &&
+        data.workspaceId == workspaceId &&
+        isValidId(data.workspaceId) &&
+        isValidId(data.ownerId) &&
+        isValidString(data.name, 1, 120) &&
+        isValidString(data.initials, 1, 4) &&
+        isValidString(data.industry, 1, 80) &&
+        (!('description' in data) || isValidString(data.description, 0, 1000)) &&
+        (!('audience' in data) || isValidString(data.audience, 0, 500)) &&
+        (!('voices' in data) || isValidBoundedList(data.voices, 10)) &&
+        (!('language' in data) || isValidString(data.language, 1, 20)) &&
+        (!('restrictedTerms' in data) || isValidString(data.restrictedTerms, 0, 500)) &&
+        data.status in ['Active', 'Archived'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidContentIdea(data, workspaceId, ideaId) {
+      return data.id == ideaId &&
+        isValidId(data.id) &&
+        data.workspaceId == workspaceId &&
+        isValidId(data.workspaceId) &&
+        isValidId(data.ownerId) &&
+        isValidString(data.title, 1, 150) &&
+        (!('description' in data) || isValidString(data.description, 0, 1500)) &&
+        (!('angle' in data) || isValidString(data.angle, 0, 500)) &&
+        (!('brand' in data) || isValidString(data.brand, 0, 120)) &&
+        (!('category' in data) || isValidString(data.category, 0, 80)) &&
+        data.priority in ['High', 'Medium', 'Low'] &&
+        data.status in ['Inbox', 'In Progress', 'Ready to Create', 'Archived'] &&
+        isValidString(data.platform, 1, 40) &&
+        (!('format' in data) || isValidString(data.format, 0, 60)) &&
+        (!('source' in data) || isValidString(data.source, 0, 60)) &&
+        (!('relatedTrend' in data) || isValidString(data.relatedTrend, 0, 200)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidContentDraft(data, workspaceId, draftId) {
+      return data.id == draftId &&
+        isValidId(data.id) &&
+        data.workspaceId == workspaceId &&
+        isValidId(data.workspaceId) &&
+        isValidId(data.ownerId) &&
+        isValidString(data.title, 1, 200) &&
+        (!('brand' in data) || isValidString(data.brand, 0, 120)) &&
+        isValidString(data.platform, 1, 40) &&
+        (!('format' in data) || isValidString(data.format, 0, 60)) &&
+        data.status in ['Draft', 'In Review', 'Approved', 'Scheduled'] &&
+        (!('hook' in data) || isValidString(data.hook, 0, 1000)) &&
+        (!('body' in data) || isValidString(data.body, 0, 8000)) &&
+        (!('cta' in data) || isValidString(data.cta, 0, 1000)) &&
+        (!('hashtags' in data) || isValidString(data.hashtags, 0, 1000)) &&
+        (!('mediaName' in data) || isValidString(data.mediaName, 0, 200)) &&
+        (!('mediaMeta' in data) || isValidString(data.mediaMeta, 0, 200)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMediaAsset(data, workspaceId, mediaId) {
+      return data.id == mediaId &&
+        isValidId(data.id) &&
+        data.workspaceId == workspaceId &&
+        isValidId(data.workspaceId) &&
+        isValidId(data.ownerId) &&
+        isValidString(data.filename, 1, 180) &&
+        data.type in ['image', 'video'] &&
+        isValidString(data.format, 1, 16) &&
+        (!('dimensions' in data) || isValidString(data.dimensions, 0, 40)) &&
+        (!('sizeMB' in data) || (data.sizeMB is number && data.sizeMB >= 0 && data.sizeMB <= 5000)) &&
+        isValidString(data.brand, 1, 120) &&
+        (!('tags' in data) || isValidBoundedList(data.tags, 15)) &&
+        (!('alt' in data) || isValidString(data.alt, 0, 500)) &&
+        (!('artwork' in data) || isValidString(data.artwork, 0, 40)) &&
+        (!('accent' in data) || isValidString(data.accent, 0, 40)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCalendarPost(data, workspaceId, postId) {
+      return data.id == postId &&
+        isValidId(data.id) &&
+        data.workspaceId == workspaceId &&
+        isValidId(data.workspaceId) &&
+        isValidId(data.ownerId) &&
+        isValidString(data.date, 10, 10) &&
+        isValidString(data.time, 5, 5) &&
+        (!('timeLabel' in data) || isValidString(data.timeLabel, 0, 20)) &&
+        isValidString(data.title, 1, 200) &&
+        isValidString(data.platform, 1, 40) &&
+        (!('brand' in data) || isValidString(data.brand, 0, 120)) &&
+        (!('type' in data) || isValidString(data.type, 0, 60)) &&
+        data.status in ['Scheduled', 'Draft', 'Published', 'Publishing', 'Failed'] &&
+        (!('version' in data) || isValidString(data.version, 0, 40)) &&
+        (!('thumb' in data) || isValidString(data.thumb, 0, 40)) &&
+        (!('copy' in data) || isValidString(data.copy, 0, 2000)) &&
+        (!('timezone' in data) || isValidString(data.timezone, 0, 80)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSocialAccount(data, workspaceId, accountId) {
+      return data.id == accountId &&
+        isValidId(data.id) &&
+        data.workspaceId == workspaceId &&
+        isValidId(data.workspaceId) &&
+        isValidId(data.ownerId) &&
+        isValidString(data.platform, 1, 40) &&
+        isValidString(data.name, 1, 120) &&
+        (!('handle' in data) || isValidString(data.handle, 0, 120)) &&
+        (!('initials' in data) || isValidString(data.initials, 0, 4)) &&
+        (!('accountType' in data) || isValidString(data.accountType, 0, 80)) &&
+        (!('platformId' in data) || isValidString(data.platformId, 0, 120)) &&
+        data.status in ['Active', 'Reauthorization Required', 'Expiring Soon', 'Connection Error'] &&
+        data.eligibility in ['Eligible', 'Paused'] &&
+        (!('connectedBy' in data) || isValidString(data.connectedBy, 0, 120)) &&
+        (!('connectedDate' in data) || isValidString(data.connectedDate, 0, 40)) &&
+        (!('lastSync' in data) || isValidString(data.lastSync, 0, 40)) &&
+        (!('permissionsSummary' in data) || isValidString(data.permissionsSummary, 0, 240)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Platform Super Admin Registry
+    match /admins/{userId} {
+      allow get: if isVerified() && isValidId(userId) && (request.auth.uid == userId || isSuperAdmin());
+      allow list: if isVerified() && isSuperAdmin();
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        incoming().keys().hasAll(['uid', 'email', 'role', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'email', 'role', 'grantedBy', 'createdAt', 'updatedAt']) &&
+        isValidAdminRecord(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (isSuperAdmin() || (request.auth.uid == userId && isBootstrapSuperAdminEmail()));
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(userId) && isSuperAdmin() && request.auth.uid != userId;
+    }
+
+    // Users Collection (Strict PII Isolation: Owner or Super Admin, No List)
+    match /users/{userId} {
+      allow get: if isVerified() && isValidId(userId) && (request.auth.uid == userId || isSuperAdmin());
+      allow list: if false;
+      allow create: if isVerified() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        incoming().keys().hasAll(['uid', 'email', 'fullName', 'initials', 'role', 'onboardingCompleted', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['uid', 'email', 'fullName', 'initials', 'role', 'goals', 'platforms', 'onboardingCompleted', 'activeWorkspaceId', 'themePreference', 'createdAt', 'updatedAt']) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'initials', 'role', 'goals', 'platforms', 'onboardingCompleted', 'activeWorkspaceId', 'themePreference', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Organizations Collection (Multi-Tenant Root)
+    match /organizations/{orgId} {
+      allow get: if isVerified() && isValidId(orgId) && (isSuperAdmin() || existing().ownerId == request.auth.uid);
+      allow list: if isVerified() && (isSuperAdmin() || resource.data.ownerId == request.auth.uid);
+      allow create: if isVerified() &&
+        isValidId(orgId) &&
+        incoming().keys().hasAll(['id', 'name', 'ownerId', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['id', 'name', 'ownerId', 'slug', 'createdAt', 'updatedAt']) &&
+        isValidOrganization(incoming(), orgId) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(orgId) &&
+        (isSuperAdmin() || existing().ownerId == request.auth.uid) &&
+        isValidOrganization(incoming(), orgId) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'slug', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(orgId) && (isSuperAdmin() || existing().ownerId == request.auth.uid);
+    }
+
+    // Workspaces Collection (Master Tenant Container)
+    match /workspaces/{workspaceId} {
+      allow get: if isVerified() && isValidId(workspaceId) && canReadWorkspace(workspaceId);
+      allow list: if isVerified() && (
+        isSuperAdmin() ||
+        resource.data.ownerId == request.auth.uid ||
+        isActiveMember(resource.id)
+      );
+      allow create: if isVerified() &&
+        isValidId(workspaceId) &&
+        incoming().keys().hasAll(['id', 'ownerId', 'name', 'industry', 'timezone', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['id', 'orgId', 'ownerId', 'name', 'description', 'industry', 'timezone', 'createdAt', 'updatedAt']) &&
+        isValidWorkspace(incoming(), workspaceId) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(workspaceId) &&
+        canManageWorkspace(workspaceId) &&
+        isValidWorkspace(incoming(), workspaceId) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        (!('orgId' in existing()) || incoming().orgId == existing().orgId) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'industry', 'timezone', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(workspaceId) && canAdministerWorkspace(workspaceId);
+
+      // Subcollection: Brands
+      match /brands/{brandId} {
+        allow get: if isVerified() && isValidId(workspaceId) && isValidId(brandId) && canReadWorkspace(workspaceId);
+        allow list: if isVerified() && isValidId(workspaceId) && canReadWorkspace(workspaceId);
+        allow create: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(brandId) &&
+          incoming().keys().hasAll(['id', 'workspaceId', 'ownerId', 'name', 'initials', 'industry', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['id', 'workspaceId', 'ownerId', 'name', 'initials', 'industry', 'description', 'audience', 'voices', 'language', 'restrictedTerms', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().ownerId == request.auth.uid &&
+          isValidBrand(incoming(), workspaceId, brandId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          canWriteWorkspaceContent(workspaceId);
+        allow update: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(brandId) &&
+          isValidBrand(incoming(), workspaceId, brandId) &&
+          incoming().id == existing().id &&
+          incoming().workspaceId == existing().workspaceId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          canWriteWorkspaceContent(workspaceId) &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'initials', 'industry', 'description', 'audience', 'voices', 'language', 'restrictedTerms', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          );
+        allow delete: if isVerified() && isValidId(workspaceId) && isValidId(brandId) && canWriteWorkspaceContent(workspaceId);
+      }
+
+      // Subcollection: Content Ideas
+      match /ideas/{ideaId} {
+        allow get: if isVerified() && isValidId(workspaceId) && isValidId(ideaId) && canReadWorkspace(workspaceId);
+        allow list: if isVerified() && isValidId(workspaceId) && canReadWorkspace(workspaceId);
+        allow create: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(ideaId) &&
+          incoming().keys().hasAll(['id', 'workspaceId', 'ownerId', 'title', 'priority', 'status', 'platform', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['id', 'workspaceId', 'ownerId', 'title', 'description', 'angle', 'brand', 'category', 'priority', 'status', 'platform', 'format', 'source', 'relatedTrend', 'createdAt', 'updatedAt']) &&
+          incoming().ownerId == request.auth.uid &&
+          isValidContentIdea(incoming(), workspaceId, ideaId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          canWriteWorkspaceContent(workspaceId);
+        allow update: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(ideaId) &&
+          isValidContentIdea(incoming(), workspaceId, ideaId) &&
+          incoming().id == existing().id &&
+          incoming().workspaceId == existing().workspaceId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          canWriteWorkspaceContent(workspaceId) &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'angle', 'brand', 'category', 'priority', 'status', 'platform', 'format', 'relatedTrend', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          );
+        allow delete: if isVerified() && isValidId(workspaceId) && isValidId(ideaId) && canWriteWorkspaceContent(workspaceId);
+      }
+
+      // Subcollection: Content Drafts
+      match /drafts/{draftId} {
+        allow get: if isVerified() && isValidId(workspaceId) && isValidId(draftId) && canReadWorkspace(workspaceId);
+        allow list: if isVerified() && isValidId(workspaceId) && canReadWorkspace(workspaceId);
+        allow create: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(draftId) &&
+          incoming().keys().hasAll(['id', 'workspaceId', 'ownerId', 'title', 'platform', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['id', 'workspaceId', 'ownerId', 'title', 'brand', 'platform', 'format', 'status', 'hook', 'body', 'cta', 'hashtags', 'mediaName', 'mediaMeta', 'createdAt', 'updatedAt']) &&
+          incoming().ownerId == request.auth.uid &&
+          isValidContentDraft(incoming(), workspaceId, draftId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          canWriteWorkspaceContent(workspaceId);
+        allow update: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(draftId) &&
+          isValidContentDraft(incoming(), workspaceId, draftId) &&
+          incoming().id == existing().id &&
+          incoming().workspaceId == existing().workspaceId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          canWriteWorkspaceContent(workspaceId) &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'brand', 'platform', 'format', 'status', 'hook', 'body', 'cta', 'hashtags', 'mediaName', 'mediaMeta', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          );
+        allow delete: if isVerified() && isValidId(workspaceId) && isValidId(draftId) && canWriteWorkspaceContent(workspaceId);
+      }
+
+      // Subcollection: Media Library
+      match /media/{mediaId} {
+        allow get: if isVerified() && isValidId(workspaceId) && isValidId(mediaId) && canReadWorkspace(workspaceId);
+        allow list: if isVerified() && isValidId(workspaceId) && canReadWorkspace(workspaceId);
+        allow create: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(mediaId) &&
+          incoming().keys().hasAll(['id', 'workspaceId', 'ownerId', 'filename', 'type', 'format', 'brand', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['id', 'workspaceId', 'ownerId', 'filename', 'type', 'format', 'dimensions', 'sizeMB', 'brand', 'tags', 'alt', 'artwork', 'accent', 'createdAt', 'updatedAt']) &&
+          incoming().ownerId == request.auth.uid &&
+          isValidMediaAsset(incoming(), workspaceId, mediaId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          canWriteWorkspaceContent(workspaceId);
+        allow update: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(mediaId) &&
+          isValidMediaAsset(incoming(), workspaceId, mediaId) &&
+          incoming().id == existing().id &&
+          incoming().workspaceId == existing().workspaceId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          canWriteWorkspaceContent(workspaceId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['filename', 'brand', 'tags', 'alt', 'updatedAt']);
+        allow delete: if isVerified() && isValidId(workspaceId) && isValidId(mediaId) && canWriteWorkspaceContent(workspaceId);
+      }
+
+      // Subcollection: Calendar Posts
+      match /calendarPosts/{postId} {
+        allow get: if isVerified() && isValidId(workspaceId) && isValidId(postId) && canReadWorkspace(workspaceId);
+        allow list: if isVerified() && isValidId(workspaceId) && canReadWorkspace(workspaceId);
+        allow create: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(postId) &&
+          incoming().keys().hasAll(['id', 'workspaceId', 'ownerId', 'date', 'time', 'title', 'platform', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['id', 'workspaceId', 'ownerId', 'date', 'time', 'timeLabel', 'title', 'platform', 'brand', 'type', 'status', 'version', 'thumb', 'copy', 'timezone', 'createdAt', 'updatedAt']) &&
+          incoming().ownerId == request.auth.uid &&
+          isValidCalendarPost(incoming(), workspaceId, postId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          canWriteWorkspaceContent(workspaceId);
+        allow update: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(postId) &&
+          isValidCalendarPost(incoming(), workspaceId, postId) &&
+          incoming().id == existing().id &&
+          incoming().workspaceId == existing().workspaceId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          canWriteWorkspaceContent(workspaceId) &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['date', 'time', 'timeLabel', 'platform', 'brand', 'status', 'timezone', 'copy', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          );
+        allow delete: if isVerified() && isValidId(workspaceId) && isValidId(postId) && canWriteWorkspaceContent(workspaceId);
+      }
+
+      // Subcollection: Social Accounts (Managers, Org Admins, Super Admins only for mutations)
+      match /socialAccounts/{accountId} {
+        allow get: if isVerified() && isValidId(workspaceId) && isValidId(accountId) && canReadWorkspace(workspaceId);
+        allow list: if isVerified() && isValidId(workspaceId) && canReadWorkspace(workspaceId);
+        allow create: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(accountId) &&
+          incoming().keys().hasAll(['id', 'workspaceId', 'ownerId', 'platform', 'name', 'status', 'eligibility', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['id', 'workspaceId', 'ownerId', 'platform', 'name', 'handle', 'initials', 'accountType', 'platformId', 'status', 'eligibility', 'connectedBy', 'connectedDate', 'lastSync', 'permissionsSummary', 'createdAt', 'updatedAt']) &&
+          incoming().ownerId == request.auth.uid &&
+          isValidSocialAccount(incoming(), workspaceId, accountId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          canManageWorkspace(workspaceId);
+        allow update: if isVerified() &&
+          isValidId(workspaceId) &&
+          isValidId(accountId) &&
+          isValidSocialAccount(incoming(), workspaceId, accountId) &&
+          incoming().id == existing().id &&
+          incoming().workspaceId == existing().workspaceId &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          canManageWorkspace(workspaceId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'eligibility', 'lastSync', 'permissionsSummary', 'updatedAt']);
+        allow delete: if isVerified() && isValidId(workspaceId) && isValidId(accountId) && canManageWorkspace(workspaceId);
+      }
+    }
+
+    // Explicit Workspace Memberships Collection (Master RBAC Gate)
+    match /memberships/{membershipId} {
+      allow get: if isVerified() && isValidMembershipId(membershipId) && (
+        isSuperAdmin() ||
+        existing().userId == request.auth.uid ||
+        canReadWorkspace(existing().workspaceId)
+      );
+      allow list: if isVerified() && (
+        isSuperAdmin() ||
+        resource.data.userId == request.auth.uid ||
+        canReadWorkspace(resource.data.workspaceId)
+      );
+      allow create: if isVerified() &&
+        isValidMembershipId(membershipId) &&
+        incoming().keys().hasAll(['id', 'workspaceId', 'orgId', 'userId', 'email', 'fullName', 'initials', 'role', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['id', 'workspaceId', 'orgId', 'userId', 'email', 'fullName', 'initials', 'role', 'status', 'invitedBy', 'invitationId', 'createdAt', 'updatedAt']) &&
+        isValidMembership(incoming(), membershipId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          isSuperAdmin() ||
+          (
+            canAdministerWorkspace(incoming().workspaceId) &&
+            incoming().role != 'super_admin'
+          ) ||
+          (
+            hasWorkspaceRole(incoming().workspaceId, ['manager']) &&
+            incoming().role in ['manager', 'member', 'viewer']
+          ) ||
+          (
+            incoming().userId == request.auth.uid &&
+            incoming().role == 'org_admin' &&
+            incoming().status == 'active' &&
+            isWorkspaceOwner(incoming().workspaceId)
+          ) ||
+          (
+            incoming().userId == request.auth.uid &&
+            incoming().status == 'active' &&
+            'invitationId' in incoming() &&
+            isValidId(incoming().invitationId) &&
+            exists(/databases/$(database)/documents/invitations/$(incoming().invitationId)) &&
+            get(/databases/$(database)/documents/invitations/$(incoming().invitationId)).data.status == 'pending' &&
+            get(/databases/$(database)/documents/invitations/$(incoming().invitationId)).data.email == authEmailLower() &&
+            get(/databases/$(database)/documents/invitations/$(incoming().invitationId)).data.workspaceId == incoming().workspaceId &&
+            get(/databases/$(database)/documents/invitations/$(incoming().invitationId)).data.orgId == incoming().orgId &&
+            get(/databases/$(database)/documents/invitations/$(incoming().invitationId)).data.role == incoming().role
+          )
+        );
+      allow update: if isVerified() &&
+        isValidMembershipId(membershipId) &&
+        isValidMembership(incoming(), membershipId) &&
+        incoming().id == existing().id &&
+        incoming().workspaceId == existing().workspaceId &&
+        incoming().orgId == existing().orgId &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['role', 'status', 'fullName', 'initials', 'updatedAt']) &&
+        (
+          isSuperAdmin() ||
+          (
+            canAdministerWorkspace(existing().workspaceId) &&
+            existing().role != 'super_admin' &&
+            incoming().role != 'super_admin'
+          ) ||
+          (
+            hasWorkspaceRole(existing().workspaceId, ['manager']) &&
+            existing().userId != request.auth.uid &&
+            existing().role in ['manager', 'member', 'viewer'] &&
+            incoming().role in ['manager', 'member', 'viewer']
+          )
+        );
+      allow delete: if isVerified() && isValidMembershipId(membershipId) && (
+        isSuperAdmin() ||
+        (canAdministerWorkspace(existing().workspaceId) && existing().role != 'super_admin') ||
+        (hasWorkspaceRole(existing().workspaceId, ['manager']) && existing().role in ['manager', 'member', 'viewer'])
+      );
+    }
+
+    // Workspace Invitations Collection
+    match /invitations/{invitationId} {
+      allow get: if isVerified() && isValidId(invitationId) && (
+        isSuperAdmin() ||
+        existing().email == authEmailLower() ||
+        canManageWorkspace(existing().workspaceId)
+      );
+      allow list: if isVerified() && (
+        isSuperAdmin() ||
+        resource.data.email == authEmailLower() ||
+        canManageWorkspace(resource.data.workspaceId)
+      );
+      allow create: if isVerified() &&
+        isValidId(invitationId) &&
+        incoming().keys().hasAll(['id', 'orgId', 'workspaceId', 'workspaceName', 'email', 'role', 'status', 'invitedByUid', 'invitedByName', 'expiresAt', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['id', 'orgId', 'workspaceId', 'workspaceName', 'email', 'role', 'status', 'invitedByUid', 'invitedByName', 'expiresAt', 'createdAt', 'updatedAt']) &&
+        isValidInvitation(incoming(), invitationId) &&
+        incoming().invitedByUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          isSuperAdmin() ||
+          canAdministerWorkspace(incoming().workspaceId) ||
+          (hasWorkspaceRole(incoming().workspaceId, ['manager']) && incoming().role in ['manager', 'member', 'viewer'])
+        );
+      allow update: if isVerified() &&
+        isValidId(invitationId) &&
+        isValidInvitation(incoming(), invitationId) &&
+        incoming().id == existing().id &&
+        incoming().orgId == existing().orgId &&
+        incoming().workspaceId == existing().workspaceId &&
+        incoming().email == existing().email &&
+        incoming().role == existing().role &&
+        incoming().invitedByUid == existing().invitedByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            existing().email == authEmailLower() &&
+            existing().status == 'pending' &&
+            incoming().status in ['accepted', 'declined'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) ||
+          (
+            canManageWorkspace(existing().workspaceId) &&
+            incoming().status in ['pending', 'revoked'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'expiresAt', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerified() && isValidId(invitationId) && (
+        isSuperAdmin() ||
+        canManageWorkspace(existing().workspaceId)
+      );
+    }
+
+    // Immutable Authorization & Governance Audit Logs
+    match /auditLogs/{logId} {
+      allow get: if isVerified() && isValidId(logId) && (
+        isSuperAdmin() ||
+        existing().actorUid == request.auth.uid ||
+        (existing().workspaceId != '' && canManageWorkspace(existing().workspaceId))
+      );
+      allow list: if isVerified() && (
+        isSuperAdmin() ||
+        resource.data.actorUid == request.auth.uid ||
+        (resource.data.workspaceId != '' && canManageWorkspace(resource.data.workspaceId))
+      );
+      allow create: if isVerified() &&
+        isValidId(logId) &&
+        incoming().keys().hasAll(['id', 'actorUid', 'actorEmail', 'actorRole', 'action', 'targetType', 'outcome', 'createdAt']) &&
+        incoming().keys().hasOnly(['id', 'orgId', 'workspaceId', 'actorUid', 'actorEmail', 'actorRole', 'action', 'targetType', 'targetId', 'outcome', 'details', 'createdAt']) &&
+        isValidAuditLog(incoming(), logId) &&
+        incoming().actorUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}
