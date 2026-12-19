@@ -1,0 +1,793 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding — SOCIALYX</title>
+  <meta name="description" content="Personalize your SOCIALYX workspace by selecting your role, social media goals, and preferred platforms.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-surface via-light-blue to-light-blue text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- =====================================================================
+       TOP NAVIGATION BAR (Minimal, Authenticated App Header)
+       ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <!-- Left: SOCIALYX Logo -->
+      <a href="/" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+          <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight">SOCIALYX</span>
+      </a>
+
+      <!-- Center: 3-Step Progress Indicator (Desktop & Tablet) -->
+      <nav aria-label="Onboarding progress" class="hidden md:flex items-center gap-gutter-md">
+        <!-- Step 1 -->
+        <div id="stepper-1" class="flex items-center gap-gutter-xs">
+          <span id="stepper-badge-1" class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">1</span>
+          </span>
+          <span id="stepper-label-1" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">About You</span>
+        </div>
+        <div id="stepper-line-1" class="w-8 h-0.5 bg-outline rounded-full" aria-hidden="true"></div>
+        <!-- Step 2 -->
+        <div id="stepper-2" class="flex items-center gap-gutter-xs">
+          <span id="stepper-badge-2" class="w-7 h-7 rounded-full bg-surface-secondary border border-outline text-on-surface-secondary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+          </span>
+          <span id="stepper-label-2" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Your Goals</span>
+        </div>
+        <div id="stepper-line-2" class="w-8 h-0.5 bg-outline rounded-full" aria-hidden="true"></div>
+        <!-- Step 3 -->
+        <div id="stepper-3" class="flex items-center gap-gutter-xs">
+          <span id="stepper-badge-3" class="w-7 h-7 rounded-full bg-surface-secondary border border-outline text-on-surface-secondary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+          </span>
+          <span id="stepper-label-3" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Social Platforms</span>
+        </div>
+      </nav>
+
+      <!-- Right: Help Link + Skip for now -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="/help" class="inline-flex items-center gap-gutter-xs text-on-surface-secondary hover:text-deep-navy transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Help</span>
+        </a>
+        <button id="skip-btn" type="button" class="text-primary hover:text-primary-hover px-gutter-sm py-gutter-xs rounded-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Skip for now</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Compact Progress Bar -->
+    <div class="md:hidden px-gutter-md pb-gutter-sm flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between">
+        <span id="mobile-step-text" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Step 1 of 3 · About You</span>
+        <span id="mobile-step-pct" data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">33%</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden">
+        <div id="mobile-progress-bar" class="h-full w-1/3 bg-primary rounded-full transition-all duration-state-change"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN ONBOARDING CONTENT (Centered max-w 960px)
+       ===================================================================== -->
+  <main class="flex-1 flex flex-col justify-center px-gutter-md py-gutter-xl md:px-gutter-xl">
+    <div id="wizard-card" class="w-full max-w-[960px] mx-auto bg-surface-card border border-outline rounded-lg shadow-sm p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- ===================================================================
+           STEP 1 — ABOUT YOU
+           =================================================================== -->
+      <section id="step-1" aria-labelledby="step-1-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Step 1 of 3 · About You</span>
+          <h1 id="step-1-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">
+            First, tell us about yourself.
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Help us tailor your SOCIALYX experience to the way you work.
+          </p>
+        </div>
+
+        <!-- Role Selection Grid (Single Select) -->
+        <div role="radiogroup" aria-label="Select your role" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <button type="button" role="radio" aria-checked="false" data-role-card data-value="business-owner" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">work</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Business Owner</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">I manage social media for my own business.</p>
+            </div>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" data-role-card data-value="marketing-agency" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">apartment</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Marketing Agency</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">I manage social media for multiple clients.</p>
+            </div>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" data-role-card data-value="content-creator" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">movie</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Content Creator</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">I create and publish content for my audience.</p>
+            </div>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" data-role-card data-value="social-media-manager" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Social Media Manager</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">I manage social media accounts and campaigns.</p>
+            </div>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" data-role-card data-value="marketing-team" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Marketing Team</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">I work as part of a marketing team.</p>
+            </div>
+          </button>
+
+          <button type="button" role="radio" aria-checked="false" data-role-card data-value="other" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Other</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">My role is different from these options.</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           STEP 2 — YOUR GOALS (Multi-Select)
+           =================================================================== -->
+      <section id="step-2" hidden aria-labelledby="step-2-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Step 2 of 3 · Your Goals</span>
+            <h1 id="step-2-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">
+              What would you like to achieve?
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+              Choose the goals that matter most to your social media workflow.
+            </p>
+          </div>
+          <span class="inline-flex items-center rounded-full bg-light-blue border border-soft-blue px-gutter-md py-gutter-xs text-primary shrink-0">
+            <span id="goals-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">0 selected</span>
+          </span>
+        </div>
+
+        <!-- Goal Cards Grid (Multi-Select) -->
+        <div role="group" aria-label="Select your goals" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <button type="button" aria-pressed="false" data-goal-card data-value="discover-trends" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Discover Trending Topics</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Find relevant trends and content opportunities.</p>
+            </div>
+          </button>
+
+          <button type="button" aria-pressed="false" data-goal-card data-value="create-content" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Create Better Content</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Generate captions, ideas, and platform-ready content with AI.</p>
+            </div>
+          </button>
+
+          <button type="button" aria-pressed="false" data-goal-card data-value="save-time" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_tree</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Save Time with Automation</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Reduce repetitive social media management tasks.</p>
+            </div>
+          </button>
+
+          <button type="button" aria-pressed="false" data-goal-card data-value="schedule-publish" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_available</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Schedule and Publish Content</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Plan posts and organize publishing in advance.</p>
+            </div>
+          </button>
+
+          <button type="button" aria-pressed="false" data-goal-card data-value="manage-accounts" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Manage Multiple Accounts</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Manage different social channels from one workspace.</p>
+            </div>
+          </button>
+
+          <button type="button" aria-pressed="false" data-goal-card data-value="understand-performance" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Understand Performance</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Measure engagement and understand content results.</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           STEP 3 — SOCIAL PLATFORMS (Multi-Select, Optional)
+           =================================================================== -->
+      <section id="step-3" hidden aria-labelledby="step-3-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Step 3 of 3 · Social Platforms</span>
+          <h1 id="step-3-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">
+            Which social platforms do you use?
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Select the channels you currently manage or plan to manage through SOCIALYX.
+          </p>
+        </div>
+
+        <!-- Platform Cards Grid -->
+        <div role="group" aria-label="Select social platforms" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- Instagram -->
+          <button type="button" aria-pressed="false" data-platform-card data-value="instagram" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-surface border border-outline text-deep-navy inline-flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Instagram</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Visual content, Reels, and professional accounts.</p>
+            </div>
+          </button>
+
+          <!-- Facebook -->
+          <button type="button" aria-pressed="false" data-platform-card data-value="facebook" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-surface border border-outline text-deep-navy inline-flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Facebook</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Pages, business content, and community engagement.</p>
+            </div>
+          </button>
+
+          <!-- LinkedIn -->
+          <button type="button" aria-pressed="false" data-platform-card data-value="linkedin" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-surface border border-outline text-deep-navy inline-flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">LinkedIn</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Professional content and organizational presence.</p>
+            </div>
+          </button>
+
+          <!-- TikTok -->
+          <button type="button" aria-pressed="false" data-platform-card data-value="tiktok" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-surface border border-outline text-deep-navy inline-flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                </svg>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">TikTok</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Short-form video content.</p>
+            </div>
+          </button>
+
+          <!-- YouTube -->
+          <button type="button" aria-pressed="false" data-platform-card data-value="youtube" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-surface border border-outline text-deep-navy inline-flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+                  <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"></polygon>
+                </svg>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">YouTube</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Video publishing and audience development.</p>
+            </div>
+          </button>
+
+          <!-- Pinterest -->
+          <button type="button" aria-pressed="false" data-platform-card data-value="pinterest" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-surface border border-outline text-deep-navy inline-flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M9.5 19.5L11.5 12.5"></path>
+                  <path d="M10.5 14.5a3 3 0 1 0 3.5-4.5c-2.2-.3-4 1.3-4 3.2"></path>
+                </svg>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Pinterest</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Visual discovery and inspiration.</p>
+            </div>
+          </button>
+
+          <!-- X -->
+          <button type="button" aria-pressed="false" data-platform-card data-value="x" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-surface border border-outline text-deep-navy inline-flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4l16 16"></path>
+                  <path d="M20 4L4 20"></path>
+                </svg>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">X</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Real-time conversations and updates.</p>
+            </div>
+          </button>
+
+          <!-- Other / Not Sure Yet -->
+          <button type="button" aria-pressed="false" data-platform-card data-value="not-sure" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded bg-surface border border-outline text-on-surface-secondary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">help</span>
+              </span>
+              <span data-check-icon class="material-symbols-outlined text-title-lg text-primary opacity-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Other / Not Sure Yet</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">I haven&#39;t decided which channels to manage.</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Clear Note on Account Connections -->
+        <div class="rounded border border-outline bg-surface px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+            These selections help personalize your workspace. You can authorize and connect social accounts later in Social Accounts.
+          </p>
+        </div>
+      </section>
+
+      <!-- Validation Inline Alert -->
+      <div id="step-error" role="alert" hidden class="rounded border border-error bg-error-soft px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md text-error shrink-0" aria-hidden="true">error</span>
+        <p id="step-error-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface"></p>
+      </div>
+
+      <!-- ===================================================================
+           BOTTOM NAVIGATION (Back + Continue)
+           =================================================================== -->
+      <div class="pt-gutter-md border-t border-outline flex items-center justify-between gap-gutter-md">
+        <button id="back-btn" type="button" hidden class="inline-flex items-center justify-center gap-gutter-xs rounded border border-primary bg-surface-card hover:bg-light-blue text-primary px-gutter-lg min-h-[48px] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back</span>
+        </button>
+
+        <div class="ml-auto flex items-center gap-gutter-md">
+          <button id="continue-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs rounded bg-primary hover:bg-primary-hover text-on-primary px-gutter-xl min-h-[48px] shadow-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span id="continue-label" data-design-text-token="label-lg" class="font-label text-label-lg">Continue</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         COMPLETION STATE (Preferences Saved -> Workspace Setup UI-05)
+         ===================================================================== -->
+    <div id="onboarding-complete" hidden class="w-full max-w-[520px] mx-auto bg-surface-card border border-outline rounded-lg shadow-sm p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+      <div class="w-12 h-12 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">
+          Preferences saved
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary text-pretty">
+          Your SOCIALYX onboarding preferences are ready. Next, create and configure your workspace.
+        </p>
+      </div>
+      <div id="summary-pills" class="flex flex-wrap items-center justify-center gap-gutter-xs py-gutter-xs"></div>
+      <a href="/workspace-setup" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg min-h-[48px] shadow-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue to Workspace Setup</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var currentStep = 1;
+      var selectedRole = null;
+      var selectedGoals = [];
+      var selectedPlatforms = [];
+
+      var wizardCard = document.getElementById('wizard-card');
+      var completeCard = document.getElementById('onboarding-complete');
+      var summaryPills = document.getElementById('summary-pills');
+
+      var step1 = document.getElementById('step-1');
+      var step2 = document.getElementById('step-2');
+      var step3 = document.getElementById('step-3');
+
+      var stepError = document.getElementById('step-error');
+      var stepErrorText = document.getElementById('step-error-text');
+
+      var backBtn = document.getElementById('back-btn');
+      var continueBtn = document.getElementById('continue-btn');
+      var continueLabel = document.getElementById('continue-label');
+      var skipBtn = document.getElementById('skip-btn');
+      var goalsCount = document.getElementById('goals-count');
+
+      var mobileStepText = document.getElementById('mobile-step-text');
+      var mobileStepPct = document.getElementById('mobile-step-pct');
+      var mobileProgressBar = document.getElementById('mobile-progress-bar');
+
+      var roleCards = document.querySelectorAll('[data-role-card]');
+      var goalCards = document.querySelectorAll('[data-goal-card]');
+      var platformCards = document.querySelectorAll('[data-platform-card]');
+
+      function setCardSelected(card, selected) {
+        var check = card.querySelector('[data-check-icon]');
+        if (selected) {
+          card.classList.remove('border-outline', 'bg-surface-card');
+          card.classList.add('border-primary', 'bg-light-blue');
+          if (check) check.classList.remove('opacity-0');
+        } else {
+          card.classList.remove('border-primary', 'bg-light-blue');
+          card.classList.add('border-outline', 'bg-surface-card');
+          if (check) check.classList.add('opacity-0');
+        }
+      }
+
+      roleCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectedRole = card.getAttribute('data-value');
+          roleCards.forEach(function (c) {
+            var isMatch = c === card;
+            c.setAttribute('aria-checked', String(isMatch));
+            setCardSelected(c, isMatch);
+          });
+          if (stepError) stepError.hidden = true;
+        });
+      });
+
+      goalCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var val = card.getAttribute('data-value');
+          var idx = selectedGoals.indexOf(val);
+          if (idx === -1) {
+            selectedGoals.push(val);
+            card.setAttribute('aria-pressed', 'true');
+            setCardSelected(card, true);
+          } else {
+            selectedGoals.splice(idx, 1);
+            card.setAttribute('aria-pressed', 'false');
+            setCardSelected(card, false);
+          }
+          if (goalsCount) goalsCount.textContent = selectedGoals.length + ' selected';
+          if (stepError) stepError.hidden = true;
+        });
+      });
+
+      platformCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var val = card.getAttribute('data-value');
+          var idx = selectedPlatforms.indexOf(val);
+          if (idx === -1) {
+            selectedPlatforms.push(val);
+            card.setAttribute('aria-pressed', 'true');
+            setCardSelected(card, true);
+          } else {
+            selectedPlatforms.splice(idx, 1);
+            card.setAttribute('aria-pressed', 'false');
+            setCardSelected(card, false);
+          }
+        });
+      });
+
+      function updateStepper(step) {
+        var names = ['About You', 'Your Goals', 'Social Platforms'];
+        var pcts = ['33%', '66%', '100%'];
+        var widths = ['w-1/3', 'w-2/3', 'w-full'];
+
+        if (mobileStepText) mobileStepText.textContent = 'Step ' + step + ' of 3 · ' + names[step - 1];
+        if (mobileStepPct) mobileStepPct.textContent = pcts[step - 1];
+        if (mobileProgressBar) {
+          mobileProgressBar.classList.remove('w-1/3', 'w-2/3', 'w-full');
+          mobileProgressBar.classList.add(widths[step - 1]);
+        }
+
+        for (var i = 1; i <= 3; i++) {
+          var badge = document.getElementById('stepper-badge-' + i);
+          var label = document.getElementById('stepper-label-' + i);
+          if (!badge || !label) continue;
+
+          if (i < step) {
+            badge.className = 'w-7 h-7 rounded-full bg-light-blue border border-primary text-primary inline-flex items-center justify-center';
+            badge.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>';
+            label.className = 'font-label text-label-md text-deep-navy';
+          } else if (i === step) {
+            badge.className = 'w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center';
+            badge.innerHTML = '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + i + '</span>';
+            label.className = 'font-label text-label-md text-deep-navy';
+          } else {
+            badge.className = 'w-7 h-7 rounded-full bg-surface-secondary border border-outline text-on-surface-secondary inline-flex items-center justify-center';
+            badge.innerHTML = '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + i + '</span>';
+            label.className = 'font-label text-label-md text-on-surface-secondary';
+          }
+        }
+      }
+
+      function showStep(step) {
+        currentStep = step;
+        if (stepError) stepError.hidden = true;
+        if (step1) step1.hidden = step !== 1;
+        if (step2) step2.hidden = step !== 2;
+        if (step3) step3.hidden = step !== 3;
+        if (backBtn) backBtn.hidden = step === 1;
+        if (continueLabel) continueLabel.textContent = step === 3 ? 'Complete Setup' : 'Continue';
+        updateStepper(step);
+      }
+
+      function finishOnboarding() {
+        if (wizardCard) wizardCard.hidden = true;
+        if (summaryPills) {
+          summaryPills.innerHTML = '';
+          var items = [];
+          if (selectedRole) items.push('Role: ' + selectedRole.replace(/-/g, ' '));
+          if (selectedGoals.length) items.push(selectedGoals.length + ' goal(s)');
+          if (selectedPlatforms.length) items.push(selectedPlatforms.length + ' platform(s)');
+          items.forEach(function (txt) {
+            var span = document.createElement('span');
+            span.className = 'inline-flex items-center rounded-full bg-light-blue border border-soft-blue px-gutter-md py-gutter-xs text-deep-navy font-label text-label-sm';
+            span.textContent = txt;
+            summaryPills.appendChild(span);
+          });
+        }
+        if (completeCard) completeCard.hidden = false;
+      }
+
+      if (continueBtn) {
+        continueBtn.addEventListener('click', function () {
+          if (currentStep === 1) {
+            if (!selectedRole) {
+              if (stepErrorText) stepErrorText.textContent = 'Please select your role to continue.';
+              if (stepError) stepError.hidden = false;
+              return;
+            }
+            showStep(2);
+          } else if (currentStep === 2) {
+            if (selectedGoals.length === 0) {
+              if (stepErrorText) stepErrorText.textContent = 'Please select at least one goal to continue.';
+              if (stepError) stepError.hidden = false;
+              return;
+            }
+            showStep(3);
+          } else {
+            finishOnboarding();
+          }
+        });
+      }
+
+      if (backBtn) {
+        backBtn.addEventListener('click', function () {
+          if (currentStep > 1) showStep(currentStep - 1);
+        });
+      }
+
+      if (skipBtn) {
+        skipBtn.addEventListener('click', finishOnboarding);
+      }
+    })();
+  </script>
+
+
+</body></html>
