@@ -1,0 +1,1417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Account Settings — SOCIALYX</title>
+  <meta name="description" content="Manage your personal information, email and password, active sessions, notification preferences, and account settings in SOCIALYX.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-deep-navy/40 lg:hidden"></div>
+
+  <!-- =====================================================================
+       LEFT SIDEBAR NAVIGATION (Shared App Shell)
+       ===================================================================== -->
+  <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 lg:static lg:z-auto w-[248px] bg-surface-card border-r border-outline flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-state-change">
+    <div class="flex flex-col flex-1 min-h-0">
+      <div class="h-16 px-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <a href="/dashboard" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-sidebar-text data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight truncate">SOCIALYX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex w-8 h-8 items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-sm border-b border-outline">
+        <div class="w-full p-gutter-xs rounded border border-outline bg-surface flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col text-left min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Marketing</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Marketing Agency</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">OVERVIEW</span>
+          <a href="/dashboard" title="Dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">CONTENT</span>
+          <a href="/brands" title="Brand Hub" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">work</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Brand Hub</span>
+          </a>
+          <a href="/trends" title="Trend Discovery" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">trending_up</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Trend Discovery</span>
+          </a>
+          <a href="/content-ideas" title="Content Ideas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lightbulb</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Ideas</span>
+          </a>
+          <a href="/content-studio" title="Content Studio" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Studio</span>
+          </a>
+          <a href="/media" title="Media Library" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">photo_library</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Media Library</span>
+          </a>
+          <a href="/calendar" title="Content Calendar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Calendar</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">PUBLISHING</span>
+          <a href="/social-accounts" title="Social Accounts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">share</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Social Accounts</span>
+          </a>
+          <a href="/publishing" title="Publishing Center" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">send</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Publishing Center</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">INSIGHTS</span>
+          <a href="/analytics" title="Analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Analytics</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">WORKSPACE</span>
+          <a href="/notifications" title="Notifications" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Notifications</span>
+          </a>
+          <a href="/team" title="Team Management" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Team Management</span>
+          </a>
+          <a href="/settings/workspace" title="Workspace Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Workspace Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-gutter-sm border-t border-outline shrink-0">
+      <div class="p-gutter-xs rounded bg-light-blue flex items-center justify-between gap-gutter-sm">
+        <a href="/profile" aria-current="page" class="flex items-center gap-gutter-sm min-w-0 flex-1">
+          <span class="w-8 h-8 rounded-full bg-surface-card border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-hover truncate">Owner</span>
+          </div>
+        </a>
+        <button type="button" data-open-modal="signout" data-sidebar-text aria-label="Sign out" class="w-8 h-8 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL
+       ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-card border-b border-outline px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded border border-outline text-deep-navy hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+          <a href="/profile" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hover:text-deep-navy hidden sm:inline">Account</a>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hidden sm:inline">/</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Profile &amp; Settings</span>
+        </nav>
+      </div>
+
+      <div class="hidden md:block flex-1 max-w-md min-w-0">
+        <div class="relative">
+          <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search-input" type="search" placeholder="Search profile &amp; account settings..." class="w-full rounded border border-outline bg-surface pl-10 pr-gutter-md py-gutter-xs h-10 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0 relative">
+        <a href="/help" aria-label="Help" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        </a>
+        <a href="/notifications" aria-label="Notifications" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy relative">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-primary absolute top-2.5 right-2.5" aria-hidden="true"></span>
+        </a>
+        <button id="profile-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Open account menu" class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+        </button>
+
+        <!-- Profile Dropdown Menu -->
+        <div id="profile-dropdown" role="menu" hidden class="absolute right-0 top-12 w-64 rounded-xl bg-surface-card border border-outline shadow-lg p-gutter-xs z-40">
+          <div class="px-gutter-sm py-gutter-xs border-b border-outline mb-1">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary truncate">alex.morgan@acmemarketing.io</p>
+          </div>
+          <a href="/profile" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-lg bg-light-blue text-primary-hover font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">Profile &amp; Account Settings</span>
+          </a>
+          <a href="/settings/workspace" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Workspace Settings</span>
+          </a>
+          <div class="border-t border-outline mt-1 pt-1">
+            <button type="button" data-open-modal="signout" role="menuitem" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-lg text-error hover:bg-error-soft font-label text-label-md text-left">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+              <span data-design-text-token="label-md">Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- 1. PAGE HEADER -->
+      <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy text-balance">Profile &amp; Account Settings</h1>
+            <span class="inline-flex items-center gap-1 rounded-full bg-success-soft px-gutter-sm py-1 text-success font-label text-label-sm whitespace-nowrap shrink-0">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              Verified Account
+            </span>
+            <span id="unsaved-pill" hidden class="inline-flex items-center gap-1 rounded-full bg-warning-soft px-gutter-sm py-1 text-warning font-label text-label-sm whitespace-nowrap shrink-0">
+              Unsaved changes
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Manage your personal information, account security, and preferences.
+          </p>
+        </div>
+
+        <!-- Account Identity Summary Pill -->
+        <div class="bg-surface-card border border-outline rounded-xl px-gutter-md py-gutter-sm flex items-center gap-gutter-sm shrink-0">
+          <span id="header-avatar" class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">AL</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span id="header-fullname" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</span>
+            <span id="header-email" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary truncate">alex.morgan@acmemarketing.io</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TWO-COLUMN SETTINGS LAYOUT -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Settings Navigation -->
+        <nav aria-label="Account settings sections" class="lg:col-span-3 bg-surface-card border border-outline rounded-xl p-gutter-sm flex lg:flex-col gap-1 overflow-x-auto lg:sticky lg:top-24 min-w-0">
+          <a href="#section-personal" data-settings-nav="personal" class="min-h-[40px] px-2.5 rounded-lg bg-light-blue text-primary-hover inline-flex items-center gap-2 font-label text-label-md whitespace-nowrap shrink-0 lg:shrink min-w-0">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md" class="truncate min-w-0">Personal Information</span>
+          </a>
+          <a href="#section-credentials" data-settings-nav="credentials" class="min-h-[40px] px-2.5 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy inline-flex items-center gap-2 font-label text-label-md whitespace-nowrap shrink-0 lg:shrink min-w-0">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-md" class="truncate min-w-0">Email &amp; Password</span>
+          </a>
+          <a href="#section-security" data-settings-nav="security" class="min-h-[40px] px-2.5 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy inline-flex items-center gap-2 font-label text-label-md whitespace-nowrap shrink-0 lg:shrink min-w-0">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-md" class="truncate min-w-0">Security &amp; Sessions</span>
+          </a>
+          <a href="#section-notifications" data-settings-nav="notifications" class="min-h-[40px] px-2.5 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy inline-flex items-center gap-2 font-label text-label-md whitespace-nowrap shrink-0 lg:shrink min-w-0">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications_active</span>
+            <span data-design-text-token="label-md" class="truncate min-w-0">Notification Preferences</span>
+          </a>
+          <a href="#section-appearance" data-settings-nav="appearance" class="min-h-[40px] px-2.5 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy inline-flex items-center gap-2 font-label text-label-md whitespace-nowrap shrink-0 lg:shrink min-w-0">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md" class="truncate min-w-0">Appearance &amp; Preferences</span>
+          </a>
+          <a href="#section-account" data-settings-nav="account" class="min-h-[40px] px-2.5 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy inline-flex items-center gap-2 font-label text-label-md whitespace-nowrap shrink-0 lg:shrink min-w-0">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-md" class="truncate min-w-0">Account Management</span>
+          </a>
+        </nav>
+
+        <!-- Main Settings Content Area -->
+        <div class="lg:col-span-9 flex flex-col gap-gutter-lg min-w-0">
+
+          <!-- ===============================================================
+               SECTION 1: PERSONAL INFORMATION
+               =============================================================== -->
+          <section id="section-personal" data-settings-section="personal" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md scroll-mt-24">
+            <div class="border-b border-outline pb-gutter-sm flex flex-col gap-1">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Personal Information</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                Manage the personal details associated with your SOCIALYX account.
+              </p>
+            </div>
+
+            <!-- Profile Picture -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-surface border border-outline">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div id="profile-avatar-preview" class="w-16 h-16 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg">AL</span>
+                </div>
+                <div class="flex flex-col gap-1 min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Profile Picture</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                    JPG/JPEG, PNG, or WebP up to 5 MB, subject to backend configuration.
+                  </p>
+                  <p id="photo-error" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-error"></p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs shrink-0">
+                <input id="avatar-file-input" type="file" accept=".jpg,.jpeg,.png,.webp" class="sr-only">
+                <button id="upload-photo-btn" type="button" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span>
+                  <span data-design-text-token="label-sm">Upload Photo</span>
+                </button>
+                <button id="change-photo-btn" type="button" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm inline-flex items-center gap-1.5">
+                  <span data-design-text-token="label-sm">Change Photo</span>
+                </button>
+                <button id="remove-photo-btn" type="button" class="min-h-[40px] px-3 rounded border border-outline text-error hover:bg-error-soft font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Remove Photo</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Personal Details Form -->
+            <form id="personal-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="full-name-input" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Full Name <span class="text-error">*</span></label>
+                  <span id="full-name-counter" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary tabular-nums">11 / 100</span>
+                </div>
+                <input id="full-name-input" type="text" maxlength="100" required value="Alex Morgan" class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <p id="full-name-error" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-error">Full name is required.</p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="display-name-input" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Display Name</label>
+                <input id="display-name-input" type="text" maxlength="60" value="Alex" placeholder="Used in greetings and profile" class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </div>
+
+              <div class="flex flex-col gap-1.5 md:col-span-2">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <label for="personal-email-readonly" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Email Address</label>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-success font-label text-label-sm">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                    Verified
+                  </span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-gutter-sm">
+                  <input id="personal-email-readonly" type="email" readonly value="alex.morgan@acmemarketing.io" class="flex-1 min-h-[40px] rounded border border-outline bg-surface px-gutter-sm py-gutter-xs text-body-sm text-on-surface-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <button type="button" data-open-modal="change-email" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm shrink-0">
+                    <span data-design-text-token="label-sm">Change via Verification</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="job-title-input" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Job Title</label>
+                <input id="job-title-input" type="text" maxlength="80" value="Marketing Manager" placeholder="e.g., Founder, Content Creator" class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="company-input" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Company</label>
+                <input id="company-input" type="text" maxlength="80" value="Acme Marketing Agency" placeholder="Optional personal profile field" class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Separate from your active workspace name.</span>
+              </div>
+
+              <div class="md:col-span-2 flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline">
+                <button type="reset" class="min-h-[40px] px-gutter-md rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Cancel</span>
+                </button>
+                <button type="submit" class="min-h-[40px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+                  <span data-design-text-token="label-md">Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ===============================================================
+               SECTION 2: EMAIL & PASSWORD
+               =============================================================== -->
+          <section id="section-credentials" data-settings-section="credentials" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md scroll-mt-24">
+            <div class="border-b border-outline pb-gutter-sm flex flex-col gap-1">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Email &amp; Password</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                Manage your sign-in credentials and account authentication.
+              </p>
+            </div>
+
+            <!-- Email Address Block -->
+            <div class="p-gutter-md rounded-lg bg-surface border border-outline flex flex-col gap-gutter-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Primary Email Address</span>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-success font-label text-label-sm">Verified</span>
+                  </div>
+                  <span id="credentials-email-display" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary truncate">alex.morgan@acmemarketing.io</span>
+                </div>
+                <button type="button" data-open-modal="change-email" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm shrink-0">
+                  <span data-design-text-token="label-sm">Change Email</span>
+                </button>
+              </div>
+
+              <!-- Pending Verification Banner (shown after Change Email submission) -->
+              <div id="email-pending-banner" hidden class="rounded-lg bg-warning-soft border border-warning/30 p-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+                <div class="flex items-start gap-gutter-xs">
+                  <span class="material-symbols-outlined text-warning text-title-md shrink-0" aria-hidden="true">mark_email_unread</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Verification pending for <span id="pending-email-value"></span></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Your primary email remains unchanged until verification is completed.</span>
+                  </div>
+                </div>
+                <button id="resend-verification-btn" type="button" class="min-h-[36px] px-3 rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm shrink-0">
+                  <span data-design-text-token="label-sm">Resend Verification</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Password Block -->
+            <div class="p-gutter-md rounded-lg bg-surface border border-outline flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Password</span>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-light-blue border border-soft-blue px-2 py-0.5 text-primary-hover font-label text-label-sm">Argon2id Protected</span>
+                </div>
+                <span id="password-updated-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Last changed Oct 14, 2026 · Minimum 12 characters required</span>
+              </div>
+              <button type="button" data-open-modal="change-password" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Change Password</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               SECTION 3: SECURITY & SESSIONS
+               =============================================================== -->
+          <section id="section-security" data-settings-section="security" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md scroll-mt-24">
+            <div class="border-b border-outline pb-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Security &amp; Sessions</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                  Review your account security and manage devices currently signed in to SOCIALYX.
+                </p>
+              </div>
+              <button id="signout-other-sessions-btn" type="button" data-open-modal="signout-others" class="min-h-[40px] px-gutter-md rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Sign Out Other Sessions</span>
+              </button>
+            </div>
+
+            <!-- Security Overview Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-sm">
+              <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col gap-1 min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Password Security</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Strong (12+ chars)</span>
+              </div>
+              <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Email Verification</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-success">Verified</span>
+              </div>
+              <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Active Sessions</span>
+                <span id="active-session-count" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy tabular-nums">3 Devices</span>
+              </div>
+              <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Recent Account Activity</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Normal</span>
+              </div>
+            </div>
+
+            <!-- Active Sessions Table -->
+            <div class="rounded-lg border border-outline overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface border-b border-outline">
+                  <tr>
+                    <th data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-on-surface-secondary">Device</th>
+                    <th data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-on-surface-secondary">Location</th>
+                    <th data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-on-surface-secondary">IP Address</th>
+                    <th data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-on-surface-secondary">Last Active</th>
+                    <th data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-on-surface-secondary">Status</th>
+                    <th data-design-text-token="label-sm" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-on-surface-secondary text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="sessions-table-body" class="divide-y divide-outline">
+                  <tr data-session-id="current">
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap">
+                      <div class="flex items-center gap-gutter-xs">
+                        <span class="material-symbols-outlined text-title-md text-primary-hover" aria-hidden="true">laptop_mac</span>
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Chrome 131 · macOS</span>
+                      </div>
+                    </td>
+                    <td data-design-text-token="body-sm" class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-secondary whitespace-nowrap">San Francisco, US</td>
+                    <td data-design-text-token="body-sm" class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-secondary tabular-nums whitespace-nowrap">192.0.2.41</td>
+                    <td data-design-text-token="body-sm" class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-secondary whitespace-nowrap">Active now</td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap">
+                      <span class="inline-flex items-center rounded-full bg-light-blue border border-soft-blue px-2 py-0.5 font-label text-label-sm text-primary-hover">Current</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" data-session-detail="Chrome 131 · macOS|San Francisco, US|192.0.2.41|Active now|Current" class="min-h-[36px] px-2.5 rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Details</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr data-session-id="ios-18">
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap">
+                      <div class="flex items-center gap-gutter-xs">
+                        <span class="material-symbols-outlined text-title-md text-on-surface-secondary" aria-hidden="true">smartphone</span>
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Safari · iOS 18</span>
+                      </div>
+                    </td>
+                    <td data-design-text-token="body-sm" class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-secondary whitespace-nowrap">San Francisco, US</td>
+                    <td data-design-text-token="body-sm" class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-secondary tabular-nums whitespace-nowrap">192.0.2.88</td>
+                    <td data-design-text-token="body-sm" class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-secondary whitespace-nowrap">2 hours ago</td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap">
+                      <span class="inline-flex items-center rounded-full bg-success-soft px-2 py-0.5 font-label text-label-sm text-success">Active</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" data-session-detail="Safari · iOS 18|San Francisco, US|192.0.2.88|2 hours ago|Active" class="min-h-[36px] px-2.5 rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-sm mr-1">
+                        <span data-design-text-token="label-sm">Details</span>
+                      </button>
+                      <button type="button" data-revoke-session="ios-18" data-revoke-device="Safari · iOS 18" class="min-h-[36px] px-2.5 rounded border border-outline text-error hover:bg-error-soft font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Revoke</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr data-session-id="win-ff">
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap">
+                      <div class="flex items-center gap-gutter-xs">
+                        <span class="material-symbols-outlined text-title-md text-on-surface-secondary" aria-hidden="true">desktop_windows</span>
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Firefox 133 · Windows</span>
+                      </div>
+                    </td>
+                    <td data-design-text-token="body-sm" class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-secondary whitespace-nowrap">Oakland, US</td>
+                    <td data-design-text-token="body-sm" class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-secondary tabular-nums whitespace-nowrap">198.51.100.17</td>
+                    <td data-design-text-token="body-sm" class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-surface-secondary whitespace-nowrap">Yesterday, 6:14 PM</td>
+                    <td class="px-gutter-sm py-gutter-sm whitespace-nowrap">
+                      <span class="inline-flex items-center rounded-full bg-success-soft px-2 py-0.5 font-label text-label-sm text-success">Active</span>
+                    </td>
+                    <td class="px-gutter-sm py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" data-session-detail="Firefox 133 · Windows|Oakland, US|198.51.100.17|Yesterday, 6:14 PM|Active" class="min-h-[36px] px-2.5 rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-sm mr-1">
+                        <span data-design-text-token="label-sm">Details</span>
+                      </button>
+                      <button type="button" data-revoke-session="win-ff" data-revoke-device="Firefox 133 · Windows" class="min-h-[36px] px-2.5 rounded border border-outline text-error hover:bg-error-soft font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Revoke</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Empty Other Sessions Notice (hidden when other sessions exist) -->
+            <div id="empty-sessions-notice" hidden class="rounded-lg bg-surface border border-outline p-gutter-md text-center">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">No additional active sessions.</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Other active sessions will appear here when available.</p>
+            </div>
+
+            <!-- Recent Account Activity -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Recent Account Activity</span>
+              <div class="divide-y divide-outline rounded-lg border border-outline">
+                <div class="px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs min-w-0">
+                    <span class="material-symbols-outlined text-success text-title-md shrink-0" aria-hidden="true">login</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy truncate">Successful sign-in on Chrome 131 · macOS</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary shrink-0">Today, 9:42 AM</span>
+                </div>
+                <div class="px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs min-w-0">
+                    <span class="material-symbols-outlined text-primary-hover text-title-md shrink-0" aria-hidden="true">key</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy truncate">Password updated via verified reauthentication</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary shrink-0">Oct 14, 2026</span>
+                </div>
+                <div class="px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs min-w-0">
+                    <span class="material-symbols-outlined text-success text-title-md shrink-0" aria-hidden="true">verified_user</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy truncate">Primary email address verified</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary shrink-0">Aug 12, 2026</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               SECTION 4: NOTIFICATION PREFERENCES
+               =============================================================== -->
+          <section id="section-notifications" data-settings-section="notifications" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md scroll-mt-24">
+            <div class="border-b border-outline pb-gutter-sm flex flex-col gap-1">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Notification Preferences</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                Choose which updates you want to receive about your SOCIALYX account and activity. These are personal preferences and remain separate from workspace-wide settings.
+              </p>
+            </div>
+
+            <form id="notifications-form" class="flex flex-col gap-gutter-sm">
+              <!-- Category 1 -->
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Publishing Updates</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Publishing success and failure notifications.</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">In-app</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Email</span>
+                  </label>
+                  <select aria-label="Publishing updates frequency" class="min-h-[36px] rounded border border-outline bg-surface-card px-2.5 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                    <option value="immediate" selected>Immediate</option>
+                    <option value="daily">Daily Digest</option>
+                    <option value="disabled">Disabled</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Category 2 -->
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Social Account Alerts</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Connection expiration and permission issues.</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">In-app</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Email</span>
+                  </label>
+                  <select aria-label="Social account alerts frequency" class="min-h-[36px] rounded border border-outline bg-surface-card px-2.5 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                    <option value="immediate" selected>Immediate</option>
+                    <option value="daily">Daily Digest</option>
+                    <option value="disabled">Disabled</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Category 3 -->
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Content &amp; AI Tasks</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Content generation and trend research updates.</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">In-app</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Email</span>
+                  </label>
+                  <select aria-label="Content and AI tasks frequency" class="min-h-[36px] rounded border border-outline bg-surface-card px-2.5 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                    <option value="immediate">Immediate</option>
+                    <option value="daily" selected>Daily Digest</option>
+                    <option value="disabled">Disabled</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Category 4 -->
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Team Activity</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Relevant invitations and membership changes.</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">In-app</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Email</span>
+                  </label>
+                  <select aria-label="Team activity frequency" class="min-h-[36px] rounded border border-outline bg-surface-card px-2.5 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                    <option value="immediate" selected>Immediate</option>
+                    <option value="daily">Daily Digest</option>
+                    <option value="disabled">Disabled</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Category 5: Security & Account (Mandatory) -->
+              <div class="p-gutter-md rounded-lg bg-light-blue border border-soft-blue flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Security &amp; Account</span>
+                    <span class="inline-flex items-center rounded-full bg-surface-card border border-soft-blue px-2 py-0.5 font-label text-label-sm text-primary-hover">Mandatory</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Password, email, and account security events remain enabled by security policy.</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+                  <label class="inline-flex items-center gap-2">
+                    <input type="checkbox" checked disabled class="rounded border-outline text-primary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">In-app</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2">
+                    <input type="checkbox" checked disabled class="rounded border-outline text-primary">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Email</span>
+                  </label>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-hover">Immediate</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline mt-gutter-xs">
+                <button id="reset-notifications-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-md whitespace-nowrap">
+                  <span data-design-text-token="label-md">Reset to Defaults</span>
+                </button>
+                <button type="submit" class="min-h-[40px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md whitespace-nowrap">
+                  <span data-design-text-token="label-md">Save Preferences</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ===============================================================
+               SECTION 5: APPEARANCE & PERSONAL PREFERENCES
+               =============================================================== -->
+          <section id="section-appearance" data-settings-section="appearance" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md scroll-mt-24">
+            <div class="border-b border-outline pb-gutter-sm flex flex-col gap-1">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Appearance &amp; Preferences</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                Personalize how SOCIALYX looks and behaves on your account.
+              </p>
+            </div>
+
+            <form id="appearance-form" class="flex flex-col gap-gutter-md">
+              <!-- Theme Selector -->
+              <div class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Theme</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                  <label class="p-gutter-sm rounded-lg border border-primary bg-light-blue flex items-center gap-gutter-sm cursor-pointer">
+                    <input type="radio" name="theme" value="light" checked class="text-primary focus:ring-primary">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Light</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-hover">SOCIALYX Default</span>
+                    </div>
+                  </label>
+                  <label class="p-gutter-sm rounded-lg border border-outline bg-surface-card hover:bg-surface flex items-center gap-gutter-sm cursor-pointer">
+                    <input type="radio" name="theme" value="dark" class="text-primary focus:ring-primary">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Dark</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Low-light surface</span>
+                    </div>
+                  </label>
+                  <label class="p-gutter-sm rounded-lg border border-outline bg-surface-card hover:bg-surface flex items-center gap-gutter-sm cursor-pointer">
+                    <input type="radio" name="theme" value="system" class="text-primary focus:ring-primary">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">System Default</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Match OS setting</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Language & Personal Time Zone -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-1.5">
+                  <label for="personal-language" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Language</label>
+                  <select id="personal-language" class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                    <option value="en-US" selected>English (United States)</option>
+                    <option value="en-GB">English (United Kingdom)</option>
+                    <option value="es-ES">Spanish (Español)</option>
+                    <option value="fr-FR">French (Français)</option>
+                    <option value="de-DE">German (Deutsch)</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="personal-timezone" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Personal Time Zone</label>
+                  <select id="personal-timezone" class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                    <option value="America/Los_Angeles" selected>America/Los_Angeles (UTC-08:00)</option>
+                    <option value="America/New_York">America/New_York (UTC-05:00)</option>
+                    <option value="Europe/London">Europe/London (UTC+00:00)</option>
+                    <option value="Europe/Berlin">Europe/Berlin (UTC+01:00)</option>
+                    <option value="Asia/Tokyo">Asia/Tokyo (UTC+09:00)</option>
+                  </select>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Applies to your account view only; does not overwrite workspace time zone.</span>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="personal-date-format" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Date Format</label>
+                  <select id="personal-date-format" class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                    <option value="MM/DD/YYYY" selected>MM/DD/YYYY</option>
+                    <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="personal-time-format" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Time Format</label>
+                  <select id="personal-time-format" class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                    <option value="12h" selected>12-hour (2:00 PM)</option>
+                    <option value="24h">24-hour (14:00)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Accessibility Preferences -->
+              <div class="p-gutter-md rounded-lg bg-surface border border-outline flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Accessibility Preferences</span>
+                <div class="flex flex-col sm:flex-row gap-gutter-md">
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy">Reduce Motion</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy">Enhanced Contrast</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline">
+                <button type="reset" class="min-h-[40px] px-gutter-md rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Cancel</span>
+                </button>
+                <button type="submit" class="min-h-[40px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+                  <span data-design-text-token="label-md">Save Preferences</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ===============================================================
+               SECTION 6: ACCOUNT MANAGEMENT
+               =============================================================== -->
+          <section id="section-account" data-settings-section="account" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md scroll-mt-24">
+            <div class="border-b border-outline pb-gutter-sm flex flex-col gap-1">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Account Management</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                Review account-related actions and manage your SOCIALYX account.
+              </p>
+            </div>
+
+            <!-- Sign Out -->
+            <div class="p-gutter-md rounded-lg bg-surface border border-outline flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1 min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Sign Out</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Revoke your current server-managed session on this device and return to sign in.</span>
+              </div>
+              <button type="button" data-open-modal="signout" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Sign Out</span>
+              </button>
+            </div>
+
+            <!-- Account Deactivation -->
+            <div class="p-gutter-md rounded-lg bg-warning-soft border border-warning/30 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1 min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Deactivate Account</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Temporarily disables sign-in access while preserving workspace memberships and content attribution. You can reactivate by signing back in.</span>
+              </div>
+              <button type="button" id="deactivate-account-btn" class="min-h-[40px] px-gutter-md rounded border border-warning/40 bg-surface-card text-warning hover:bg-warning-soft font-label text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Deactivate Account</span>
+              </button>
+            </div>
+
+            <!-- Delete Account -->
+            <div class="p-gutter-md rounded-lg bg-error-soft border border-error/30 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1 min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-error">Delete Account</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Permanently removes your personal account. Workspace ownership (Acme Marketing) must be transferred first; deleting your account does not delete shared workspaces.</span>
+              </div>
+              <button type="button" data-open-modal="delete-account" class="min-h-[40px] px-gutter-md rounded bg-error text-on-primary hover:opacity-90 font-label text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Delete Account</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MODALS
+       ===================================================================== -->
+
+  <!-- Change Email Modal -->
+  <div id="modal-change-email" role="dialog" aria-modal="true" aria-labelledby="modal-email-title" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-card border border-outline rounded-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h3 id="modal-email-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Change Email Address</h3>
+        <button type="button" data-close-modal aria-label="Close modal" class="w-8 h-8 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="change-email-form" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Current Email</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy">alex.morgan@acmemarketing.io</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="new-email-input" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">New Email Address</label>
+          <input id="new-email-input" type="email" required placeholder="alex@company.com" class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="email-confirm-password" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Confirm Password</label>
+          <input id="email-confirm-password" type="password" required placeholder="Enter current password" class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+          We will send a verification link to your new email. Your primary email stays active until verified.
+        </p>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline">
+          <button type="button" data-close-modal class="min-h-[40px] px-gutter-md rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-md">
+            <span data-design-text-token="label-md">Cancel</span>
+          </button>
+          <button type="submit" class="min-h-[40px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+            <span data-design-text-token="label-md">Submit Change Request</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="modal-change-password" role="dialog" aria-modal="true" aria-labelledby="modal-password-title" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-card border border-outline rounded-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h3 id="modal-password-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Change Password</h3>
+        <button type="button" data-close-modal aria-label="Close modal" class="w-8 h-8 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="change-password-form" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-1.5">
+          <label for="current-password-input" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Current Password</label>
+          <input id="current-password-input" type="password" required class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="new-password-input" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">New Password</label>
+          <div class="relative">
+            <input id="new-password-input" type="password" minlength="12" required placeholder="Minimum 12 characters" class="w-full min-h-[40px] rounded border border-outline bg-surface-card pl-gutter-sm pr-10 py-gutter-xs text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            <button id="toggle-password-visibility" type="button" aria-label="Toggle password visibility" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center text-on-surface-secondary hover:text-deep-navy">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <span id="password-strength-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Use at least 12 characters. Long passphrases are supported.</span>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="confirm-new-password-input" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Confirm New Password</label>
+          <input id="confirm-new-password-input" type="password" minlength="12" required class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+          <p id="password-mismatch-error" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-error">Passwords do not match.</p>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline">
+          <button type="button" data-close-modal class="min-h-[40px] px-gutter-md rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-md">
+            <span data-design-text-token="label-md">Cancel</span>
+          </button>
+          <button type="submit" class="min-h-[40px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+            <span data-design-text-token="label-md">Update Password</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Session Details / Revoke Modal -->
+  <div id="modal-session" role="dialog" aria-modal="true" aria-labelledby="modal-session-title" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-card border border-outline rounded-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h3 id="modal-session-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Session Details</h3>
+        <button type="button" data-close-modal aria-label="Close modal" class="w-8 h-8 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="modal-session-body" class="p-gutter-md rounded-lg bg-surface border border-outline flex flex-col gap-1.5 text-body-sm"></div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline">
+        <button type="button" data-close-modal class="min-h-[40px] px-gutter-md rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-md">
+          <span data-design-text-token="label-md">Close</span>
+        </button>
+        <button id="confirm-revoke-session-btn" type="button" hidden class="min-h-[40px] px-gutter-md rounded bg-error text-on-primary hover:opacity-90 font-label text-label-md">
+          <span data-design-text-token="label-md">Revoke Session</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign Out Other Sessions Confirmation Modal -->
+  <div id="modal-signout-others" role="dialog" aria-modal="true" aria-labelledby="modal-signout-others-title" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-card border border-outline rounded-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <h3 id="modal-signout-others-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Sign Out Other Sessions?</h3>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+        This will immediately revoke all other active sessions on other devices. Your current session on this browser will remain signed in.
+      </p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline">
+        <button type="button" data-close-modal class="min-h-[40px] px-gutter-md rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-md">
+          <span data-design-text-token="label-md">Cancel</span>
+        </button>
+        <button id="confirm-signout-others-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+          <span data-design-text-token="label-md">Sign Out Other Sessions</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign Out Confirmation Modal -->
+  <div id="modal-signout" role="dialog" aria-modal="true" aria-labelledby="modal-signout-title" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-card border border-outline rounded-xl max-w-sm w-full p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <h3 id="modal-signout-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Sign Out of SOCIALYX?</h3>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+        Your current session will be invalidated and you will be redirected to the sign-in screen.
+      </p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline">
+        <button type="button" data-close-modal class="min-h-[40px] px-gutter-md rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-md">
+          <span data-design-text-token="label-md">Cancel</span>
+        </button>
+        <a href="/login" class="min-h-[40px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md inline-flex items-center">
+          <span data-design-text-token="label-md">Sign Out</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Account High-Friction Modal -->
+  <div id="modal-delete-account" role="dialog" aria-modal="true" aria-labelledby="modal-delete-title" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-card border border-outline rounded-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <h3 id="modal-delete-title" data-design-text-token="title-lg" class="font-title text-title-lg text-error">Delete Personal Account</h3>
+      <div class="p-gutter-sm rounded-lg bg-warning-soft border border-warning/30">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy">
+          <strong>Ownership Transfer Required:</strong> You are currently the Owner of <strong>Acme Marketing</strong>. You must transfer workspace ownership before deleting your personal account.
+        </p>
+      </div>
+      <form id="delete-account-form" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-1.5">
+          <label for="delete-reauth-password" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Re-enter Password</label>
+          <input id="delete-reauth-password" type="password" required placeholder="Current password" class="w-full min-h-[40px] rounded border border-outline bg-surface-card px-gutter-sm py-gutter-xs text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </div>
+        <label class="inline-flex items-start gap-2 cursor-pointer">
+          <input id="delete-ack-checkbox" type="checkbox" required class="mt-0.5 rounded border-outline text-primary focus:ring-primary">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">I understand that personal data and social connections will be removed, while audit records and shared workspaces remain intact.</span>
+        </label>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline">
+          <button type="button" data-close-modal class="min-h-[40px] px-gutter-md rounded border border-outline text-deep-navy hover:bg-surface font-label text-label-md">
+            <span data-design-text-token="label-md">Cancel</span>
+          </button>
+          <button type="submit" class="min-h-[40px] px-gutter-md rounded bg-error text-on-primary hover:opacity-90 font-label text-label-md">
+            <span data-design-text-token="label-md">Confirm Deletion</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 bg-deep-navy text-on-deep-navy px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Changes saved.</span>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const profileMenuBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const unsavedPill = document.getElementById('unsaved-pill');
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastBanner.hidden = true; }, 3200);
+      }
+
+      function toggleMobileSidebar(open) {
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.hidden = !open;
+      }
+
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => toggleMobileSidebar(true));
+      if (backdrop) backdrop.addEventListener('click', () => toggleMobileSidebar(false));
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const collapsed = sidebar.classList.toggle('w-[72px]');
+          sidebar.classList.toggle('w-[248px]', !collapsed);
+          sidebar.querySelectorAll('[data-sidebar-text]').forEach(el => { el.hidden = collapsed; });
+        });
+      }
+
+      if (profileMenuBtn && profileDropdown) {
+        profileMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isHidden = profileDropdown.hidden;
+          profileDropdown.hidden = !isHidden;
+          profileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+        document.addEventListener('click', () => {
+          profileDropdown.hidden = true;
+          profileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      // Settings nav active highlight
+      const navLinks = document.querySelectorAll('[data-settings-nav]');
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.forEach(n => {
+            n.classList.remove('bg-light-blue', 'text-primary-hover');
+            n.classList.add('text-on-surface-secondary');
+          });
+          link.classList.add('bg-light-blue', 'text-primary-hover');
+          link.classList.remove('text-on-surface-secondary');
+        });
+      });
+
+      // Full name character counter & unsaved indicator
+      const fullNameInput = document.getElementById('full-name-input');
+      const fullNameCounter = document.getElementById('full-name-counter');
+      if (fullNameInput && fullNameCounter) {
+        fullNameInput.addEventListener('input', () => {
+          fullNameCounter.textContent = `${fullNameInput.value.length} / 100`;
+          unsavedPill.hidden = false;
+        });
+      }
+
+      // Photo upload validation
+      const fileInput = document.getElementById('avatar-file-input');
+      const photoError = document.getElementById('photo-error');
+      document.getElementById('upload-photo-btn').addEventListener('click', () => fileInput.click());
+      document.getElementById('change-photo-btn').addEventListener('click', () => fileInput.click());
+      document.getElementById('remove-photo-btn').addEventListener('click', () => {
+        photoError.hidden = true;
+        showToast('Profile photo removed.');
+      });
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!validTypes.includes(file.type)) {
+          photoError.textContent = 'Unsupported format. Please upload JPG, PNG, or WebP.';
+          photoError.hidden = false;
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          photoError.textContent = 'File exceeds 5 MB maximum size.';
+          photoError.hidden = false;
+          return;
+        }
+        photoError.hidden = true;
+        showToast('Profile photo ready to save.');
+      });
+
+      // Forms
+      document.getElementById('personal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameErr = document.getElementById('full-name-error');
+        if (!fullNameInput.value.trim()) {
+          nameErr.hidden = false;
+          return;
+        }
+        nameErr.hidden = true;
+        document.getElementById('header-fullname').textContent = fullNameInput.value.trim();
+        unsavedPill.hidden = true;
+        showToast('Personal information saved.');
+      });
+
+      document.getElementById('notifications-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Notification preferences saved.');
+      });
+      document.getElementById('reset-notifications-btn').addEventListener('click', () => {
+        document.getElementById('notifications-form').reset();
+        showToast('Notification preferences reset to defaults.');
+      });
+
+      document.getElementById('appearance-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Appearance preferences saved.');
+      });
+
+      // Modals
+      const modals = {
+        'change-email': document.getElementById('modal-change-email'),
+        'change-password': document.getElementById('modal-change-password'),
+        'session': document.getElementById('modal-session'),
+        'signout-others': document.getElementById('modal-signout-others'),
+        'signout': document.getElementById('modal-signout'),
+        'delete-account': document.getElementById('modal-delete-account')
+      };
+
+      function closeAllModals() {
+        Object.values(modals).forEach(m => { if (m) m.hidden = true; });
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closeAllModals();
+          const target = modals[btn.getAttribute('data-open-modal')];
+          if (target) target.hidden = false;
+        });
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      // Change Email Submit
+      document.getElementById('change-email-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newEmail = document.getElementById('new-email-input').value.trim();
+        if (!newEmail) return;
+        document.getElementById('pending-email-value').textContent = newEmail;
+        document.getElementById('email-pending-banner').hidden = false;
+        closeAllModals();
+        showToast('Verification email sent.');
+      });
+
+      document.getElementById('resend-verification-btn').addEventListener('click', () => {
+        showToast('Verification email resent.');
+      });
+
+      // Change Password Submit
+      const newPw = document.getElementById('new-password-input');
+      const confirmPw = document.getElementById('confirm-new-password-input');
+      const pwToggle = document.getElementById('toggle-password-visibility');
+      pwToggle.addEventListener('click', () => {
+        const isPw = newPw.type === 'password';
+        newPw.type = isPw ? 'text' : 'password';
+        confirmPw.type = isPw ? 'text' : 'password';
+      });
+      document.getElementById('change-password-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const err = document.getElementById('password-mismatch-error');
+        if (newPw.value !== confirmPw.value) {
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+        closeAllModals();
+        document.getElementById('password-updated-label').textContent = 'Last changed just now · Minimum 12 characters required';
+        showToast('Password updated.');
+      });
+
+      // Sessions management
+      let pendingRevokeId = null;
+      const sessionBody = document.getElementById('sessions-table-body');
+      const emptySessions = document.getElementById('empty-sessions-notice');
+      const sessionCountEl = document.getElementById('active-session-count');
+      const revokeConfirmBtn = document.getElementById('confirm-revoke-session-btn');
+
+      function updateSessionCount() {
+        const rows = sessionBody.querySelectorAll('tr');
+        sessionCountEl.textContent = `${rows.length} ${rows.length === 1 ? 'Device' : 'Devices'}`;
+        emptySessions.hidden = rows.length > 1;
+      }
+
+      document.querySelectorAll('[data-session-detail]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [device, loc, ip, active, status] = btn.getAttribute('data-session-detail').split('|');
+          pendingRevokeId = null;
+          revokeConfirmBtn.hidden = true;
+          document.getElementById('modal-session-body').innerHTML = `
+            <div class="flex justify-between"><span class="text-on-surface-secondary">Device</span><span class="font-medium text-deep-navy">${device}</span></div>
+            <div class="flex justify-between"><span class="text-on-surface-secondary">Location</span><span class="text-deep-navy">${loc}</span></div>
+            <div class="flex justify-between"><span class="text-on-surface-secondary">IP Address</span><span class="text-deep-navy tabular-nums">${ip}</span></div>
+            <div class="flex justify-between"><span class="text-on-surface-secondary">Last Active</span><span class="text-deep-navy">${active}</span></div>
+            <div class="flex justify-between"><span class="text-on-surface-secondary">Status</span><span class="text-deep-navy">${status}</span></div>
+          `;
+          modals['session'].hidden = false;
+        });
+      });
+
+      document.querySelectorAll('[data-revoke-session]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pendingRevokeId = btn.getAttribute('data-revoke-session');
+          const device = btn.getAttribute('data-revoke-device');
+          revokeConfirmBtn.hidden = false;
+          document.getElementById('modal-session-body').innerHTML = `
+            <p class="text-deep-navy">Are you sure you want to revoke the session on <strong>${device}</strong>? That device will be signed out immediately.</p>
+          `;
+          modals['session'].hidden = false;
+        });
+      });
+
+      revokeConfirmBtn.addEventListener('click', () => {
+        if (pendingRevokeId) {
+          const row = sessionBody.querySelector(`tr[data-session-id="${pendingRevokeId}"]`);
+          if (row) row.remove();
+          updateSessionCount();
+          closeAllModals();
+          showToast('Session revoked.');
+        }
+      });
+
+      document.getElementById('confirm-signout-others-btn').addEventListener('click', () => {
+        sessionBody.querySelectorAll('tr:not([data-session-id="current"])').forEach(r => r.remove());
+        updateSessionCount();
+        closeAllModals();
+        showToast('Other sessions signed out.');
+      });
+
+      document.getElementById('deactivate-account-btn').addEventListener('click', () => {
+        showToast('Deactivation requires confirmation via email.');
+      });
+
+      document.getElementById('delete-account-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        closeAllModals();
+        showToast('Transfer workspace ownership before deleting account.');
+      });
+    })();
+  </script>
+
+
+</body></html>
