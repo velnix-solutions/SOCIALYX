@@ -1,0 +1,1028 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — SOCIALYX</title>
+  <meta name="description" content="SOCIALYX main dashboard for monitoring social performance, upcoming scheduled content, AI recommendations, and workspace activity.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-deep-navy/40 lg:hidden"></div>
+
+  <!-- =====================================================================
+       A. LEFT SIDEBAR NAVIGATION (248px Expanded / 72px Collapsed)
+       ===================================================================== -->
+  <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 lg:static lg:z-auto w-[248px] bg-surface-card border-r border-outline flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-state-change">
+    <div class="flex flex-col flex-1 min-h-0">
+      <!-- Brand Area + Collapse Toggle -->
+      <div class="h-16 px-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <a href="/dashboard" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-sidebar-text data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight truncate">SOCIALYX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex w-8 h-8 items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+        </button>
+      </div>
+
+      <!-- Workspace Switcher Dropdown -->
+      <div class="p-gutter-sm border-b border-outline relative">
+        <button id="ws-switcher-btn" type="button" aria-expanded="false" aria-controls="ws-switcher-menu" class="w-full p-gutter-xs rounded border border-outline bg-surface hover:bg-light-blue flex items-center justify-between gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+            </span>
+            <div data-sidebar-text class="flex flex-col text-left min-w-0">
+              <span id="active-ws-name" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Marketing</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Marketing Agency</span>
+            </div>
+          </div>
+          <span data-sidebar-text class="material-symbols-outlined text-title-md text-on-surface-secondary shrink-0" aria-hidden="true">unfold_more</span>
+        </button>
+
+        <div id="ws-switcher-menu" hidden class="absolute left-2 right-2 top-full mt-1 z-30 rounded-md border border-outline bg-surface-card shadow-md py-1">
+          <button type="button" data-ws-option="Acme Marketing" class="w-full px-gutter-md py-gutter-xs text-left flex items-center justify-between hover:bg-light-blue text-deep-navy">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Acme Marketing</span>
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">check</span>
+          </button>
+          <button type="button" data-ws-option="Velnix Brand Studio" class="w-full px-gutter-md py-gutter-xs text-left flex items-center justify-between hover:bg-light-blue text-on-surface-secondary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Velnix Brand Studio</span>
+          </button>
+          <div class="my-1 border-t border-outline"></div>
+          <a href="/workspace/setup" class="w-full px-gutter-md py-gutter-xs flex items-center gap-gutter-xs text-primary hover:bg-light-blue">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Create Workspace</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Groups -->
+      <nav class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-md">
+        <!-- OVERVIEW -->
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">OVERVIEW</span>
+          <a href="/dashboard" aria-current="page" title="Dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-blue text-primary">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Dashboard</span>
+          </a>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">CONTENT</span>
+          <a href="/brands" title="Brand Hub" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">work</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Brand Hub</span>
+          </a>
+          <a href="/trends" title="Trend Discovery" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">trending_up</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Trend Discovery</span>
+          </a>
+          <a href="/content-ideas" title="Content Ideas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lightbulb</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Ideas</span>
+          </a>
+          <a href="/content-studio" title="Content Studio" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Studio</span>
+          </a>
+          <a href="/media" title="Media Library" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">photo_library</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Media Library</span>
+          </a>
+          <a href="/calendar" title="Content Calendar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Calendar</span>
+          </a>
+        </div>
+
+        <!-- PUBLISHING -->
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">PUBLISHING</span>
+          <a href="/social-accounts" title="Social Accounts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">share</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Social Accounts</span>
+          </a>
+          <a href="/publishing" title="Publishing Center" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">send</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Publishing Center</span>
+          </a>
+        </div>
+
+        <!-- INSIGHTS -->
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">INSIGHTS</span>
+          <a href="/analytics" title="Analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Analytics</span>
+          </a>
+        </div>
+
+        <!-- WORKSPACE -->
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">WORKSPACE</span>
+          <a href="/notifications" title="Notifications" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Notifications</span>
+          </a>
+          <a href="/team" title="Team Management" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Team Management</span>
+          </a>
+          <a href="/settings/workspace" title="Workspace Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Workspace Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Bottom User Account Bar -->
+    <div class="p-gutter-sm border-t border-outline shrink-0">
+      <div class="p-gutter-xs rounded hover:bg-surface flex items-center justify-between gap-gutter-sm">
+        <a href="/profile" title="Profile &amp; Account Settings" class="flex items-center gap-gutter-sm min-w-0 flex-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-8 h-8 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Owner</span>
+          </div>
+        </a>
+        <a data-sidebar-text href="/login" aria-label="Sign out" class="w-8 h-8 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL (Header + Content)
+       ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- B. TOP APPLICATION HEADER (64px height) -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-card border-b border-outline px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <!-- Left: Mobile Menu + Breadcrumb -->
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden w-9 h-9 inline-flex items-center justify-center rounded border border-outline text-deep-navy hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hidden sm:inline">Workspace</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hidden sm:inline">/</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Dashboard</span>
+        </nav>
+      </div>
+
+      <!-- Center: Global Search Input -->
+      <div class="hidden md:block flex-1 max-w-md">
+        <div class="relative">
+          <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search" type="search" placeholder="Search content, brands, or activity..." class="w-full rounded border border-outline bg-surface pl-10 pr-gutter-md py-gutter-xs h-10 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none transition-colors duration-state-change">
+        </div>
+      </div>
+
+      <!-- Right: State Preview Toggle + Help + Notification Bell + Profile -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- View State Toggle (Active Workspace vs Empty State) -->
+        <button id="toggle-empty-view" type="button" class="hidden sm:inline-flex items-center gap-1 rounded border border-outline bg-surface hover:bg-light-blue px-gutter-sm py-1 text-on-surface-secondary hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span id="toggle-empty-label" data-design-text-token="label-sm" class="font-label text-label-sm">Preview Empty State</span>
+        </button>
+
+        <a href="/help" aria-label="Help" class="w-9 h-9 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        </a>
+
+        <!-- Notification Bell -->
+        <div class="relative">
+          <button id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false" class="w-9 h-9 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary relative">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-primary absolute top-2 right-2" aria-hidden="true"></span>
+          </button>
+          <div id="notif-menu" hidden class="absolute right-0 top-full mt-2 w-72 rounded-md border border-outline bg-surface-card shadow-md p-gutter-md flex flex-col gap-gutter-sm z-40">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Notifications</span>
+              <a href="/notifications" data-design-text-token="label-sm" class="font-label text-label-sm text-primary">View all</a>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface border border-outline flex flex-col gap-0.5">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy">Instagram post scheduled for 2:00 PM</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">15 minutes ago</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Avatar -->
+        <a href="/profile" aria-label="Profile and account settings" class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         C. MAIN DASHBOARD CONTENT AREA
+         =================================================================== -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- Main Dashboard Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tracking-wide">WORKSPACE OVERVIEW</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">Good morning, Alex.</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Here&#39;s what&#39;s happening across your social media workspace.
+          </p>
+        </div>
+
+        <!-- Date Range + Primary/Secondary Actions -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <select id="date-range-select" aria-label="Select date range" class="rounded border border-outline bg-surface-card px-gutter-md py-gutter-xs min-h-[40px] text-label-md text-deep-navy focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="7d">Last 7 days</option>
+            <option value="30d" selected>Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+          </select>
+          <a href="/trends" class="inline-flex items-center justify-center gap-gutter-xs rounded border border-outline bg-surface-card hover:bg-light-blue text-deep-navy px-gutter-md min-h-[40px] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Explore Trends</span>
+          </a>
+          <a href="/content-studio" class="inline-flex items-center justify-center gap-gutter-xs rounded bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg min-h-[40px] shadow-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Create Content</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ACTIVE DASHBOARD VIEW -->
+      <div id="dashboard-active-view" class="flex flex-col gap-gutter-lg">
+
+        <!-- Quick Actions Row (4 Clickable Cards) -->
+        <section aria-label="Quick Actions" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <a href="/content-studio" class="p-gutter-md rounded-lg border border-outline bg-surface-card hover:border-primary hover:bg-light-blue/40 shadow-sm flex items-center gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            </span>
+            <div class="min-w-0 flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Create Content</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Open Studio</span>
+            </div>
+          </a>
+          <a href="/trends" class="p-gutter-md rounded-lg border border-outline bg-surface-card hover:border-primary hover:bg-light-blue/40 shadow-sm flex items-center gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
+            </span>
+            <div class="min-w-0 flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Discover Trends</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Explore topics</span>
+            </div>
+          </a>
+          <a href="/calendar" class="p-gutter-md rounded-lg border border-outline bg-surface-card hover:border-primary hover:bg-light-blue/40 shadow-sm flex items-center gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            </span>
+            <div class="min-w-0 flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Plan Content</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">View calendar</span>
+            </div>
+          </a>
+          <a href="/social-accounts" class="p-gutter-md rounded-lg border border-outline bg-surface-card hover:border-primary hover:bg-light-blue/40 shadow-sm flex items-center gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+            </span>
+            <div class="min-w-0 flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Connect Accounts</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Manage channels</span>
+            </div>
+          </a>
+        </section>
+
+        <!-- 5. KPI OVERVIEW CARDS (4 Cards) -->
+        <section aria-label="Key Performance Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          <!-- KPI 1: Total Reach -->
+          <div class="p-gutter-lg rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Total Reach</span>
+              <span class="w-8 h-8 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">visibility</span>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span id="kpi-reach-val" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy tabular-nums">128.4K</span>
+                <span id="kpi-reach-delta" data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">+12.4% vs prev. period</span>
+              </div>
+              <svg width="64" height="28" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+                <path d="M2 22 L16 18 L30 20 L46 10 L62 6" stroke="#155EEF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- KPI 2: Engagement -->
+          <div class="p-gutter-lg rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Engagement</span>
+              <span class="w-8 h-8 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span id="kpi-eng-val" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy tabular-nums">8.6K</span>
+                <span id="kpi-eng-delta" data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">+9.1% vs prev. period</span>
+              </div>
+              <svg width="64" height="28" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+                <path d="M2 24 L18 20 L34 15 L48 16 L62 8" stroke="#155EEF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- KPI 3: Published Posts -->
+          <div class="p-gutter-lg rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Published Posts</span>
+              <span class="w-8 h-8 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">send</span>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span id="kpi-posts-val" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy tabular-nums">42</span>
+                <span id="kpi-posts-delta" data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">+6 vs prev. period</span>
+              </div>
+              <svg width="64" height="28" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+                <path d="M2 20 L16 20 L30 14 L46 14 L62 9" stroke="#155EEF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- KPI 4: Engagement Rate -->
+          <div class="p-gutter-lg rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary">Engagement Rate</span>
+              <span class="w-8 h-8 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">monitoring</span>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span id="kpi-rate-val" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy tabular-nums">6.8%</span>
+                <span id="kpi-rate-delta" data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">+0.4% vs prev. period</span>
+              </div>
+              <svg width="64" height="28" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+                <path d="M2 21 L18 19 L32 17 L48 12 L62 10" stroke="#155EEF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6 & 7. SOCIAL PERFORMANCE CHART + PLATFORM OVERVIEW -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg">
+          <!-- Social Performance Chart (8 cols) -->
+          <section aria-labelledby="perf-heading" class="xl:col-span-8 p-gutter-lg rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h2 id="perf-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Social Performance</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Monitor how your content is performing across connected platforms.</p>
+              </div>
+              <!-- Metric Switcher -->
+              <div role="tablist" aria-label="Performance metric" class="inline-flex rounded border border-outline bg-surface p-1 self-start">
+                <button type="button" role="tab" aria-selected="true" data-metric-tab="reach" class="px-gutter-sm py-1 rounded-sm bg-surface-card text-primary shadow-sm font-label text-label-sm">Reach</button>
+                <button type="button" role="tab" aria-selected="false" data-metric-tab="engagement" class="px-gutter-sm py-1 rounded-sm text-on-surface-secondary hover:text-deep-navy font-label text-label-sm">Engagement</button>
+                <button type="button" role="tab" aria-selected="false" data-metric-tab="publishing" class="px-gutter-sm py-1 rounded-sm text-on-surface-secondary hover:text-deep-navy font-label text-label-sm">Publishing</button>
+              </div>
+            </div>
+
+            <!-- Area Chart SVG -->
+            <div class="w-full pt-gutter-xs">
+              <svg id="perf-chart-svg" viewBox="0 0 720 220" class="w-full h-auto" role="img" aria-label="Social performance trend chart">
+                <!-- Horizontal Grid Lines -->
+                <line x1="40" y1="30" x2="700" y2="30" stroke="#E5EAF2" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="80" x2="700" y2="80" stroke="#E5EAF2" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="130" x2="700" y2="130" stroke="#E5EAF2" stroke-dasharray="3 3"></line>
+                <line x1="40" y1="180" x2="700" y2="180" stroke="#E5EAF2"></line>
+                <!-- Y-Axis Labels -->
+                <text x="8" y="34" fill="#627188" font-size="11" font-family="Inter, sans-serif">40K</text>
+                <text x="8" y="84" fill="#627188" font-size="11" font-family="Inter, sans-serif">30K</text>
+                <text x="8" y="134" fill="#627188" font-size="11" font-family="Inter, sans-serif">20K</text>
+                <text x="8" y="184" fill="#627188" font-size="11" font-family="Inter, sans-serif">10K</text>
+                <!-- X-Axis Labels -->
+                <text x="48" y="204" fill="#627188" font-size="11" font-family="Inter, sans-serif">Week 1</text>
+                <text x="208" y="204" fill="#627188" font-size="11" font-family="Inter, sans-serif">Week 2</text>
+                <text x="372" y="204" fill="#627188" font-size="11" font-family="Inter, sans-serif">Week 3</text>
+                <text x="536" y="204" fill="#627188" font-size="11" font-family="Inter, sans-serif">Week 4</text>
+                <text x="668" y="204" fill="#627188" font-size="11" font-family="Inter, sans-serif">Now</text>
+                <!-- Area Fill & Line -->
+                <path id="perf-area" d="M40 150 C140 135, 220 110, 320 118 C430 126, 520 75, 700 42 L700 180 L40 180 Z" fill="#EFF6FF"></path>
+                <path id="perf-line" d="M40 150 C140 135, 220 110, 320 118 C430 126, 520 75, 700 42" fill="none" stroke="#155EEF" stroke-width="2.5" stroke-linecap="round"></path>
+                <!-- Data Points -->
+                <circle cx="208" cy="122" r="4" fill="#FFFFFF" stroke="#155EEF" stroke-width="2"></circle>
+                <circle cx="430" cy="112" r="4" fill="#FFFFFF" stroke="#155EEF" stroke-width="2"></circle>
+                <circle cx="700" cy="42" r="4.5" fill="#155EEF"></circle>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Platform Overview (4 cols) -->
+          <section aria-labelledby="platform-heading" class="xl:col-span-4 p-gutter-lg rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 id="platform-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Platform Overview</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">3 Connected</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <!-- Instagram -->
+                <div class="p-gutter-sm rounded border border-outline bg-surface flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-9 h-9 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">IG</span>
+                    </span>
+                    <div class="min-w-0 flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">@acmemarketing</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">64.2K reach · 18 posts</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-success-soft px-gutter-sm py-0.5 text-success shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Connected</span>
+                  </span>
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="p-gutter-sm rounded border border-outline bg-surface flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-9 h-9 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">IN</span>
+                    </span>
+                    <div class="min-w-0 flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Marketing Co.</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">41.8K reach · 14 posts</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-success-soft px-gutter-sm py-0.5 text-success shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Connected</span>
+                  </span>
+                </div>
+
+                <!-- Facebook -->
+                <div class="p-gutter-sm rounded border border-outline bg-surface flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-9 h-9 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">FB</span>
+                    </span>
+                    <div class="min-w-0 flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Page</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">22.4K reach · 10 posts</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-success-soft px-gutter-sm py-0.5 text-success shrink-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Connected</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <a href="/social-accounts" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded border border-outline bg-surface-card hover:bg-light-blue text-primary py-gutter-xs min-h-[40px] transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">View All Accounts</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </section>
+        </div>
+
+        <!-- 8 & 9. UPCOMING CONTENT + AI RECOMMENDATIONS -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg">
+          <!-- Upcoming Content (7 cols) -->
+          <section aria-labelledby="upcoming-heading" class="xl:col-span-7 p-gutter-lg rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <h2 id="upcoming-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Upcoming Content</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Keep track of what is scheduled next.</p>
+                </div>
+                <a href="/calendar" class="text-primary hover:text-primary-hover shrink-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">View Content Calendar</span>
+                </a>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <!-- Post 1 -->
+                <div class="p-gutter-sm rounded border border-outline bg-surface flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">image</span>
+                    </span>
+                    <div class="min-w-0 flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Q1 Product Workflow Carousel</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Instagram · Today, 2:00 PM EST</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-light-blue border border-soft-blue px-gutter-sm py-0.5 text-primary shrink-0">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Scheduled</span>
+                  </span>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="p-gutter-sm rounded border border-outline bg-surface flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
+                    </span>
+                    <div class="min-w-0 flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">B2B Social Operations Guide</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">LinkedIn · Tomorrow, 9:30 AM EST</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-warning-soft px-gutter-sm py-0.5 text-warning shrink-0">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">rate_review</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Awaiting Review</span>
+                  </span>
+                </div>
+
+                <!-- Post 3 -->
+                <div class="p-gutter-sm rounded border border-outline bg-surface flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+                    </span>
+                    <div class="min-w-0 flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Behind-the-Scenes Studio Reel</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Facebook · Dec 20, 11:00 AM EST</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-light-blue border border-soft-blue px-gutter-sm py-0.5 text-primary shrink-0">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Scheduled</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- AI Recommendations Panel (5 cols) -->
+          <section aria-labelledby="ai-rec-heading" class="xl:col-span-5 rounded-lg border border-soft-blue bg-light-blue p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <div class="flex items-center gap-gutter-xs text-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                  <h2 id="ai-rec-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">AI Recommendations</h2>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Smart suggestions to improve your content workflow.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- Rec 1 -->
+              <div class="p-gutter-md rounded-md border border-outline bg-surface-card flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs text-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">lightbulb</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Content Opportunity</span>
+                  </span>
+                  <a href="/trends" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:text-primary-hover">Explore Trends →</a>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Explore topics gaining attention in your selected content category.</p>
+              </div>
+
+              <!-- Rec 2 -->
+              <div class="p-gutter-md rounded-md border border-outline bg-surface-card flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs text-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">event_available</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Publishing Consistency</span>
+                  </span>
+                  <a href="/calendar" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:text-primary-hover">Open Calendar →</a>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Review your upcoming schedule and identify gaps in your content plan.</p>
+              </div>
+
+              <!-- Rec 3 -->
+              <div class="p-gutter-md rounded-md border border-outline bg-surface-card flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-gutter-xs text-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Content Improvement</span>
+                  </span>
+                  <a href="/content-studio" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:text-primary-hover">Open Studio →</a>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Review your recent content and explore ways to improve its messaging.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 10 & 12. RECENT ACTIVITY + WORKSPACE SETUP CHECKLIST -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg">
+          <!-- Recent Activity (7 cols) -->
+          <section aria-labelledby="activity-heading" class="xl:col-span-7 p-gutter-lg rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 id="activity-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Recent Activity</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Illustrative Log</span>
+            </div>
+
+            <div class="flex flex-col divide-y divide-outline">
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-8 h-8 rounded-full bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+                  </span>
+                  <div class="min-w-0 flex flex-col">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy truncate">New content draft created · Q1 Product Workflow</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Alex Morgan</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary shrink-0">25m ago</span>
+              </div>
+
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-8 h-8 rounded-full bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+                  </span>
+                  <div class="min-w-0 flex flex-col">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy truncate">Instagram post scheduled for Today, 2:00 PM</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Alex Morgan</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary shrink-0">2h ago</span>
+              </div>
+
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-8 h-8 rounded-full bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+                  </span>
+                  <div class="min-w-0 flex flex-col">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy truncate">Workspace member invited to Acme Marketing</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Alex Morgan</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary shrink-0">Yesterday</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Workspace Setup Checklist (5 cols) -->
+          <section aria-labelledby="checklist-heading" class="xl:col-span-5 p-gutter-lg rounded-lg border border-outline bg-surface-card shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h2 id="checklist-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Complete Your Workspace Setup</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Finish these steps to get the most out of SOCIALYX.</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary shrink-0">2 of 5 completed</span>
+            </div>
+
+            <div class="w-full h-1.5 rounded-full bg-surface-secondary overflow-hidden">
+              <div class="h-full w-2/5 bg-primary rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between py-1">
+                <span class="inline-flex items-center gap-gutter-sm text-on-surface-secondary">
+                  <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm line-through">Create your first brand</span>
+                </span>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="inline-flex items-center gap-gutter-sm text-on-surface-secondary">
+                  <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm line-through">Connect a social account</span>
+                </span>
+              </div>
+              <a href="/brands" class="flex items-center justify-between py-1 hover:text-primary">
+                <span class="inline-flex items-center gap-gutter-sm text-deep-navy">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-secondary" aria-hidden="true">radio_button_unchecked</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Complete your brand profile</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Start →</span>
+              </a>
+              <a href="/content-studio" class="flex items-center justify-between py-1 hover:text-primary">
+                <span class="inline-flex items-center gap-gutter-sm text-deep-navy">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-secondary" aria-hidden="true">radio_button_unchecked</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Create your first piece of content</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Create →</span>
+              </a>
+              <a href="/calendar" class="flex items-center justify-between py-1 hover:text-primary">
+                <span class="inline-flex items-center gap-gutter-sm text-deep-navy">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-secondary" aria-hidden="true">radio_button_unchecked</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">Schedule your first post</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Plan →</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           13. DASHBOARD EMPTY STATE (First-Time Workspace)
+           =================================================================== -->
+      <section id="dashboard-empty-view" hidden aria-labelledby="empty-heading" class="rounded-lg border border-outline bg-surface-card shadow-sm p-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+        <div class="w-14 h-14 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">rocket_launch</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs max-w-xl">
+          <h2 id="empty-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">
+            Your social workspace starts here.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Set up your first brand, connect a social account, and start creating content with SOCIALYX.
+          </p>
+        </div>
+
+        <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-gutter-md text-left">
+          <div class="p-gutter-lg rounded-lg border border-outline bg-surface flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">work</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">1. Set Up Your Brand</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Define your brand identity, audience, and content guidelines.</p>
+            </div>
+            <a href="/brands" class="inline-flex items-center justify-center rounded bg-primary hover:bg-primary-hover text-on-primary px-gutter-md min-h-[40px] font-label text-label-md">Create Brand</a>
+          </div>
+
+          <div class="p-gutter-lg rounded-lg border border-outline bg-surface flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">share</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">2. Connect Social Accounts</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Connect eligible social media accounts to prepare your publishing workflow.</p>
+            </div>
+            <a href="/social-accounts" class="inline-flex items-center justify-center rounded border border-outline bg-surface-card hover:bg-light-blue text-deep-navy px-gutter-md min-h-[40px] font-label text-label-md">Connect Accounts</a>
+          </div>
+
+          <div class="p-gutter-lg rounded-lg border border-outline bg-surface flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-10 h-10 rounded bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">3. Create Your First Content</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Turn your ideas into platform-ready social media content.</p>
+            </div>
+            <a href="/content-studio" class="inline-flex items-center justify-center rounded border border-outline bg-surface-card hover:bg-light-blue text-deep-navy px-gutter-md min-h-[40px] font-label text-label-md">Create Content</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var collapseBtn = document.getElementById('sidebar-collapse-btn');
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var sidebarTexts = document.querySelectorAll('[data-sidebar-text]');
+
+      var wsBtn = document.getElementById('ws-switcher-btn');
+      var wsMenu = document.getElementById('ws-switcher-menu');
+      var activeWsName = document.getElementById('active-ws-name');
+      var wsOptions = document.querySelectorAll('[data-ws-option]');
+
+      var notifBtn = document.getElementById('notif-btn');
+      var notifMenu = document.getElementById('notif-menu');
+
+      var toggleEmptyBtn = document.getElementById('toggle-empty-view');
+      var toggleEmptyLabel = document.getElementById('toggle-empty-label');
+      var activeView = document.getElementById('dashboard-active-view');
+      var emptyView = document.getElementById('dashboard-empty-view');
+
+      var dateRange = document.getElementById('date-range-select');
+      var metricTabs = document.querySelectorAll('[data-metric-tab]');
+      var perfLine = document.getElementById('perf-line');
+      var perfArea = document.getElementById('perf-area');
+
+      var collapsed = false;
+      if (collapseBtn && sidebar) {
+        collapseBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          sidebar.style.width = collapsed ? '72px' : '248px';
+          sidebarTexts.forEach(function (el) {
+            el.hidden = collapsed;
+          });
+          collapseBtn.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        });
+      }
+
+      function toggleMobileDrawer(open) {
+        if (!sidebar || !backdrop) return;
+        if (open) {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        } else {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+        }
+      }
+
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', function () { toggleMobileDrawer(true); });
+      if (backdrop) backdrop.addEventListener('click', function () { toggleMobileDrawer(false); });
+
+      if (wsBtn && wsMenu) {
+        wsBtn.addEventListener('click', function () {
+          var isHidden = wsMenu.hidden;
+          wsMenu.hidden = !isHidden;
+          wsBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+      wsOptions.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          if (activeWsName) activeWsName.textContent = opt.getAttribute('data-ws-option');
+          if (wsMenu) wsMenu.hidden = true;
+        });
+      });
+
+      if (notifBtn && notifMenu) {
+        notifBtn.addEventListener('click', function () {
+          var isHidden = notifMenu.hidden;
+          notifMenu.hidden = !isHidden;
+          notifBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      if (toggleEmptyBtn && activeView && emptyView) {
+        toggleEmptyBtn.addEventListener('click', function () {
+          var showEmpty = emptyView.hidden;
+          emptyView.hidden = !showEmpty;
+          activeView.hidden = showEmpty;
+          if (toggleEmptyLabel) {
+            toggleEmptyLabel.textContent = showEmpty ? 'Preview Active State' : 'Preview Empty State';
+          }
+        });
+      }
+
+      var rangeData = {
+        '7d': { reach: '34.2K', eng: '2.1K', posts: '11', rate: '6.1%' },
+        '30d': { reach: '128.4K', eng: '8.6K', posts: '42', rate: '6.8%' },
+        '90d': { reach: '384.9K', eng: '24.3K', posts: '118', rate: '6.3%' }
+      };
+      if (dateRange) {
+        dateRange.addEventListener('change', function () {
+          var d = rangeData[dateRange.value] || rangeData['30d'];
+          document.getElementById('kpi-reach-val').textContent = d.reach;
+          document.getElementById('kpi-eng-val').textContent = d.eng;
+          document.getElementById('kpi-posts-val').textContent = d.posts;
+          document.getElementById('kpi-rate-val').textContent = d.rate;
+        });
+      }
+
+      var metricPaths = {
+        reach: {
+          line: 'M40 150 C140 135, 220 110, 320 118 C430 126, 520 75, 700 42',
+          area: 'M40 150 C140 135, 220 110, 320 118 C430 126, 520 75, 700 42 L700 180 L40 180 Z'
+        },
+        engagement: {
+          line: 'M40 160 C150 140, 240 130, 340 96 C450 85, 560 72, 700 58',
+          area: 'M40 160 C150 140, 240 130, 340 96 C450 85, 560 72, 700 58 L700 180 L40 180 Z'
+        },
+        publishing: {
+          line: 'M40 145 C140 145, 240 120, 360 120 C480 120, 580 88, 700 72',
+          area: 'M40 145 C140 145, 240 120, 360 120 C480 120, 580 88, 700 72 L700 180 L40 180 Z'
+        }
+      };
+      metricTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-metric-tab');
+          metricTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'px-gutter-sm py-1 rounded-sm bg-surface-card text-primary shadow-sm font-label text-label-sm'
+              : 'px-gutter-sm py-1 rounded-sm text-on-surface-secondary hover:text-deep-navy font-label text-label-sm';
+          });
+          if (perfLine && perfArea && metricPaths[key]) {
+            perfLine.setAttribute('d', metricPaths[key].line);
+            perfArea.setAttribute('d', metricPaths[key].area);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
