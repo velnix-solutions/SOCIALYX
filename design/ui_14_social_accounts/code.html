@@ -1,0 +1,1487 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Accounts — SOCIALYX</title>
+  <meta name="description" content="Connect and manage your social media accounts to publish content and track performance from SOCIALYX.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-deep-navy/40 lg:hidden"></div>
+
+  <!-- =====================================================================
+       LEFT SIDEBAR NAVIGATION (Shared App Shell)
+       ===================================================================== -->
+  <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 lg:static lg:z-auto w-[248px] bg-surface-card border-r border-outline flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-state-change">
+    <div class="flex flex-col flex-1 min-h-0">
+      <div class="h-16 px-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <a href="/dashboard" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-sidebar-text data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight truncate">SOCIALYX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex w-8 h-8 items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-sm border-b border-outline">
+        <div class="w-full p-gutter-xs rounded border border-outline bg-surface flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col text-left min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Marketing</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Marketing Agency</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">OVERVIEW</span>
+          <a href="/dashboard" title="Dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">CONTENT</span>
+          <a href="/brands" title="Brand Hub" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">work</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Brand Hub</span>
+          </a>
+          <a href="/trends" title="Trend Discovery" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">trending_up</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Trend Discovery</span>
+          </a>
+          <a href="/content-ideas" title="Content Ideas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lightbulb</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Ideas</span>
+          </a>
+          <a href="/content-studio" title="Content Studio" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Studio</span>
+          </a>
+          <a href="/media" title="Media Library" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">photo_library</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Media Library</span>
+          </a>
+          <a href="/calendar" title="Content Calendar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Calendar</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">PUBLISHING</span>
+          <a href="/social-accounts" aria-current="page" title="Social Accounts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-blue text-primary">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">share</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Social Accounts</span>
+          </a>
+          <a href="/publishing" title="Publishing Center" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">send</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Publishing Center</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">INSIGHTS</span>
+          <a href="/analytics" title="Analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Analytics</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">WORKSPACE</span>
+          <a href="/notifications" title="Notifications" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Notifications</span>
+          </a>
+          <a href="/team" title="Team Management" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Team Management</span>
+          </a>
+          <a href="/settings/workspace" title="Workspace Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Workspace Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-gutter-sm border-t border-outline shrink-0">
+      <div class="p-gutter-xs rounded hover:bg-surface flex items-center justify-between gap-gutter-sm">
+        <a href="/profile" title="Profile &amp; Account Settings" class="flex items-center gap-gutter-sm min-w-0 flex-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-8 h-8 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Owner</span>
+          </div>
+        </a>
+        <a data-sidebar-text href="/login" aria-label="Sign out" class="w-8 h-8 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL
+       ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-card border-b border-outline px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded border border-outline text-deep-navy hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+          <a href="/dashboard" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hover:text-deep-navy hidden sm:inline">Workspace</a>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hidden sm:inline">/</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Social Accounts</span>
+        </nav>
+      </div>
+
+      <div class="hidden md:block flex-1 max-w-md min-w-0">
+        <div class="relative">
+          <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search-input" type="search" placeholder="Search connected accounts or platforms..." class="w-full rounded border border-outline bg-surface pl-10 pr-gutter-md py-gutter-xs h-10 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="/help" aria-label="Help" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        </a>
+        <a href="/notifications" aria-label="Notifications" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy relative">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-primary absolute top-2.5 right-2.5" aria-hidden="true"></span>
+        </a>
+        <a href="/profile" aria-label="Profile and account settings" class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- 1. PAGE HEADER -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">Social Accounts</h1>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-light-blue px-gutter-sm py-1 text-primary">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">OAuth 2.0 Protected</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Connect and manage your social media accounts to publish content and track performance from SOCIALYX.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button id="refresh-status-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Refresh Status</span>
+          </button>
+          <button id="open-connect-modal-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Connect Account</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. OVERVIEW KPI CARDS -->
+      <section aria-label="Social accounts summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Connected Accounts</span>
+            <span id="stat-connected" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Across supported platforms</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">link</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Active Accounts</span>
+            <span id="stat-active" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Authorized &amp; publishing-ready</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-success-soft text-success inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Attention Required</span>
+            <span id="stat-attention" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">1</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Expired or revoked credentials</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-warning-soft text-warning inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Available Platforms</span>
+            <span id="stat-platforms" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Configured for deployment</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_view</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- REAUTHORIZATION ALERT BANNER -->
+      <section id="reauth-banner" aria-label="Reauthorization warning" class="bg-warning-soft border border-warning/30 rounded-xl p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm min-w-0">
+          <span class="w-10 h-10 rounded-lg bg-surface-card text-warning inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">gpp_maybe</span>
+          </span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Your connection needs attention — Nova Retail Page (Facebook)</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Meta Page authorization expired. Scheduled publishing to this Page is paused until you reauthorize access. Existing schedules are preserved.
+            </p>
+          </div>
+        </div>
+        <button id="banner-reauth-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-deep-navy hover:bg-primary text-on-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Reauthorize</span>
+        </button>
+      </section>
+
+      <!-- 3. CONNECT A SOCIAL PLATFORM -->
+      <section aria-label="Connect a social platform" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Connect a Social Platform</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+            Connect your social media accounts to manage publishing and performance from one workspace.
+          </p>
+        </div>
+
+        <!-- Supported Platforms (3 cols desktop, 2 tablet, 1 mobile) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <!-- Instagram -->
+          <article class="bg-surface-card border border-outline hover:border-primary/50 rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-2">
+                <span class="w-11 h-11 rounded-xl bg-surface border border-outline inline-flex items-center justify-center shrink-0" aria-label="Instagram logo">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#E1306C" stroke-width="2"></rect>
+                    <circle cx="12" cy="12" r="4.2" stroke="#E1306C" stroke-width="2"></circle>
+                    <circle cx="17.5" cy="6.5" r="1.3" fill="#E1306C"></circle>
+                  </svg>
+                </span>
+                <span class="rounded-full bg-success-soft text-success px-2.5 py-0.5 font-label text-label-sm">Available</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Instagram</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                  Connect an eligible professional Instagram account.
+                </p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">
+                Requires Professional account · Meta Graph API
+              </span>
+            </div>
+            <button type="button" data-connect-platform="Instagram" class="min-h-[40px] w-full px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_link</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Connect Instagram</span>
+            </button>
+          </article>
+
+          <!-- Facebook -->
+          <article class="bg-surface-card border border-outline hover:border-primary/50 rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-2">
+                <span class="w-11 h-11 rounded-xl bg-surface border border-outline inline-flex items-center justify-center shrink-0" aria-label="Facebook logo">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" fill="#1877F2"></circle>
+                    <path d="M13.5 21.8V13.8H16.1L16.5 10.7H13.5V8.7C13.5 7.8 13.8 7.2 15 7.2H16.6V4.4C16.3 4.4 15.3 4.3 14.2 4.3C11.8 4.3 10.2 5.7 10.2 8.4V10.7H7.6V13.8H10.2V21.8H13.5Z" fill="#FFFFFF"></path>
+                  </svg>
+                </span>
+                <span class="rounded-full bg-success-soft text-success px-2.5 py-0.5 font-label text-label-sm">Available</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Facebook</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                  Connect a Facebook Page for supported publishing and account management.
+                </p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">
+                Requires Facebook Page · Meta API permissions
+              </span>
+            </div>
+            <button type="button" data-connect-platform="Facebook" class="min-h-[40px] w-full px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_link</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Connect Facebook</span>
+            </button>
+          </article>
+
+          <!-- LinkedIn -->
+          <article class="bg-surface-card border border-outline hover:border-primary/50 rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-2">
+                <span class="w-11 h-11 rounded-xl bg-surface border border-outline inline-flex items-center justify-center shrink-0" aria-label="LinkedIn logo">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"></rect>
+                    <path d="M7.2 9.5H9.8V17.8H7.2V9.5ZM8.5 5.6C9.3 5.6 10 6.3 10 7.1C10 7.9 9.3 8.6 8.5 8.6C7.7 8.6 7 7.9 7 7.1C7 6.3 7.7 5.6 8.5 5.6ZM11.4 9.5H13.9V10.6C14.3 9.9 15.2 9.3 16.4 9.3C18.8 9.3 19.3 10.9 19.3 12.9V17.8H16.7V13.4C16.7 12.4 16.7 11.1 15.3 11.1C13.9 11.1 13.7 12.2 13.7 13.3V17.8H11.4V9.5Z" fill="#FFFFFF"></path>
+                  </svg>
+                </span>
+                <span class="rounded-full bg-success-soft text-success px-2.5 py-0.5 font-label text-label-sm">Available</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">LinkedIn</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                  Connect a personal or organization account with approved LinkedIn API permissions.
+                </p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">
+                Profile or Organization · LinkedIn OAuth 2.0
+              </span>
+            </div>
+            <button type="button" data-connect-platform="LinkedIn" class="min-h-[40px] w-full px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_link</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Connect LinkedIn</span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Future Platforms (Clearly Separated, Non-operational) -->
+        <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Upcoming Platform Integrations</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Not configured for this deployment</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+            <div class="p-gutter-sm rounded-lg border border-outline bg-surface flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded bg-surface-card border border-outline inline-flex items-center justify-center font-label text-label-sm text-deep-navy">TT</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">TikTok</span>
+              </div>
+              <span class="rounded px-2 py-0.5 bg-surface-secondary font-label text-label-sm text-on-surface-secondary">Coming Later</span>
+            </div>
+            <div class="p-gutter-sm rounded-lg border border-outline bg-surface flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded bg-surface-card border border-outline inline-flex items-center justify-center font-label text-label-sm text-deep-navy">YT</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">YouTube</span>
+              </div>
+              <span class="rounded px-2 py-0.5 bg-surface-secondary font-label text-label-sm text-on-surface-secondary">Coming Later</span>
+            </div>
+            <div class="p-gutter-sm rounded-lg border border-outline bg-surface flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded bg-surface-card border border-outline inline-flex items-center justify-center font-label text-label-sm text-deep-navy">PI</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Pinterest</span>
+              </div>
+              <span class="rounded px-2 py-0.5 bg-surface-secondary font-label text-label-sm text-on-surface-secondary">Coming Later</span>
+            </div>
+            <div class="p-gutter-sm rounded-lg border border-outline bg-surface flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded bg-surface-card border border-outline inline-flex items-center justify-center font-label text-label-sm text-deep-navy">X</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">X (Twitter)</span>
+              </div>
+              <span class="rounded px-2 py-0.5 bg-surface-secondary font-label text-label-sm text-on-surface-secondary">Coming Later</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CONNECTED ACCOUNTS SECTION -->
+      <section aria-label="Connected social accounts" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Connected Accounts</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Monitor authorization health, granted scopes, and publishing eligibility.
+            </p>
+          </div>
+          <div class="inline-flex rounded border border-outline bg-surface-card p-0.5 self-start sm:self-auto shrink-0" role="group" aria-label="Accounts view mode">
+            <button id="view-grid-btn" type="button" aria-pressed="true" class="min-h-[40px] px-3 rounded bg-light-blue text-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Grid</span>
+            </button>
+            <button id="view-list-btn" type="button" aria-pressed="false" class="min-h-[40px] px-3 rounded text-on-surface-secondary hover:text-deep-navy inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_list</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">List</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters Toolbar -->
+        <div class="bg-surface-card border border-outline rounded-xl p-gutter-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+          <div class="relative min-w-0">
+            <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="accounts-search-input" type="search" placeholder="Search connected accounts..." class="w-full min-h-[40px] rounded border border-outline bg-surface pl-10 pr-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+          </div>
+
+          <select id="filter-platform" aria-label="Filter by platform" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="all">All Platforms</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="LinkedIn">LinkedIn</option>
+          </select>
+
+          <select id="filter-status" aria-label="Filter by connection status" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="all">All Statuses</option>
+            <option value="Active">Active</option>
+            <option value="Reauthorization Required">Reauthorization Required</option>
+            <option value="Expiring Soon">Expiring Soon</option>
+            <option value="Connection Error">Connection Error</option>
+          </select>
+
+          <select id="filter-eligibility" aria-label="Filter by publishing eligibility" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="all">All Eligibility</option>
+            <option value="Eligible">Publishing Eligible</option>
+            <option value="Paused">Publishing Paused</option>
+          </select>
+
+          <select id="sort-accounts" aria-label="Sort connected accounts" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            <option value="recent">Recently Connected</option>
+            <option value="name">Account Name (A–Z)</option>
+            <option value="platform">Platform</option>
+            <option value="status">Connection Status</option>
+          </select>
+        </div>
+
+        <!-- Grid View -->
+        <div id="accounts-grid-view" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- List View -->
+        <div id="accounts-list-view" hidden class="bg-surface-card border border-outline rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface">
+                  <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary">Account</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary">Platform &amp; Type</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary">Status</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary">Eligibility</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary">Last Sync</th>
+                  <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="accounts-list-tbody" class="divide-y divide-outline"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="accounts-empty-state" hidden class="bg-surface-card border border-outline rounded-xl p-gutter-xl text-center flex flex-col items-center justify-center gap-gutter-md">
+          <span class="w-14 h-14 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">share</span>
+          </span>
+          <div class="flex flex-col gap-1 max-w-md">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Connect Your First Social Account</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Connect an eligible social media account or reset your active filters to view connected channels.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <button id="reset-accounts-filters-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface whitespace-nowrap shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Reset Filters</span>
+            </button>
+            <button id="empty-connect-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary whitespace-nowrap shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Connect Account</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. INTEGRATION ACTIVITY SECTION -->
+      <section aria-label="Integration activity" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Integration Activity</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Audit log of recent account connections, permission checks, and token sync events.
+            </p>
+          </div>
+          <span class="self-start sm:self-auto rounded-full bg-surface px-gutter-sm py-1 border border-outline font-label text-label-sm text-on-surface-secondary whitespace-nowrap shrink-0">Workspace Audit</span>
+        </div>
+        <div id="integration-activity-list" class="divide-y divide-outline">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       ACCOUNT DETAIL DRAWER
+       ===================================================================== -->
+  <div id="detail-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex justify-end">
+    <aside id="account-detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-account-name" class="w-full max-w-lg bg-surface-card border-l border-outline h-full flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div id="drawer-platform-icon" class="w-10 h-10 rounded-lg bg-surface border border-outline inline-flex items-center justify-center shrink-0"></div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 id="drawer-account-name" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy truncate">Acme Cloud</h2>
+              <span id="drawer-status-pill" class="rounded px-2 py-0.5 font-label text-label-sm bg-success-soft text-success">Active</span>
+            </div>
+            <span id="drawer-account-handle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary truncate">@acme-cloud</span>
+          </div>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close account details" class="w-10 h-10 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface hover:text-deep-navy shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Account Info -->
+        <div class="rounded-xl border border-outline bg-surface p-gutter-md grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Platform</span>
+            <span id="drawer-info-platform" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">LinkedIn</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Account Type</span>
+            <span id="drawer-info-type" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Organization</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Platform ID</span>
+            <span id="drawer-info-id" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">org_884120</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Connected By</span>
+            <span id="drawer-info-by" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Alex Morgan</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Connected Date</span>
+            <span id="drawer-info-date" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Nov 12, 2026</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Last Successful Sync</span>
+            <span id="drawer-info-sync" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">12 mins ago</span>
+          </div>
+        </div>
+
+        <!-- Granted Permissions -->
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Granted Permissions</h3>
+          <div id="drawer-permissions-list" class="flex flex-col gap-1.5"></div>
+        </div>
+
+        <!-- Publishing Capabilities -->
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Publishing Capabilities</h3>
+          <div id="drawer-capabilities-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="px-gutter-lg py-gutter-md border-t border-outline bg-surface flex flex-wrap items-center justify-between gap-gutter-sm shrink-0">
+        <div class="flex items-center gap-gutter-xs">
+          <button id="drawer-refresh-btn" type="button" class="min-h-[40px] px-gutter-sm rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Refresh</span>
+          </button>
+          <button id="drawer-reauth-btn" type="button" class="min-h-[40px] px-gutter-sm rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Reauthorize</span>
+          </button>
+        </div>
+        <button id="drawer-disconnect-btn" type="button" class="min-h-[40px] px-gutter-sm rounded border border-error/30 bg-error-soft text-error hover:bg-error hover:text-on-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">link_off</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Disconnect</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       MULTI-STEP CONNECT ACCOUNT MODAL
+       ===================================================================== -->
+  <div id="connect-modal" hidden role="dialog" aria-modal="true" aria-labelledby="connect-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-deep-navy/50">
+    <div class="bg-surface-card border border-outline rounded-xl w-full max-w-lg max-h-[921px] flex flex-col overflow-hidden shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+        <div>
+          <span id="connect-step-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Step 1 of 5</span>
+          <h2 id="connect-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Choose a Platform</h2>
+        </div>
+        <button id="close-connect-modal-btn" type="button" aria-label="Close connect modal" class="w-10 h-10 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="connect-modal-body" class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-md">
+        <!-- Populated by JS per step -->
+      </div>
+
+      <div id="connect-modal-footer" class="px-gutter-lg py-gutter-md border-t border-outline bg-surface flex items-center justify-end gap-gutter-sm">
+        <!-- Populated by JS per step -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DISCONNECT CONFIRMATION MODAL
+       ===================================================================== -->
+  <div id="disconnect-modal" hidden role="dialog" aria-modal="true" aria-labelledby="disconnect-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-deep-navy/50">
+    <div class="bg-surface-card border border-outline rounded-xl w-full max-w-md overflow-hidden shadow-xl">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-error-soft text-error inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">link_off</span>
+          </span>
+          <div class="flex flex-col gap-1">
+            <h2 id="disconnect-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Disconnect Social Account?</h2>
+            <p id="disconnect-modal-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Disconnecting this account will stop SOCIALYX from using it for future authorized operations. Existing content and publishing history will remain subject to the workspace retention policy.
+            </p>
+          </div>
+        </div>
+        <div class="p-gutter-sm rounded-lg bg-warning-soft border border-warning/20 text-warning">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">
+            Scheduled posts targeting this account will be paused locally. You can revoke app access anytime in your platform&#39;s security settings.
+          </span>
+        </div>
+      </div>
+      <div class="px-gutter-lg py-gutter-md border-t border-outline bg-surface flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-disconnect-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
+        </button>
+        <button id="confirm-disconnect-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-error hover:bg-error/90 text-on-primary whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Disconnect Account</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 max-w-sm bg-deep-navy text-on-dark-surface px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-secondary-blue" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Status updated</span>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar Mobile & Collapse
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+        });
+      }
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-[72px]');
+          sidebar.classList.toggle('w-[248px]', !isCollapsed);
+          sidebar.querySelectorAll('[data-sidebar-text]').forEach((el) => {
+            el.hidden = isCollapsed;
+          });
+        });
+      }
+
+      function getPlatformSVG(platform) {
+        if (platform === 'Instagram') {
+          return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#E1306C" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4.2" stroke="#E1306C" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.3" fill="#E1306C"/>
+          </svg>`;
+        }
+        if (platform === 'Facebook') {
+          return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#1877F2"/>
+            <path d="M13.5 21.8V13.8H16.1L16.5 10.7H13.5V8.7C13.5 7.8 13.8 7.2 15 7.2H16.6V4.4C16.3 4.4 15.3 4.3 14.2 4.3C11.8 4.3 10.2 5.7 10.2 8.4V10.7H7.6V13.8H10.2V21.8H13.5Z" fill="#FFFFFF"/>
+          </svg>`;
+        }
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/>
+          <path d="M7.2 9.5H9.8V17.8H7.2V9.5ZM8.5 5.6C9.3 5.6 10 6.3 10 7.1C10 7.9 9.3 8.6 8.5 8.6C7.7 8.6 7 7.9 7 7.1C7 6.3 7.7 5.6 8.5 5.6ZM11.4 9.5H13.9V10.6C14.3 9.9 15.2 9.3 16.4 9.3C18.8 9.3 19.3 10.9 19.3 12.9V17.8H16.7V13.4C16.7 12.4 16.7 11.1 15.3 11.1C13.9 11.1 13.7 12.2 13.7 13.3V17.8H11.4V9.5Z" fill="#FFFFFF"/>
+        </svg>`;
+      }
+
+      function getStatusBadge(status) {
+        if (status === 'Active' || status === 'Connected') return 'bg-success-soft text-success';
+        if (status === 'Expiring Soon' || status === 'Reauthorization Required') return 'bg-warning-soft text-warning';
+        if (status === 'Connection Error') return 'bg-error-soft text-error';
+        return 'bg-surface-secondary text-deep-navy';
+      }
+
+      // Connected Accounts Data
+      let connectedAccounts = [
+        {
+          id: 'acc-1',
+          platform: 'LinkedIn',
+          name: 'Acme Cloud',
+          handle: '@acme-cloud',
+          initials: 'AC',
+          accountType: 'Organization',
+          platformId: 'urn:li:organization:884120',
+          status: 'Active',
+          eligibility: 'Eligible',
+          connectedBy: 'Alex Morgan',
+          connectedDate: 'Nov 12, 2026',
+          lastSync: '12 mins ago',
+          permissionsSummary: 'Read org info, Publish posts, Read analytics',
+          permissions: [
+            'Read organization profile and metadata',
+            'Verify publishing eligibility',
+            'Publish text, image, and carousel posts',
+            'Read organization share statistics'
+          ],
+          capabilities: [
+            { label: 'Publish text', state: 'Supported' },
+            { label: 'Publish images', state: 'Supported' },
+            { label: 'Publish videos', state: 'Supported' },
+            { label: 'Publish carousels', state: 'Supported' },
+            { label: 'Retrieve publishing status', state: 'Supported' },
+            { label: 'Retrieve analytics', state: 'Supported' }
+          ]
+        },
+        {
+          id: 'acc-2',
+          platform: 'Instagram',
+          name: 'Velnix Studio',
+          handle: '@velnix.studio',
+          initials: 'VS',
+          accountType: 'Professional Business',
+          platformId: 'ig_bus_1784140592',
+          status: 'Active',
+          eligibility: 'Eligible',
+          connectedBy: 'Maya Lin',
+          connectedDate: 'Nov 28, 2026',
+          lastSync: '24 mins ago',
+          permissionsSummary: 'Publish media, Read profile & insights',
+          permissions: [
+            'Read Instagram Business profile info',
+            'Publish single images, carousels, and Reels',
+            'Read media container publishing status',
+            'Read account-level insights'
+          ],
+          capabilities: [
+            { label: 'Publish text', state: 'Not Supported' },
+            { label: 'Publish images', state: 'Supported' },
+            { label: 'Publish videos', state: 'Supported' },
+            { label: 'Publish carousels', state: 'Supported' },
+            { label: 'Retrieve publishing status', state: 'Supported' },
+            { label: 'Retrieve analytics', state: 'Supported' }
+          ]
+        },
+        {
+          id: 'acc-3',
+          platform: 'Facebook',
+          name: 'Nova Retail Page',
+          handle: 'fb.com/novaretail',
+          initials: 'NR',
+          accountType: 'Facebook Page',
+          platformId: 'pg_4491028371',
+          status: 'Reauthorization Required',
+          eligibility: 'Paused',
+          connectedBy: 'Jordan Lee',
+          connectedDate: 'Oct 19, 2026',
+          lastSync: '2 days ago',
+          permissionsSummary: 'Page publish permission expired',
+          permissions: [
+            'Read Page metadata (Active)',
+            'Publish Page posts (Reauthorization Required)',
+            'Read Page engagement insights (Paused)'
+          ],
+          capabilities: [
+            { label: 'Publish text', state: 'Requires Additional Permission' },
+            { label: 'Publish images', state: 'Requires Additional Permission' },
+            { label: 'Publish videos', state: 'Requires Additional Permission' },
+            { label: 'Publish carousels', state: 'Not Supported' },
+            { label: 'Retrieve publishing status', state: 'Supported' },
+            { label: 'Retrieve analytics', state: 'Requires Additional Permission' }
+          ]
+        }
+      ];
+
+      let activityLogs = [
+        { id: 'act-1', icon: 'warning', tone: 'text-warning bg-warning-soft', account: 'Nova Retail Page (Facebook)', desc: 'Meta Page authorization expired — reauthorization required to resume publishing.', time: '2 hours ago', status: 'Action Needed' },
+        { id: 'act-2', icon: 'sync', tone: 'text-primary bg-light-blue', account: 'Acme Cloud (LinkedIn)', desc: 'Periodic connection and permission verification completed.', time: '12 mins ago', status: 'Verified' },
+        { id: 'act-3', icon: 'check_circle', tone: 'text-success bg-success-soft', account: 'Velnix Studio (Instagram)', desc: 'Instagram Business publishing eligibility confirmed.', time: '24 mins ago', status: 'Active' }
+      ];
+
+      let state = {
+        searchQuery: '',
+        platformFilter: 'all',
+        statusFilter: 'all',
+        eligibilityFilter: 'all',
+        sortBy: 'recent',
+        viewMode: 'grid',
+        activeDrawerId: null,
+        pendingDisconnectId: null,
+        connectStep: 1,
+        connectPlatform: 'Instagram',
+        selectedOAuthAccount: null
+      };
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.hidden = true;
+        }, 3200);
+      }
+
+      function updateStats() {
+        const total = connectedAccounts.length;
+        const active = connectedAccounts.filter((a) => a.status === 'Active').length;
+        const attention = connectedAccounts.filter((a) => a.status !== 'Active').length;
+
+        document.getElementById('stat-connected').textContent = String(total);
+        document.getElementById('stat-active').textContent = String(active);
+        document.getElementById('stat-attention').textContent = String(attention);
+        document.getElementById('reauth-banner').hidden = attention === 0;
+      }
+
+      function getFilteredAccounts() {
+        const q = state.searchQuery.trim().toLowerCase();
+        let list = connectedAccounts.filter((a) => {
+          if (state.platformFilter !== 'all' && a.platform !== state.platformFilter) return false;
+          if (state.statusFilter !== 'all' && a.status !== state.statusFilter) return false;
+          if (state.eligibilityFilter !== 'all' && a.eligibility !== state.eligibilityFilter) return false;
+          if (q) {
+            const hay = `${a.name} ${a.handle} ${a.platform} ${a.accountType}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sortBy === 'name') return a.name.localeCompare(b.name);
+          if (state.sortBy === 'platform') return a.platform.localeCompare(b.platform);
+          if (state.sortBy === 'status') return a.status.localeCompare(b.status);
+          return 0;
+        });
+        return list;
+      }
+
+      function renderAccounts() {
+        updateStats();
+        const filtered = getFilteredAccounts();
+        const gridEl = document.getElementById('accounts-grid-view');
+        const listEl = document.getElementById('accounts-list-view');
+        const tbodyEl = document.getElementById('accounts-list-tbody');
+        const emptyEl = document.getElementById('accounts-empty-state');
+
+        if (filtered.length === 0) {
+          gridEl.hidden = true;
+          listEl.hidden = true;
+          emptyEl.hidden = false;
+        } else {
+          emptyEl.hidden = true;
+          gridEl.hidden = state.viewMode !== 'grid';
+          listEl.hidden = state.viewMode !== 'list';
+
+          gridEl.innerHTML = filtered.map((acc) => `
+            <article class="bg-surface-card border border-outline hover:border-primary/50 rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary inline-flex items-center justify-center font-label text-label-md shrink-0">
+                      ${acc.initials}
+                    </span>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        ${getPlatformSVG(acc.platform)}
+                        <h3 class="font-title text-title-md text-deep-navy truncate">${acc.name}</h3>
+                      </div>
+                      <span class="font-body text-body-sm text-on-surface-secondary truncate">${acc.handle}</span>
+                    </div>
+                  </div>
+                  <span class="rounded px-2 py-0.5 font-label text-label-sm shrink-0 ${getStatusBadge(acc.status)}">${acc.status}</span>
+                </div>
+
+                <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-sm text-on-surface-secondary">Type</span>
+                    <span class="font-label text-label-sm text-deep-navy">${acc.accountType}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-sm text-on-surface-secondary">Publishing</span>
+                    <span class="font-label text-label-sm ${acc.eligibility === 'Eligible' ? 'text-success' : 'text-warning'}">${acc.eligibility}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-sm text-on-surface-secondary">Last Sync</span>
+                    <span class="font-label text-label-sm text-deep-navy">${acc.lastSync}</span>
+                  </div>
+                </div>
+
+                <p class="font-body text-body-sm text-on-surface-secondary truncate">${acc.permissionsSummary}</p>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-outline flex flex-wrap items-center justify-between gap-2">
+                <button type="button" data-open-account="${acc.id}" class="min-h-[40px] px-3 rounded border border-outline bg-surface text-deep-navy hover:bg-surface-card font-label text-label-sm whitespace-nowrap shrink-0">
+                  View Details
+                </button>
+                <div class="flex items-center gap-1.5">
+                  ${acc.status !== 'Active' ? `
+                    <button type="button" data-reauth-account="${acc.id}" class="min-h-[40px] px-3 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm whitespace-nowrap shrink-0">
+                      Reauthorize
+                    </button>
+                  ` : `
+                    <button type="button" data-refresh-account="${acc.id}" aria-label="Refresh ${acc.name}" class="w-10 h-10 rounded border border-outline text-primary hover:bg-light-blue inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+                    </button>
+                  `}
+                  <button type="button" data-disconnect-account="${acc.id}" aria-label="Disconnect ${acc.name}" class="w-10 h-10 rounded border border-error/30 bg-error-soft text-error hover:bg-error hover:text-on-primary inline-flex items-center justify-center shrink-0 transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">link_off</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `).join('');
+
+          tbodyEl.innerHTML = filtered.map((acc) => `
+            <tr class="hover:bg-surface/70">
+              <td class="py-3 px-gutter-md">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-light-blue text-primary inline-flex items-center justify-center font-label text-label-sm shrink-0">${acc.initials}</span>
+                  <div class="flex flex-col min-w-0">
+                    <button type="button" data-open-account="${acc.id}" class="text-left font-label text-label-md text-deep-navy hover:text-primary truncate">${acc.name}</button>
+                    <span class="font-body text-body-sm text-on-surface-secondary truncate">${acc.handle}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-gutter-md whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  ${getPlatformSVG(acc.platform)}
+                  <span class="font-body text-body-sm text-deep-navy">${acc.platform} · ${acc.accountType}</span>
+                </div>
+              </td>
+              <td class="py-3 px-gutter-md whitespace-nowrap">
+                <span class="rounded px-2 py-0.5 font-label text-label-sm ${getStatusBadge(acc.status)}">${acc.status}</span>
+              </td>
+              <td class="py-3 px-gutter-md whitespace-nowrap font-label text-label-sm ${acc.eligibility === 'Eligible' ? 'text-success' : 'text-warning'}">
+                ${acc.eligibility}
+              </td>
+              <td class="py-3 px-gutter-md whitespace-nowrap font-body text-body-sm text-on-surface-secondary">${acc.lastSync}</td>
+              <td class="py-3 px-gutter-md whitespace-nowrap text-right">
+                <div class="inline-flex items-center justify-end gap-1.5">
+                  <button type="button" data-open-account="${acc.id}" class="min-h-[40px] px-3 rounded border border-outline bg-surface text-deep-navy hover:bg-surface-card font-label text-label-sm">Details</button>
+                  <button type="button" data-disconnect-account="${acc.id}" aria-label="Disconnect ${acc.name}" class="w-10 h-10 rounded text-error hover:bg-error-soft inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">link_off</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        // Render Activity
+        document.getElementById('integration-activity-list').innerHTML = activityLogs.map((act) => `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="w-9 h-9 rounded-lg ${act.tone} inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">${act.icon}</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-md text-deep-navy">${act.account}</span>
+                <span class="font-body text-body-sm text-on-surface-secondary">${act.desc}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span class="font-body text-label-sm text-on-surface-secondary">${act.time}</span>
+              <span class="rounded px-2 py-0.5 bg-surface border border-outline font-label text-label-sm text-deep-navy">${act.status}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // View Switcher & Filters
+      const gridBtn = document.getElementById('view-grid-btn');
+      const listBtn = document.getElementById('view-list-btn');
+      gridBtn.addEventListener('click', () => {
+        state.viewMode = 'grid';
+        gridBtn.setAttribute('aria-pressed', 'true');
+        listBtn.setAttribute('aria-pressed', 'false');
+        gridBtn.className = 'min-h-[40px] px-3 rounded bg-light-blue text-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0';
+        listBtn.className = 'min-h-[40px] px-3 rounded text-on-surface-secondary hover:text-deep-navy inline-flex items-center gap-1.5 whitespace-nowrap shrink-0';
+        renderAccounts();
+      });
+      listBtn.addEventListener('click', () => {
+        state.viewMode = 'list';
+        listBtn.setAttribute('aria-pressed', 'true');
+        gridBtn.setAttribute('aria-pressed', 'false');
+        listBtn.className = 'min-h-[40px] px-3 rounded bg-light-blue text-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0';
+        gridBtn.className = 'min-h-[40px] px-3 rounded text-on-surface-secondary hover:text-deep-navy inline-flex items-center gap-1.5 whitespace-nowrap shrink-0';
+        renderAccounts();
+      });
+
+      const accSearch = document.getElementById('accounts-search-input');
+      const globalSearch = document.getElementById('global-search-input');
+      accSearch.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        if (globalSearch) globalSearch.value = e.target.value;
+        renderAccounts();
+      });
+      if (globalSearch) {
+        globalSearch.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          accSearch.value = e.target.value;
+          renderAccounts();
+        });
+      }
+      document.getElementById('filter-platform').addEventListener('change', (e) => { state.platformFilter = e.target.value; renderAccounts(); });
+      document.getElementById('filter-status').addEventListener('change', (e) => { state.statusFilter = e.target.value; renderAccounts(); });
+      document.getElementById('filter-eligibility').addEventListener('change', (e) => { state.eligibilityFilter = e.target.value; renderAccounts(); });
+      document.getElementById('sort-accounts').addEventListener('change', (e) => { state.sortBy = e.target.value; renderAccounts(); });
+
+      document.getElementById('reset-accounts-filters-btn').addEventListener('click', () => {
+        state.searchQuery = '';
+        state.platformFilter = 'all';
+        state.statusFilter = 'all';
+        state.eligibilityFilter = 'all';
+        accSearch.value = '';
+        if (globalSearch) globalSearch.value = '';
+        document.getElementById('filter-platform').value = 'all';
+        document.getElementById('filter-status').value = 'all';
+        document.getElementById('filter-eligibility').value = 'all';
+        renderAccounts();
+      });
+
+      // Refresh Status Action
+      document.getElementById('refresh-status-btn').addEventListener('click', () => {
+        connectedAccounts.forEach((a) => {
+          if (a.status === 'Active') a.lastSync = 'Just now';
+        });
+        renderAccounts();
+        showToast('Refreshed connection status for active accounts');
+      });
+
+      // Account Detail Drawer
+      const drawerBackdrop = document.getElementById('detail-drawer-backdrop');
+      function openAccountDrawer(id) {
+        const acc = connectedAccounts.find((a) => a.id === id);
+        if (!acc) return;
+        state.activeDrawerId = id;
+
+        document.getElementById('drawer-platform-icon').innerHTML = getPlatformSVG(acc.platform);
+        document.getElementById('drawer-account-name').textContent = acc.name;
+        document.getElementById('drawer-account-handle').textContent = acc.handle;
+        const pill = document.getElementById('drawer-status-pill');
+        pill.textContent = acc.status;
+        pill.className = `rounded px-2 py-0.5 font-label text-label-sm ${getStatusBadge(acc.status)}`;
+
+        document.getElementById('drawer-info-platform').textContent = acc.platform;
+        document.getElementById('drawer-info-type').textContent = acc.accountType;
+        document.getElementById('drawer-info-id').textContent = acc.platformId;
+        document.getElementById('drawer-info-by').textContent = acc.connectedBy;
+        document.getElementById('drawer-info-date').textContent = acc.connectedDate;
+        document.getElementById('drawer-info-sync').textContent = acc.lastSync;
+
+        document.getElementById('drawer-permissions-list').innerHTML = acc.permissions.map((p) => `
+          <div class="p-2 rounded bg-surface border border-outline flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">check_small</span>
+            <span class="font-body text-body-sm text-deep-navy">${p}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('drawer-capabilities-list').innerHTML = acc.capabilities.map((c) => {
+          const badgeCls = c.state === 'Supported' ? 'bg-success-soft text-success' : c.state === 'Not Supported' ? 'bg-surface-secondary text-on-surface-secondary' : 'bg-warning-soft text-warning';
+          return `
+            <div class="p-2 rounded bg-surface border border-outline flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-deep-navy">${c.label}</span>
+              <span class="rounded px-1.5 py-0.5 font-label text-label-sm ${badgeCls}">${c.state}</span>
+            </div>
+          `;
+        }).join('');
+
+        drawerBackdrop.hidden = false;
+      }
+
+      function closeAccountDrawer() {
+        drawerBackdrop.hidden = true;
+        state.activeDrawerId = null;
+      }
+
+      document.getElementById('close-drawer-btn').addEventListener('click', closeAccountDrawer);
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) closeAccountDrawer();
+      });
+
+      document.getElementById('drawer-refresh-btn').addEventListener('click', () => {
+        const acc = connectedAccounts.find((a) => a.id === state.activeDrawerId);
+        if (acc) {
+          acc.lastSync = 'Just now';
+          openAccountDrawer(acc.id);
+          renderAccounts();
+          showToast(`Synced ${acc.name}`);
+        }
+      });
+
+      document.getElementById('drawer-reauth-btn').addEventListener('click', () => {
+        const acc = connectedAccounts.find((a) => a.id === state.activeDrawerId);
+        if (acc) {
+          closeAccountDrawer();
+          openConnectModal(acc.platform, 2);
+        }
+      });
+
+      document.getElementById('drawer-disconnect-btn').addEventListener('click', () => {
+        if (state.activeDrawerId) openDisconnectModal(state.activeDrawerId);
+      });
+
+      // Multi-step Connect Account Modal
+      const connectModal = document.getElementById('connect-modal');
+      function openConnectModal(platform, step) {
+        state.connectPlatform = platform || 'Instagram';
+        state.connectStep = step || 1;
+        renderConnectStep();
+        connectModal.hidden = false;
+      }
+      function closeConnectModal() {
+        connectModal.hidden = true;
+      }
+
+      function renderConnectStep() {
+        const stepBadge = document.getElementById('connect-step-badge');
+        const titleEl = document.getElementById('connect-modal-title');
+        const bodyEl = document.getElementById('connect-modal-body');
+        const footerEl = document.getElementById('connect-modal-footer');
+
+        if (state.connectStep === 1) {
+          stepBadge.textContent = 'Step 1 of 5';
+          titleEl.textContent = 'Choose a Platform';
+          bodyEl.innerHTML = `
+            <p class="font-body text-body-sm text-on-surface-secondary">Select a configured social platform to authorize with OAuth 2.0.</p>
+            <div class="flex flex-col gap-gutter-xs">
+              ${['Instagram', 'Facebook', 'LinkedIn'].map((p) => `
+                <button type="button" data-pick-platform="${p}" class="p-gutter-sm rounded-lg border ${state.connectPlatform === p ? 'border-primary bg-light-blue/50' : 'border-outline bg-surface'} flex items-center justify-between gap-2 text-left">
+                  <div class="flex items-center gap-2.5">
+                    ${getPlatformSVG(p)}
+                    <span class="font-label text-label-md text-deep-navy">${p}</span>
+                  </div>
+                  <span class="font-label text-label-sm text-success">Available</span>
+                </button>
+              `).join('')}
+            </div>
+          `;
+          footerEl.innerHTML = `
+            <button type="button" data-connect-close class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-md">Cancel</button>
+            <button type="button" data-connect-next="2" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md">Continue</button>
+          `;
+        } else if (state.connectStep === 2) {
+          stepBadge.textContent = 'Step 2 of 5';
+          titleEl.textContent = 'Connect Securely';
+          bodyEl.innerHTML = `
+            <div class="p-gutter-md rounded-lg bg-light-blue border border-soft-blue flex items-start gap-2.5">
+              ${getPlatformSVG(state.connectPlatform)}
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-deep-navy">${state.connectPlatform} OAuth 2.0 Authorization</span>
+                <p class="font-body text-body-sm text-on-surface-secondary">
+                  SOCIALYX will redirect you to the official ${state.connectPlatform} authorization page using PKCE and state validation. We never ask for your password.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-deep-navy">Requested Scopes:</span>
+              <div class="p-2 rounded bg-surface border border-outline font-body text-body-sm text-on-surface-secondary">Read account profile &amp; eligibility</div>
+              <div class="p-2 rounded bg-surface border border-outline font-body text-body-sm text-on-surface-secondary">Publish supported social content</div>
+              <div class="p-2 rounded bg-surface border border-outline font-body text-body-sm text-on-surface-secondary">Read available performance insights</div>
+            </div>
+          `;
+          footerEl.innerHTML = `
+            <button type="button" data-connect-next="1" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-md">Back</button>
+            <button type="button" data-connect-next="3" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md">Continue to ${state.connectPlatform}</button>
+          `;
+        } else if (state.connectStep === 3) {
+          stepBadge.textContent = 'Step 3 of 5';
+          titleEl.textContent = 'Waiting for Authorization';
+          bodyEl.innerHTML = `
+            <div class="p-gutter-lg rounded-xl border border-outline bg-surface text-center flex flex-col items-center gap-gutter-sm">
+              <span class="w-12 h-12 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+              </span>
+              <h3 class="font-title text-title-md text-deep-navy">Authorize in ${state.connectPlatform}</h3>
+              <p class="font-body text-body-sm text-on-surface-secondary">
+                Complete the permission approval in the ${state.connectPlatform} window. Once the secure OAuth callback returns, eligible accounts will appear for selection.
+              </p>
+            </div>
+          `;
+          footerEl.innerHTML = `
+            <button type="button" data-connect-close class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-md">Cancel</button>
+            <button type="button" data-connect-next="4" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md">Check Callback Return</button>
+          `;
+        } else if (state.connectStep === 4) {
+          stepBadge.textContent = 'Step 4 of 5';
+          titleEl.textContent = 'Select Eligible Account';
+          bodyEl.innerHTML = `
+            <p class="font-body text-body-sm text-on-surface-secondary">Select the authorized ${state.connectPlatform} account to link with Acme Marketing:</p>
+            <label class="p-gutter-sm rounded-lg border border-primary bg-light-blue/40 flex items-center justify-between gap-2 cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="oauth-account-pick" checked class="text-primary focus:ring-primary" />
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-deep-navy">Acme Brand Official</span>
+                  <span class="font-body text-body-sm text-on-surface-secondary">${state.connectPlatform} · Business Account</span>
+                </div>
+              </div>
+              <span class="rounded px-2 py-0.5 bg-success-soft text-success font-label text-label-sm">Eligible</span>
+            </label>
+          `;
+          footerEl.innerHTML = `
+            <button type="button" data-connect-close class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-md">Cancel</button>
+            <button type="button" data-connect-next="5" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md">Confirm Connection</button>
+          `;
+        } else {
+          stepBadge.textContent = 'Completed';
+          titleEl.textContent = 'Account Connected Successfully';
+          bodyEl.innerHTML = `
+            <div class="p-gutter-lg rounded-xl border border-success/30 bg-success-soft text-center flex flex-col items-center gap-2">
+              <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">check_circle</span>
+              <h3 class="font-title text-title-md text-deep-navy">Ready for Supported Workflows</h3>
+              <p class="font-body text-body-sm text-on-surface-secondary">
+                Your ${state.connectPlatform} account is now authorized and available in Acme Marketing.
+              </p>
+            </div>
+          `;
+          footerEl.innerHTML = `
+            <button type="button" data-connect-close class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md">View Connected Accounts</button>
+          `;
+        }
+      }
+
+      document.getElementById('open-connect-modal-btn').addEventListener('click', () => openConnectModal('Instagram', 1));
+      document.getElementById('empty-connect-btn').addEventListener('click', () => openConnectModal('Instagram', 1));
+      document.getElementById('close-connect-modal-btn').addEventListener('click', closeConnectModal);
+      document.getElementById('banner-reauth-btn').addEventListener('click', () => openConnectModal('Facebook', 2));
+
+      // Disconnect Modal
+      const disconnectModal = document.getElementById('disconnect-modal');
+      function openDisconnectModal(id) {
+        state.pendingDisconnectId = id;
+        disconnectModal.hidden = false;
+      }
+      function closeDisconnectModal() {
+        disconnectModal.hidden = true;
+        state.pendingDisconnectId = null;
+      }
+      document.getElementById('cancel-disconnect-btn').addEventListener('click', closeDisconnectModal);
+      document.getElementById('confirm-disconnect-btn').addEventListener('click', () => {
+        const target = connectedAccounts.find((a) => a.id === state.pendingDisconnectId);
+        connectedAccounts = connectedAccounts.filter((a) => a.id !== state.pendingDisconnectId);
+        if (state.activeDrawerId === state.pendingDisconnectId) closeAccountDrawer();
+        if (target) {
+          activityLogs.unshift({
+            id: 'act-' + Date.now(),
+            icon: 'link_off',
+            tone: 'text-error bg-error-soft',
+            account: `${target.name} (${target.platform})`,
+            desc: 'Account disconnected from workspace by Alex Morgan.',
+            time: 'Just now',
+            status: 'Disconnected'
+          });
+        }
+        closeDisconnectModal();
+        renderAccounts();
+        showToast('Social account disconnected');
+      });
+
+      // Global Click Delegation
+      document.addEventListener('click', (e) => {
+        const connectPlatformBtn = e.target.closest('[data-connect-platform]');
+        if (connectPlatformBtn) {
+          openConnectModal(connectPlatformBtn.dataset.connectPlatform, 2);
+          return;
+        }
+        const pickPlatformBtn = e.target.closest('[data-pick-platform]');
+        if (pickPlatformBtn) {
+          state.connectPlatform = pickPlatformBtn.dataset.pickPlatform;
+          renderConnectStep();
+          return;
+        }
+        const nextBtn = e.target.closest('[data-connect-next]');
+        if (nextBtn) {
+          state.connectStep = Number(nextBtn.dataset.connectNext);
+          renderConnectStep();
+          return;
+        }
+        if (e.target.closest('[data-connect-close]')) {
+          closeConnectModal();
+          return;
+        }
+        const openAccBtn = e.target.closest('[data-open-account]');
+        if (openAccBtn) {
+          openAccountDrawer(openAccBtn.dataset.openAccount);
+          return;
+        }
+        const refreshBtn = e.target.closest('[data-refresh-account]');
+        if (refreshBtn) {
+          const acc = connectedAccounts.find((a) => a.id === refreshBtn.dataset.refreshAccount);
+          if (acc) {
+            acc.lastSync = 'Just now';
+            renderAccounts();
+            showToast(`Refreshed ${acc.name}`);
+          }
+          return;
+        }
+        const reauthBtn = e.target.closest('[data-reauth-account]');
+        if (reauthBtn) {
+          const acc = connectedAccounts.find((a) => a.id === reauthBtn.dataset.reauthAccount);
+          if (acc) openConnectModal(acc.platform, 2);
+          return;
+        }
+        const discBtn = e.target.closest('[data-disconnect-account]');
+        if (discBtn) {
+          openDisconnectModal(discBtn.dataset.disconnectAccount);
+        }
+      });
+
+      renderAccounts();
+    })();
+  </script>
+
+
+</body></html>
