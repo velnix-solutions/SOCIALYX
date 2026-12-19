@@ -1,0 +1,925 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — SOCIALYX</title>
+  <meta name="description" content="Stay up to date with publishing activity, account health, and important workspace updates in SOCIALYX.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-deep-navy/40 lg:hidden"></div>
+
+  <!-- =====================================================================
+       LEFT SIDEBAR NAVIGATION (Shared App Shell)
+       ===================================================================== -->
+  <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 lg:static lg:z-auto w-[248px] bg-surface-card border-r border-outline flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-state-change">
+    <div class="flex flex-col flex-1 min-h-0">
+      <div class="h-16 px-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <a href="/dashboard" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-sidebar-text data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight truncate">SOCIALYX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex w-8 h-8 items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-sm border-b border-outline">
+        <div class="w-full p-gutter-xs rounded border border-outline bg-surface flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col text-left min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Marketing</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Marketing Agency</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">OVERVIEW</span>
+          <a href="/dashboard" title="Dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">CONTENT</span>
+          <a href="/brands" title="Brand Hub" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">work</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Brand Hub</span>
+          </a>
+          <a href="/trends" title="Trend Discovery" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">trending_up</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Trend Discovery</span>
+          </a>
+          <a href="/content-ideas" title="Content Ideas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lightbulb</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Ideas</span>
+          </a>
+          <a href="/content-studio" title="Content Studio" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Studio</span>
+          </a>
+          <a href="/media" title="Media Library" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">photo_library</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Media Library</span>
+          </a>
+          <a href="/calendar" title="Content Calendar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Calendar</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">PUBLISHING</span>
+          <a href="/social-accounts" title="Social Accounts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">share</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Social Accounts</span>
+          </a>
+          <a href="/publishing" title="Publishing Center" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">send</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Publishing Center</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">INSIGHTS</span>
+          <a href="/analytics" title="Analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Analytics</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">WORKSPACE</span>
+          <a href="/notifications" aria-current="page" title="Notifications" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-blue text-primary">
+            <span class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+              <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Notifications</span>
+            </span>
+            <span id="sidebar-unread-badge" data-sidebar-text class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">3</span>
+          </a>
+          <a href="/team" title="Team Management" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Team Management</span>
+          </a>
+          <a href="/settings/workspace" title="Workspace Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Workspace Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-gutter-sm border-t border-outline shrink-0">
+      <div class="p-gutter-xs rounded hover:bg-surface flex items-center justify-between gap-gutter-sm">
+        <a href="/profile" title="Profile &amp; Account Settings" class="flex items-center gap-gutter-sm min-w-0 flex-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-8 h-8 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Owner</span>
+          </div>
+        </a>
+        <a data-sidebar-text href="/login" aria-label="Sign out" class="w-8 h-8 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL
+       ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-card border-b border-outline px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded border border-outline text-deep-navy hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+          <a href="/dashboard" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hover:text-deep-navy hidden sm:inline">Workspace</a>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hidden sm:inline">/</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Notifications</span>
+        </nav>
+      </div>
+
+      <div class="hidden md:block flex-1 max-w-md min-w-0">
+        <div class="relative">
+          <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search-input" type="search" placeholder="Search notifications..." class="w-full rounded border border-outline bg-surface pl-10 pr-gutter-md py-gutter-xs h-10 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="/help" aria-label="Help" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        </a>
+        <a href="/profile" aria-label="Profile and account settings" class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- 1. PAGE HEADER -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy truncate max-w-full">Notifications</h1>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-light-blue px-gutter-sm py-1 text-primary-hover whitespace-nowrap shrink-0">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+              <span id="last-synced-text" data-design-text-token="label-sm" class="font-label text-label-sm">Updated Dec 18, 10:05 AM PST</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Stay up to date with publishing activity, account health, and important workspace updates.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button id="refresh-inbox-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Refresh</span>
+          </button>
+          <button id="open-prefs-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md text-on-surface-secondary" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Preferences</span>
+          </button>
+          <button id="mark-all-read-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">done_all</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Mark All as Read</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. FOUR COMPACT SUMMARY CARDS -->
+      <section aria-label="Notification summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Unread</span>
+            <span id="stat-unread" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Require your attention.</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mark_email_unread</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Publishing Alerts</span>
+            <span id="stat-publishing" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Publishing activity and results.</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Account Alerts</span>
+            <span id="stat-accounts" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">1</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Connections and permissions.</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-warning-soft text-warning inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Workspace Updates</span>
+            <span id="stat-workspace" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Important workspace activity.</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-surface-secondary text-deep-navy inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- 3. NOTIFICATION TOOLBAR & FILTERS -->
+      <section aria-label="Notification filters" class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+        <div role="tablist" aria-label="Notification categories" class="flex items-center gap-1 overflow-x-auto pb-1 border-b border-outline">
+          <button type="button" data-cat-tab="all" role="tab" aria-selected="true" class="min-h-[40px] px-3 rounded-lg bg-light-blue text-primary font-label text-label-md whitespace-nowrap shrink-0">All (<span data-cat-count="all">6</span>)</button>
+          <button type="button" data-cat-tab="unread" role="tab" aria-selected="false" class="min-h-[40px] px-3 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">Unread (<span data-cat-count="unread">3</span>)</button>
+          <button type="button" data-cat-tab="Publishing" role="tab" aria-selected="false" class="min-h-[40px] px-3 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">Publishing</button>
+          <button type="button" data-cat-tab="Integrations" role="tab" aria-selected="false" class="min-h-[40px] px-3 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">Integrations</button>
+          <button type="button" data-cat-tab="Content" role="tab" aria-selected="false" class="min-h-[40px] px-3 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">Content</button>
+          <button type="button" data-cat-tab="Team" role="tab" aria-selected="false" class="min-h-[40px] px-3 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">Team</button>
+          <button type="button" data-cat-tab="System" role="tab" aria-selected="false" class="min-h-[40px] px-3 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0">System</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+          <div class="relative">
+            <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="inbox-search-input" type="search" placeholder="Search notifications..." class="w-full h-10 rounded border border-outline bg-surface pl-10 pr-3 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <select id="filter-read-status" aria-label="Filter by read status" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">Read Status: All</option>
+            <option value="unread">Unread Only</option>
+            <option value="read">Read Only</option>
+          </select>
+          <select id="sort-notifications" aria-label="Sort notifications" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="newest">Sort: Newest First</option>
+            <option value="oldest">Sort: Oldest First</option>
+          </select>
+          <button id="clear-filters-btn" type="button" class="min-h-[40px] px-3 rounded border border-outline bg-surface text-deep-navy hover:bg-surface-secondary font-label text-label-sm whitespace-nowrap">
+            Clear Filters
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. GROUPED NOTIFICATION INBOX -->
+      <section aria-label="Notification inbox" class="bg-surface-card border border-outline rounded-xl overflow-hidden flex flex-col">
+        <div id="inbox-groups-container" class="flex flex-col divide-y divide-outline">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="inbox-empty-state" hidden class="p-gutter-xl text-center flex flex-col items-center justify-center gap-gutter-sm">
+          <span class="w-14 h-14 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications_off</span>
+          </span>
+          <h2 id="empty-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">You&#39;re all caught up.</h2>
+          <p id="empty-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary max-w-md">
+            New updates will appear here as activity happens across your workspace.
+          </p>
+          <button id="empty-reset-btn" type="button" hidden class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm">
+            Clear Filters
+          </button>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div id="inbox-pagination-footer" class="p-gutter-md border-t border-outline bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span id="pagination-summary" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Showing 6 of 6 active notifications</span>
+          <button id="load-more-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm whitespace-nowrap shrink-0">
+            Load Earlier Notifications
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       NOTIFICATION DETAIL DRAWER
+       ===================================================================== -->
+  <div id="detail-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-lg bg-surface-card h-full border-l border-outline flex flex-col justify-between overflow-y-auto">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2 pb-gutter-sm border-b border-outline">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span id="drawer-category" data-design-text-token="label-sm" class="font-label text-label-sm text-primary-hover">Category</span>
+            <h2 id="drawer-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Notification Details</h2>
+          </div>
+          <button id="close-drawer-btn" type="button" aria-label="Close notification details" class="w-10 h-10 rounded border border-outline inline-flex items-center justify-center text-on-surface-secondary hover:text-deep-navy shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="drawer-body" class="flex flex-col gap-gutter-md"></div>
+      </div>
+      <div class="p-gutter-md border-t border-outline bg-surface flex flex-wrap items-center justify-between gap-gutter-sm">
+        <button id="drawer-toggle-read-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm">Mark as Read</button>
+        <a id="drawer-action-link" href="/publishing" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center font-label text-label-sm">View Details</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       NOTIFICATION PREFERENCES DRAWER
+       ===================================================================== -->
+  <div id="prefs-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="prefs-title" class="w-full max-w-md bg-surface-card h-full border-l border-outline flex flex-col justify-between overflow-y-auto">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2 pb-gutter-sm border-b border-outline">
+          <div>
+            <h2 id="prefs-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Notification Preferences</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Choose which workspace events you want to be notified about.</p>
+          </div>
+          <button id="close-prefs-btn" type="button" aria-label="Close preferences" class="w-10 h-10 rounded border border-outline inline-flex items-center justify-center text-on-surface-secondary hover:text-deep-navy shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Event Categories</span>
+          <label class="p-3 rounded-lg bg-surface border border-outline flex items-center justify-between gap-2">
+            <span class="font-body text-body-sm text-deep-navy">Publishing Updates</span>
+            <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+          </label>
+          <label class="p-3 rounded-lg bg-surface border border-outline flex items-center justify-between gap-2">
+            <span class="font-body text-body-sm text-deep-navy">Social Account Alerts</span>
+            <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+          </label>
+          <label class="p-3 rounded-lg bg-surface border border-outline flex items-center justify-between gap-2">
+            <span class="font-body text-body-sm text-deep-navy">Content &amp; AI Tasks</span>
+            <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+          </label>
+          <label class="p-3 rounded-lg bg-surface border border-outline flex items-center justify-between gap-2">
+            <span class="font-body text-body-sm text-deep-navy">Team Activity</span>
+            <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+          </label>
+          <label class="p-3 rounded-lg bg-surface border border-outline flex items-center justify-between gap-2">
+            <span class="font-body text-body-sm text-deep-navy">Workspace &amp; System Notices</span>
+            <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm pt-2 border-t border-outline">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Delivery Channels &amp; Frequency</span>
+          <label class="inline-flex items-center gap-2 text-body-sm text-deep-navy">
+            <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> In-app notifications
+          </label>
+          <label class="inline-flex items-center gap-2 text-body-sm text-deep-navy">
+            <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> Email notifications
+          </label>
+          <label class="flex flex-col gap-1 pt-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Email Frequency</span>
+            <select id="prefs-frequency" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="immediate" selected>Immediate notifications</option>
+              <option value="digest">Daily digest</option>
+              <option value="disabled">Disabled</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline bg-surface flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-prefs-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy font-label text-label-sm">Cancel</button>
+        <button id="save-prefs-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm">Save Changes</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 bg-deep-navy text-on-deep-navy px-gutter-md py-3 rounded-lg border border-outline flex items-center gap-2">
+    <span class="material-symbols-outlined text-title-md text-secondary-blue" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Updated</span>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+        });
+      }
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-[72px]');
+          sidebar.classList.toggle('w-[248px]', !isCollapsed);
+          sidebar.querySelectorAll('[data-sidebar-text]').forEach((el) => {
+            el.hidden = isCollapsed;
+          });
+        });
+      }
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastBanner.hidden = true; }, 3200);
+      }
+
+      let notifications = [
+        {
+          id: 'ntf_1',
+          group: 'Today',
+          category: 'Publishing',
+          icon: 'error',
+          tone: 'bg-error-soft text-error',
+          unread: true,
+          title: 'Publishing failed for "Winter Retail Lookbook"',
+          desc: 'Facebook Page OAuth authorization expired. Reauthorize Nova Retail Page before retrying job_9011.',
+          entity: 'Facebook · Nova Retail Page · Ref: job_9011',
+          time: '2 hours ago',
+          order: 1,
+          actionLabel: 'View Publishing Details',
+          actionUrl: '/publishing'
+        },
+        {
+          id: 'ntf_2',
+          group: 'Today',
+          category: 'Integrations',
+          icon: 'link_off',
+          tone: 'bg-warning-soft text-warning',
+          unread: true,
+          title: 'Facebook account connection requires reauthorization',
+          desc: 'Nova Retail Page token expired on Dec 16. Scheduled posts and analytics sync for this account are paused.',
+          entity: 'Social Accounts · Nova Retail Page',
+          time: '2 hours ago',
+          order: 2,
+          actionLabel: 'Manage Social Account',
+          actionUrl: '/social-accounts'
+        },
+        {
+          id: 'ntf_3',
+          group: 'Today',
+          category: 'Content',
+          icon: 'auto_awesome',
+          tone: 'bg-light-blue text-primary',
+          unread: true,
+          title: 'AI content generation complete for "Q4 Analytics Benchmarks"',
+          desc: 'Three LinkedIn carousel caption variants and CTA options are ready for editorial review.',
+          entity: 'AI Content Studio · Acme Cloud',
+          time: '4 hours ago',
+          order: 3,
+          actionLabel: 'Open Generated Content',
+          actionUrl: '/content-studio'
+        },
+        {
+          id: 'ntf_4',
+          group: 'Yesterday',
+          category: 'Publishing',
+          icon: 'check_circle',
+          tone: 'bg-success-soft text-success',
+          unread: false,
+          title: 'Scheduled post "Design System Token Reel" was published',
+          desc: 'Confirmed publication to Instagram (@velnix.studio) with media ID ig_media_1804920184.',
+          entity: 'Instagram · @velnix.studio',
+          time: 'Yesterday · 2:00 PM PST',
+          order: 4,
+          actionLabel: 'View Publishing History',
+          actionUrl: '/publishing'
+        },
+        {
+          id: 'ntf_5',
+          group: 'Yesterday',
+          category: 'Team',
+          icon: 'person_add',
+          tone: 'bg-light-blue text-primary',
+          unread: false,
+          title: 'Team invitation accepted by Jordan Lee',
+          desc: 'Jordan Lee joined Acme Marketing workspace with Editor permissions.',
+          entity: 'Team Management · Editor Role',
+          time: 'Yesterday · 11:20 AM PST',
+          order: 5,
+          actionLabel: 'Manage Team',
+          actionUrl: '/team'
+        },
+        {
+          id: 'ntf_6',
+          group: 'Earlier',
+          category: 'System',
+          icon: 'settings',
+          tone: 'bg-surface-secondary text-deep-navy',
+          unread: false,
+          title: 'Workspace timezone and default approval policy updated',
+          desc: 'Default publishing timezone set to America/Los_Angeles by Alex Morgan.',
+          entity: 'Workspace Settings · Audit Log',
+          time: 'Dec 14 · 4:15 PM PST',
+          order: 6,
+          actionLabel: 'View Workspace Settings',
+          actionUrl: '/settings/workspace'
+        }
+      ];
+
+      let state = {
+        catTab: 'all',
+        readFilter: 'all',
+        sort: 'newest',
+        search: '',
+        activeId: null
+      };
+
+      function updateSummary() {
+        const unread = notifications.filter((n) => n.unread).length;
+        const pub = notifications.filter((n) => n.category === 'Publishing').length;
+        const acc = notifications.filter((n) => n.category === 'Integrations').length;
+        const ws = notifications.filter((n) => n.category === 'Team' || n.category === 'System' || n.category === 'Content').length;
+
+        document.getElementById('stat-unread').textContent = String(unread);
+        document.getElementById('stat-publishing').textContent = String(pub);
+        document.getElementById('stat-accounts').textContent = String(acc);
+        document.getElementById('stat-workspace').textContent = String(ws);
+
+        const badge = document.getElementById('sidebar-unread-badge');
+        badge.textContent = String(unread);
+        badge.hidden = unread === 0;
+
+        document.querySelector('[data-cat-count="all"]').textContent = String(notifications.length);
+        document.querySelector('[data-cat-count="unread"]').textContent = String(unread);
+      }
+
+      function getFiltered() {
+        const q = state.search.trim().toLowerCase();
+        let list = notifications.filter((n) => {
+          if (state.catTab === 'unread' && !n.unread) return false;
+          if (state.catTab !== 'all' && state.catTab !== 'unread' && n.category !== state.catTab) return false;
+          if (state.readFilter === 'unread' && !n.unread) return false;
+          if (state.readFilter === 'read' && n.unread) return false;
+          if (q && !`${n.title} ${n.desc} ${n.entity} ${n.category}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        list.sort((a, b) => state.sort === 'oldest' ? b.order - a.order : a.order - b.order);
+        return list;
+      }
+
+      function renderInbox() {
+        updateSummary();
+        const list = getFiltered();
+        const container = document.getElementById('inbox-groups-container');
+        const empty = document.getElementById('inbox-empty-state');
+        const footer = document.getElementById('inbox-pagination-footer');
+
+        if (list.length === 0) {
+          container.innerHTML = '';
+          empty.hidden = false;
+          footer.hidden = true;
+          const h = document.getElementById('empty-heading');
+          const d = document.getElementById('empty-desc');
+          const btn = document.getElementById('empty-reset-btn');
+          if (state.catTab === 'unread' && !state.search) {
+            h.textContent = 'No unread notifications.';
+            d.textContent = "You've reviewed all your notifications.";
+            btn.hidden = true;
+          } else if (state.search || state.catTab !== 'all' || state.readFilter !== 'all') {
+            h.textContent = 'No notifications found.';
+            d.textContent = 'Try changing your search or adjusting your filters.';
+            btn.hidden = false;
+          } else {
+            h.textContent = "You're all caught up.";
+            d.textContent = 'New updates will appear here as activity happens across your workspace.';
+            btn.hidden = true;
+          }
+          return;
+        }
+
+        empty.hidden = true;
+        footer.hidden = false;
+        document.getElementById('pagination-summary').textContent = `Showing ${list.length} of ${notifications.length} active notifications`;
+
+        const groups = ['Today', 'Yesterday', 'Earlier'];
+        container.innerHTML = groups.map((grp) => {
+          const items = list.filter((n) => n.group === grp);
+          if (items.length === 0) return '';
+          return `
+            <div class="flex flex-col">
+              <div class="px-gutter-lg py-2.5 bg-surface border-b border-outline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary uppercase tracking-wide">${grp}</span>
+              </div>
+              <div class="divide-y divide-outline">
+                ${items.map((n) => `
+                  <article class="p-gutter-md md:px-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md transition-colors ${n.unread ? 'bg-light-blue/50 hover:bg-light-blue' : 'bg-surface-card hover:bg-surface'}">
+                    <div class="flex items-start gap-gutter-sm min-w-0 flex-1 cursor-pointer" data-open-ntf="${n.id}">
+                      <span class="w-10 h-10 rounded-lg ${n.tone} inline-flex items-center justify-center shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">${n.icon}</span>
+                      </span>
+                      <div class="flex flex-col gap-1 min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          ${n.unread ? '<span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span><span class="rounded px-1.5 py-0.5 bg-light-blue border border-soft-blue text-primary-hover font-label text-label-sm shrink-0">Unread</span>' : ''}
+                          <h3 class="text-balance ${n.unread ? 'font-title text-title-md text-deep-navy' : 'font-body text-body-md text-deep-navy'}">${n.title}</h3>
+                        </div>
+                        <p class="font-body text-body-sm text-on-surface-secondary">${n.desc}</p>
+                        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                          <span class="font-label text-label-sm text-primary-hover">${n.entity}</span>
+                          <span class="font-label text-label-sm text-on-surface-secondary">· ${n.time}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                      <a href="${n.actionUrl}" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center font-label text-label-sm whitespace-nowrap">${n.actionLabel}</a>
+                      <button type="button" data-toggle-read="${n.id}" class="min-h-[40px] px-3 rounded border border-outline bg-surface text-deep-navy hover:bg-surface-secondary font-label text-label-sm whitespace-nowrap">
+                        ${n.unread ? 'Mark Read' : 'Mark Unread'}
+                      </button>
+                      <button type="button" data-archive-ntf="${n.id}" aria-label="Archive notification" class="w-10 h-10 rounded border border-outline bg-surface-card text-on-surface-secondary hover:text-deep-navy inline-flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">archive</span>
+                      </button>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Drawer
+      const drawerBackdrop = document.getElementById('detail-drawer-backdrop');
+      function openDetailDrawer(id) {
+        const n = notifications.find((x) => x.id === id);
+        if (!n) return;
+        state.activeId = id;
+        document.getElementById('drawer-category').textContent = `${n.category} · ${n.unread ? 'Unread' : 'Read'}`;
+        document.getElementById('drawer-title').textContent = n.title;
+        document.getElementById('drawer-action-link').href = n.actionUrl;
+        document.getElementById('drawer-action-link').textContent = n.actionLabel;
+        document.getElementById('drawer-toggle-read-btn').textContent = n.unread ? 'Mark as Read' : 'Mark as Unread';
+        document.getElementById('drawer-body').innerHTML = `
+          <div class="p-gutter-md rounded-xl bg-surface border border-outline flex flex-col gap-2">
+            <span class="font-label text-label-sm text-on-surface-secondary">Event Description</span>
+            <p class="font-body text-body-md text-deep-navy">${n.desc}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="p-3 rounded-lg bg-surface border border-outline">
+              <span class="block font-label text-label-sm text-on-surface-secondary">Related Entity</span>
+              <span class="font-label text-label-md text-deep-navy">${n.entity}</span>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline">
+              <span class="block font-label text-label-sm text-on-surface-secondary">Timestamp</span>
+              <span class="font-label text-label-md text-deep-navy">${n.time}</span>
+            </div>
+          </div>
+        `;
+        drawerBackdrop.hidden = false;
+      }
+
+      document.getElementById('close-drawer-btn').addEventListener('click', () => { drawerBackdrop.hidden = true; });
+      drawerBackdrop.addEventListener('click', (e) => { if (e.target === drawerBackdrop) drawerBackdrop.hidden = true; });
+      document.getElementById('drawer-toggle-read-btn').addEventListener('click', () => {
+        const n = notifications.find((x) => x.id === state.activeId);
+        if (!n) return;
+        n.unread = !n.unread;
+        renderInbox();
+        openDetailDrawer(n.id);
+        showToast(n.unread ? 'Marked as unread' : 'Marked as read');
+      });
+
+      // Preferences Drawer
+      const prefsBackdrop = document.getElementById('prefs-drawer-backdrop');
+      document.getElementById('open-prefs-btn').addEventListener('click', () => { prefsBackdrop.hidden = false; });
+      document.getElementById('close-prefs-btn').addEventListener('click', () => { prefsBackdrop.hidden = true; });
+      document.getElementById('cancel-prefs-btn').addEventListener('click', () => { prefsBackdrop.hidden = true; });
+      document.getElementById('save-prefs-btn').addEventListener('click', () => {
+        prefsBackdrop.hidden = true;
+        showToast('Notification preferences saved');
+      });
+
+      // Delegated Actions
+      document.addEventListener('click', (e) => {
+        const openEl = e.target.closest('[data-open-ntf]');
+        if (openEl) openDetailDrawer(openEl.dataset.openNtf);
+
+        const toggleBtn = e.target.closest('[data-toggle-read]');
+        if (toggleBtn) {
+          const n = notifications.find((x) => x.id === toggleBtn.dataset.toggleRead);
+          if (n) {
+            n.unread = !n.unread;
+            renderInbox();
+            showToast(n.unread ? 'Marked as unread' : 'Marked as read');
+          }
+        }
+
+        const archiveBtn = e.target.closest('[data-archive-ntf]');
+        if (archiveBtn) {
+          notifications = notifications.filter((x) => x.id !== archiveBtn.dataset.archiveNtf);
+          renderInbox();
+          showToast('Notification archived');
+        }
+      });
+
+      // Header Actions
+      document.getElementById('mark-all-read-btn').addEventListener('click', () => {
+        notifications.forEach((n) => { n.unread = false; });
+        renderInbox();
+        showToast('All notifications marked as read');
+      });
+      document.getElementById('refresh-inbox-btn').addEventListener('click', () => {
+        showToast('Notification inbox synchronized');
+      });
+      document.getElementById('load-more-btn').addEventListener('click', () => {
+        showToast('All available notifications are loaded');
+      });
+
+      // Tabs & Filters
+      document.querySelectorAll('[data-cat-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.catTab = tab.dataset.catTab;
+          document.querySelectorAll('[data-cat-tab]').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'min-h-[40px] px-3 rounded-lg bg-light-blue text-primary font-label text-label-md whitespace-nowrap shrink-0'
+              : 'min-h-[40px] px-3 rounded-lg text-on-surface-secondary hover:bg-surface hover:text-deep-navy font-label text-label-md whitespace-nowrap shrink-0';
+          });
+          renderInbox();
+        });
+      });
+
+      const inboxSearch = document.getElementById('inbox-search-input');
+      const globalSearch = document.getElementById('global-search-input');
+      inboxSearch.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        if (globalSearch) globalSearch.value = e.target.value;
+        renderInbox();
+      });
+      if (globalSearch) {
+        globalSearch.addEventListener('input', (e) => {
+          state.search = e.target.value;
+          inboxSearch.value = e.target.value;
+          renderInbox();
+        });
+      }
+      document.getElementById('filter-read-status').addEventListener('change', (e) => { state.readFilter = e.target.value; renderInbox(); });
+      document.getElementById('sort-notifications').addEventListener('change', (e) => { state.sort = e.target.value; renderInbox(); });
+
+      function resetFilters() {
+        state.search = '';
+        state.readFilter = 'all';
+        inboxSearch.value = '';
+        if (globalSearch) globalSearch.value = '';
+        document.getElementById('filter-read-status').value = 'all';
+        document.querySelector('[data-cat-tab="all"]').click();
+      }
+      document.getElementById('clear-filters-btn').addEventListener('click', resetFilters);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetFilters);
+
+      // Init
+      renderInbox();
+    })();
+  </script>
+
+
+</body></html>
