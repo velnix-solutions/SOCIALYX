@@ -1,0 +1,731 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace Setup — SOCIALYX</title>
+  <meta name="description" content="Create and configure your SOCIALYX workspace with your brand identity, workspace type, and time zone.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-surface via-light-blue to-light-blue text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- =====================================================================
+       TOP HEADER
+       ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline">
+    <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <!-- Left: SOCIALYX Logo -->
+      <a href="/" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+          <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight">SOCIALYX</span>
+      </a>
+
+      <!-- Center: Setup Progress Indicator (Account -> Preferences -> Workspace) -->
+      <nav aria-label="Setup progress" class="hidden md:flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-7 h-7 rounded-full bg-light-blue border border-primary text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Account</span>
+        </div>
+        <div class="w-8 h-0.5 bg-primary rounded-full" aria-hidden="true"></div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-7 h-7 rounded-full bg-light-blue border border-primary text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Preferences</span>
+        </div>
+        <div class="w-8 h-0.5 bg-primary rounded-full" aria-hidden="true"></div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Workspace</span>
+        </div>
+      </nav>
+
+      <!-- Right: Help Link -->
+      <a href="/help" class="inline-flex items-center gap-gutter-xs text-on-surface-secondary hover:text-deep-navy transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Help</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT (Max-W 1120px Two-Column Composition)
+       ===================================================================== -->
+  <main class="flex-1 px-gutter-md py-gutter-xl md:px-gutter-xl">
+    <div id="setup-layout" class="w-full max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-[1.28fr_0.92fr] gap-gutter-xl items-start">
+
+      <!-- ===================================================================
+           LEFT COLUMN — WORKSPACE CREATION FORM
+           =================================================================== -->
+      <section aria-labelledby="setup-heading" class="bg-surface-card border border-outline rounded-lg shadow-sm p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Heading -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="inline-flex items-center self-start rounded-full bg-light-blue border border-soft-blue px-gutter-sm py-gutter-xs text-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">STEP 3 OF 3</span>
+          </span>
+          <h1 id="setup-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">
+            Create your workspace
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary text-pretty">
+            Your workspace is where your social media operations come together. Give it an identity and configure the basics to get started.
+          </p>
+        </div>
+
+        <!-- Global Server Error Alert -->
+        <div id="setup-alert" role="alert" hidden class="rounded border border-error bg-error-soft px-gutter-md py-gutter-sm flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+            Unable to create your workspace right now. Please try again.
+          </p>
+        </div>
+
+        <form id="workspace-form" novalidate class="flex flex-col gap-gutter-lg">
+          <!-- Field 1: Workspace Name -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="ws-name" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">
+              Workspace Name
+            </label>
+            <input id="ws-name" name="workspaceName" type="text" required maxlength="80" aria-describedby="ws-name-helper ws-name-error" placeholder="e.g. Acme Marketing" class="w-full rounded border border-outline bg-surface-card px-gutter-md py-gutter-sm min-h-[48px] text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="ws-name-helper" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Choose a name your team will recognize.</span>
+              <span id="ws-name-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary tabular-nums">0 / 80</span>
+            </div>
+            <p id="ws-name-error" data-design-text-token="body-sm" hidden class="font-body text-body-sm text-error">Enter a valid workspace name.</p>
+          </div>
+
+          <!-- Field 2: Workspace Type (Single Selection) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">
+              What best describes your workspace?
+            </span>
+            <div role="radiogroup" aria-label="Workspace type" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button type="button" role="radio" aria-checked="false" data-type-card data-value="Business" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex items-start gap-gutter-sm">
+                <span class="w-9 h-9 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+                </span>
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Business</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">For managing one business or organization.</span>
+                </div>
+                <span data-check-icon class="material-symbols-outlined text-title-md text-primary opacity-0 shrink-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" data-type-card data-value="Marketing Agency" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex items-start gap-gutter-sm">
+                <span class="w-9 h-9 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+                </span>
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Marketing Agency</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">For managing multiple client brands.</span>
+                </div>
+                <span data-check-icon class="material-symbols-outlined text-title-md text-primary opacity-0 shrink-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" data-type-card data-value="Creator" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex items-start gap-gutter-sm">
+                <span class="w-9 h-9 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">movie</span>
+                </span>
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Creator</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">For individual creators and personal brands.</span>
+                </div>
+                <span data-check-icon class="material-symbols-outlined text-title-md text-primary opacity-0 shrink-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" data-type-card data-value="Marketing Team" class="text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex items-start gap-gutter-sm">
+                <span class="w-9 h-9 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                </span>
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Marketing Team</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">For internal marketing departments.</span>
+                </div>
+                <span data-check-icon class="material-symbols-outlined text-title-md text-primary opacity-0 shrink-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" data-type-card data-value="Other" class="sm:col-span-2 text-left p-gutter-md rounded-md border border-outline bg-surface-card hover:border-secondary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex items-start gap-gutter-sm">
+                <span class="w-9 h-9 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+                </span>
+                <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Other</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">For other professional use cases.</span>
+                </div>
+                <span data-check-icon class="material-symbols-outlined text-title-md text-primary opacity-0 shrink-0 transition-opacity duration-state-change" aria-hidden="true">check_circle</span>
+              </button>
+            </div>
+            <p id="ws-type-error" data-design-text-token="body-sm" hidden class="font-body text-body-sm text-error">Please select a workspace type.</p>
+          </div>
+
+          <!-- Field 3: Workspace Logo (Optional) -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="ws-logo-input" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">
+              Workspace Logo (Optional)
+            </label>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Add a logo to personalize your workspace. You can upload one later.
+            </p>
+            <div id="logo-dropzone" class="mt-gutter-xs rounded-md border border-dashed border-outline bg-surface p-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <div id="logo-thumb-wrap" class="w-12 h-12 rounded-md bg-light-blue border border-soft-blue text-primary inline-flex items-center justify-center overflow-hidden shrink-0">
+                  <span id="logo-placeholder-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_upload</span>
+                  <img id="logo-preview-img" alt="Uploaded workspace logo preview" hidden class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span id="logo-filename" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Drag and drop or browse files</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">PNG, JPG, JPEG, WebP, or SVG · Max 5 MB</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <input id="ws-logo-input" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml" class="sr-only">
+                <button id="logo-browse-btn" type="button" class="rounded border border-outline bg-surface-card hover:bg-light-blue text-deep-navy px-gutter-md py-gutter-xs min-h-[36px] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span id="logo-browse-label" data-design-text-token="label-sm" class="font-label text-label-sm">Browse files</span>
+                </button>
+                <button id="logo-remove-btn" type="button" hidden class="rounded border border-outline bg-surface-card hover:bg-error-soft text-error px-gutter-md py-gutter-xs min-h-[36px] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Remove</span>
+                </button>
+              </div>
+            </div>
+            <p id="ws-logo-error" data-design-text-token="body-sm" hidden class="font-body text-body-sm text-error">Please upload a supported image file.</p>
+          </div>
+
+          <!-- Field 4: Workspace Time Zone (Searchable Dropdown) -->
+          <div class="flex flex-col gap-gutter-xs relative">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="ws-timezone-search" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">
+                Workspace Time Zone
+              </label>
+              <span id="tz-status-badge" class="inline-flex items-center rounded-full bg-light-blue border border-soft-blue px-gutter-sm py-0.5 text-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Suggested</span>
+              </span>
+            </div>
+            <div class="relative">
+              <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">schedule</span>
+              <input id="ws-timezone-search" type="text" role="combobox" aria-expanded="false" aria-controls="timezone-listbox" aria-autocomplete="list" value="America/New_York" placeholder="Search time zones" class="w-full rounded border border-outline bg-surface-card pl-10 pr-10 py-gutter-sm min-h-[48px] text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none transition-colors duration-state-change">
+              <button id="tz-toggle-btn" type="button" aria-label="Toggle time zone options" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+            <ul id="timezone-listbox" role="listbox" hidden class="absolute z-20 left-0 right-0 top-full mt-1 max-h-56 overflow-y-auto rounded-md border border-outline bg-surface-card shadow-md py-1"></ul>
+          </div>
+
+          <!-- Field 5: Workspace Description (Optional) -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="ws-description" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">
+              Workspace Description (Optional)
+            </label>
+            <textarea id="ws-description" name="description" rows="3" maxlength="300" placeholder="Briefly describe what this workspace is used for..." class="w-full rounded border border-outline bg-surface-card px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none transition-colors duration-state-change resize-none"></textarea>
+            <div class="flex items-center justify-end">
+              <span id="ws-desc-count" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary tabular-nums">0 / 300</span>
+            </div>
+          </div>
+
+          <!-- Actions: Back + Create Workspace -->
+          <div class="pt-gutter-md border-t border-outline flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md">
+            <a href="/onboarding" class="inline-flex items-center justify-center gap-gutter-xs rounded border border-outline bg-surface-card hover:bg-surface text-deep-navy px-gutter-lg min-h-[48px] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Back</span>
+            </a>
+
+            <button id="create-ws-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-gutter-sm rounded bg-primary hover:bg-primary-hover text-on-primary px-gutter-xl min-h-[48px] shadow-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60 disabled:pointer-events-none">
+              <span id="create-ws-spinner" hidden class="material-symbols-outlined text-title-md animate-spin" aria-hidden="true">progress_activity</span>
+              <span id="create-ws-label" data-design-text-token="label-lg" class="font-label text-label-lg">Create Workspace</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===================================================================
+           RIGHT COLUMN — LIVE WORKSPACE PREVIEW
+           =================================================================== -->
+      <aside aria-label="Live Workspace Preview" class="lg:sticky lg:top-24 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Your workspace preview</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Live Preview</span>
+        </div>
+
+        <!-- Preview Card -->
+        <div class="bg-surface-card border border-outline rounded-lg shadow-sm overflow-hidden">
+          <!-- Pale-Blue Header Accent -->
+          <div class="px-gutter-lg py-gutter-md bg-light-blue border-b border-soft-blue flex items-center gap-gutter-md">
+            <div id="preview-avatar-wrap" class="w-12 h-12 rounded-md bg-primary text-on-primary inline-flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+              <span id="preview-initials" data-design-text-token="title-md" class="font-title text-title-md">AM</span>
+              <img id="preview-avatar-img" alt="Workspace logo" hidden class="w-full h-full object-cover">
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-0.5">
+              <span id="preview-name" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy truncate">Acme Marketing</span>
+              <span id="preview-type" data-design-text-token="label-sm" class="font-label text-label-sm text-primary truncate">Workspace type not selected</span>
+            </div>
+          </div>
+
+          <!-- Preview Body -->
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Description</span>
+              <p id="preview-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-pretty">
+                Add an optional description to clarify how your team uses this workspace.
+              </p>
+            </div>
+
+            <!-- Compact Metadata Indicators -->
+            <div class="pt-gutter-sm border-t border-outline flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs text-on-surface-secondary">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Time Zone</span>
+                </span>
+                <span id="preview-timezone" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">America/New_York</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs text-on-surface-secondary">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">link</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Workspace ID</span>
+                </span>
+                <span id="preview-slug" data-design-text-token="label-sm" class="font-label text-label-sm text-primary truncate">acme-marketing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three Capability Indicators -->
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Included workspace capabilities</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm p-gutter-xs rounded bg-surface">
+              <span class="w-7 h-7 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">branding_watermark</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Brand Management</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm p-gutter-xs rounded bg-surface">
+              <span class="w-7 h-7 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Content Planning</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm p-gutter-xs rounded bg-surface">
+              <span class="w-7 h-7 rounded bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">group</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Team Collaboration</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- =====================================================================
+         SUCCESS STATE ("Your workspace is ready.")
+         ===================================================================== -->
+    <div id="setup-success" hidden class="w-full max-w-[480px] mx-auto my-gutter-xl bg-surface-card border border-outline rounded-lg shadow-sm p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+      <div class="w-12 h-12 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">
+          Your workspace is ready.
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary text-pretty">
+          Your SOCIALYX workspace has been created successfully.
+        </p>
+      </div>
+      <a href="/dashboard" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg min-h-[48px] shadow-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Go to Dashboard</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('workspace-form');
+      var setupLayout = document.getElementById('setup-layout');
+      var setupSuccess = document.getElementById('setup-success');
+      var setupAlert = document.getElementById('setup-alert');
+
+      var nameInput = document.getElementById('ws-name');
+      var nameCount = document.getElementById('ws-name-count');
+      var nameError = document.getElementById('ws-name-error');
+
+      var typeCards = document.querySelectorAll('[data-type-card]');
+      var typeError = document.getElementById('ws-type-error');
+      var selectedType = null;
+
+      var logoInput = document.getElementById('ws-logo-input');
+      var logoBrowseBtn = document.getElementById('logo-browse-btn');
+      var logoBrowseLabel = document.getElementById('logo-browse-label');
+      var logoRemoveBtn = document.getElementById('logo-remove-btn');
+      var logoPreviewImg = document.getElementById('logo-preview-img');
+      var logoPlaceholderIcon = document.getElementById('logo-placeholder-icon');
+      var logoFilename = document.getElementById('logo-filename');
+      var logoError = document.getElementById('ws-logo-error');
+
+      var tzInput = document.getElementById('ws-timezone-search');
+      var tzToggleBtn = document.getElementById('tz-toggle-btn');
+      var tzListbox = document.getElementById('timezone-listbox');
+      var tzBadge = document.getElementById('tz-status-badge');
+
+      var descInput = document.getElementById('ws-description');
+      var descCount = document.getElementById('ws-desc-count');
+
+      var previewName = document.getElementById('preview-name');
+      var previewType = document.getElementById('preview-type');
+      var previewDesc = document.getElementById('preview-desc');
+      var previewTz = document.getElementById('preview-timezone');
+      var previewSlug = document.getElementById('preview-slug');
+      var previewInitials = document.getElementById('preview-initials');
+      var previewAvatarImg = document.getElementById('preview-avatar-img');
+
+      var submitBtn = document.getElementById('create-ws-btn');
+      var spinner = document.getElementById('create-ws-spinner');
+      var btnLabel = document.getElementById('create-ws-label');
+
+      var timezones = [
+        'America/New_York',
+        'America/Los_Angeles',
+        'America/Chicago',
+        'Europe/London',
+        'Europe/Berlin',
+        'Asia/Dubai',
+        'Asia/Karachi',
+        'Asia/Singapore',
+        'Australia/Sydney',
+        'UTC'
+      ];
+
+      function computeInitials(name) {
+        var clean = name.trim();
+        if (!clean) return 'AM';
+        var parts = clean.split(/\s+/);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return clean.slice(0, 2).toUpperCase();
+      }
+
+      function computeSlug(name) {
+        var clean = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        return clean || 'acme-marketing';
+      }
+
+      if (nameInput) {
+        nameInput.addEventListener('input', function () {
+          var val = nameInput.value;
+          if (nameCount) nameCount.textContent = val.length + ' / 80';
+          var trimmed = val.trim();
+          if (previewName) previewName.textContent = trimmed || 'Acme Marketing';
+          if (previewInitials) previewInitials.textContent = computeInitials(trimmed);
+          if (previewSlug) previewSlug.textContent = computeSlug(trimmed);
+          if (trimmed && nameError) {
+            nameError.hidden = true;
+            nameInput.removeAttribute('aria-invalid');
+          }
+        });
+      }
+
+      typeCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectedType = card.getAttribute('data-value');
+          typeCards.forEach(function (c) {
+            var match = c === card;
+            c.setAttribute('aria-checked', String(match));
+            var check = c.querySelector('[data-check-icon]');
+            if (match) {
+              c.classList.remove('border-outline', 'bg-surface-card');
+              c.classList.add('border-primary', 'bg-light-blue');
+              if (check) check.classList.remove('opacity-0');
+            } else {
+              c.classList.remove('border-primary', 'bg-light-blue');
+              c.classList.add('border-outline', 'bg-surface-card');
+              if (check) check.classList.add('opacity-0');
+            }
+          });
+          if (previewType) previewType.textContent = selectedType;
+          if (typeError) typeError.hidden = true;
+        });
+      });
+
+      if (descInput) {
+        descInput.addEventListener('input', function () {
+          var val = descInput.value;
+          if (descCount) descCount.textContent = val.length + ' / 300';
+          if (previewDesc) {
+            previewDesc.textContent = val.trim() || 'Add an optional description to clarify how your team uses this workspace.';
+          }
+        });
+      }
+
+      function resetLogo() {
+        if (logoInput) logoInput.value = '';
+        if (logoPreviewImg) { logoPreviewImg.hidden = true; logoPreviewImg.src = ''; }
+        if (logoPlaceholderIcon) logoPlaceholderIcon.hidden = false;
+        if (logoFilename) logoFilename.textContent = 'Drag and drop or browse files';
+        if (logoBrowseLabel) logoBrowseLabel.textContent = 'Browse files';
+        if (logoRemoveBtn) logoRemoveBtn.hidden = true;
+        if (previewAvatarImg) { previewAvatarImg.hidden = true; previewAvatarImg.src = ''; }
+        if (previewInitials) previewInitials.hidden = false;
+      }
+
+      function handleLogoFile(file) {
+        if (!file) return;
+        var allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
+        if (allowed.indexOf(file.type) === -1) {
+          if (logoError) {
+            logoError.textContent = 'Please upload a supported image file.';
+            logoError.hidden = false;
+          }
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          if (logoError) {
+            logoError.textContent = 'The selected file exceeds the allowed upload size.';
+            logoError.hidden = false;
+          }
+          return;
+        }
+        if (logoError) logoError.hidden = true;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var src = ev.target && ev.target.result;
+          if (src && logoPreviewImg && previewAvatarImg) {
+            logoPreviewImg.src = src;
+            logoPreviewImg.hidden = false;
+            if (logoPlaceholderIcon) logoPlaceholderIcon.hidden = true;
+            if (logoFilename) logoFilename.textContent = file.name;
+            if (logoBrowseLabel) logoBrowseLabel.textContent = 'Replace';
+            if (logoRemoveBtn) logoRemoveBtn.hidden = false;
+            previewAvatarImg.src = src;
+            previewAvatarImg.hidden = false;
+            if (previewInitials) previewInitials.hidden = true;
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      if (logoBrowseBtn && logoInput) {
+        logoBrowseBtn.addEventListener('click', function () { logoInput.click(); });
+        logoInput.addEventListener('change', function () {
+          if (logoInput.files && logoInput.files[0]) handleLogoFile(logoInput.files[0]);
+        });
+      }
+      if (logoRemoveBtn) logoRemoveBtn.addEventListener('click', resetLogo);
+
+      function renderTimezones(filter) {
+        if (!tzListbox) return;
+        tzListbox.innerHTML = '';
+        var q = (filter || '').toLowerCase();
+        var matches = timezones.filter(function (tz) { return tz.toLowerCase().indexOf(q) !== -1; });
+        matches.forEach(function (tz) {
+          var li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          li.className = 'px-gutter-md py-gutter-xs text-body-sm text-deep-navy hover:bg-light-blue cursor-pointer';
+          li.textContent = tz;
+          li.addEventListener('mousedown', function (e) {
+            e.preventDefault();
+            if (tzInput) tzInput.value = tz;
+            if (previewTz) previewTz.textContent = tz;
+            if (tzBadge) tzBadge.querySelector('span').textContent = 'Confirmed';
+            tzListbox.hidden = true;
+            if (tzInput) tzInput.setAttribute('aria-expanded', 'false');
+          });
+          tzListbox.appendChild(li);
+        });
+      }
+
+      if (tzInput && tzListbox) {
+        tzInput.addEventListener('focus', function () {
+          renderTimezones('');
+          tzListbox.hidden = false;
+          tzInput.setAttribute('aria-expanded', 'true');
+        });
+        tzInput.addEventListener('input', function () {
+          renderTimezones(tzInput.value);
+          tzListbox.hidden = false;
+        });
+        tzInput.addEventListener('blur', function () {
+          setTimeout(function () {
+            tzListbox.hidden = true;
+            tzInput.setAttribute('aria-expanded', 'false');
+          }, 150);
+        });
+      }
+      if (tzToggleBtn && tzListbox && tzInput) {
+        tzToggleBtn.addEventListener('click', function () {
+          var isHidden = tzListbox.hidden;
+          if (isHidden) {
+            renderTimezones('');
+            tzListbox.hidden = false;
+            tzInput.setAttribute('aria-expanded', 'true');
+          } else {
+            tzListbox.hidden = true;
+            tzInput.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (setupAlert) setupAlert.hidden = true;
+          var trimmedName = nameInput ? nameInput.value.trim() : '';
+          var hasError = false;
+
+          if (!trimmedName || trimmedName.length > 80) {
+            if (nameError) nameError.hidden = false;
+            if (nameInput) nameInput.setAttribute('aria-invalid', 'true');
+            hasError = true;
+          } else {
+            if (nameError) nameError.hidden = true;
+            if (nameInput) nameInput.removeAttribute('aria-invalid');
+          }
+
+          if (!selectedType) {
+            if (typeError) typeError.hidden = false;
+            hasError = true;
+          } else {
+            if (typeError) typeError.hidden = true;
+          }
+
+          if (hasError) return;
+
+          if (submitBtn) submitBtn.disabled = true;
+          if (spinner) spinner.hidden = false;
+          if (btnLabel) btnLabel.textContent = 'Creating Workspace...';
+
+          setTimeout(function () {
+            if (submitBtn) submitBtn.disabled = false;
+            if (spinner) spinner.hidden = true;
+            if (btnLabel) btnLabel.textContent = 'Create Workspace';
+            if (setupLayout) setupLayout.hidden = true;
+            if (setupSuccess) setupSuccess.hidden = false;
+          }, 700);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
