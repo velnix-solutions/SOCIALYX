@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — SOCIALYX</title>
+  <meta name="description" content="Sign in to SOCIALYX by Velnix Solutions to manage your AI-powered social media workflow.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface-card text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Two-Column Authentication Layout (Desktop 54% Brand / 46% Form; Mobile Single Column) -->
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-[54fr_46fr]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- =====================================================================
+         LEFT SECTION — BRAND EXPERIENCE (Desktop & Tablet)
+         ===================================================================== -->
+    <aside aria-label="SOCIALYX Platform Preview" class="hidden lg:flex flex-col justify-between relative overflow-hidden bg-gradient-to-b from-surface-card via-light-blue to-light-blue border-r border-outline p-gutter-xl xl:p-section-sm">
+      <!-- Subtle Abstract Geometric Background Accent -->
+      <svg class="absolute -bottom-24 -right-24 w-[420px] h-[420px] pointer-events-none opacity-60" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+        <circle cx="210" cy="210" r="180" stroke="#DBEAFE" stroke-width="1.5"></circle>
+        <circle cx="210" cy="210" r="120" stroke="#DBEAFE" stroke-width="1.5"></circle>
+      </svg>
+
+      <!-- Top: Brand Logo -->
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="/" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight">SOCIALYX</span>
+        </a>
+        <span class="inline-flex items-center rounded-full bg-surface-card border border-outline px-gutter-sm py-gutter-xs text-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Velnix Solutions</span>
+        </span>
+      </div>
+
+      <!-- Center: Headline + Dashboard Preview Composition -->
+      <div class="relative z-10 flex flex-col gap-gutter-lg my-auto py-gutter-lg max-w-[660px]">
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 class="font-display text-display-md text-deep-navy text-balance">
+            <span data-design-text-token="display-md">Your Social Growth Starts Here.</span>
+          </h1>
+          <p class="font-body text-body-md text-on-surface-secondary max-w-xl text-pretty">
+            <span data-design-text-token="body-md">Sign in to discover trends, create better content, manage your social channels, and understand what drives engagement.</span>
+          </p>
+        </div>
+
+        <!-- Product Preview Composition -->
+        <div class="bg-surface-card border border-outline rounded-lg shadow-md overflow-hidden">
+          <!-- Window Header -->
+          <div class="px-gutter-md py-gutter-sm border-b border-outline bg-surface flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary ml-gutter-xs">Workspace Preview · Illustrative Data</span>
+            </div>
+            <!-- Social Platform Indicators -->
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-blue px-gutter-sm py-gutter-xs text-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">IG</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-blue px-gutter-sm py-gutter-xs text-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">FB</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-blue px-gutter-sm py-gutter-xs text-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">IN</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Compact Sidebar + Dashboard Content -->
+          <div class="grid grid-cols-12">
+            <!-- Compact Sidebar -->
+            <div class="col-span-3 border-r border-outline bg-surface p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-blue text-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Dashboard</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-on-surface-secondary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">explore</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Discover</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-on-surface-secondary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Studio</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-on-surface-secondary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Calendar</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-on-surface-secondary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">analytics</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Analytics</span>
+              </div>
+            </div>
+
+            <!-- Preview Body -->
+            <div class="col-span-9 p-gutter-md bg-surface-card flex flex-col gap-gutter-md">
+              <!-- KPI Row -->
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <div class="p-gutter-sm rounded border border-outline bg-surface">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Total Posts</div>
+                  <div data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tabular-nums">128</div>
+                </div>
+                <div class="p-gutter-sm rounded border border-outline bg-surface">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Scheduled</div>
+                  <div data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tabular-nums">24</div>
+                </div>
+                <div class="p-gutter-sm rounded border border-outline bg-surface">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Engagement</div>
+                  <div data-design-text-token="title-lg" class="font-title text-title-lg text-primary tabular-nums">4.8%</div>
+                </div>
+              </div>
+
+              <!-- Performance Chart -->
+              <div class="p-gutter-sm rounded border border-outline bg-surface flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Content Performance</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-success tabular-nums">+14.2%</span>
+                </div>
+                <svg viewBox="0 0 360 72" class="w-full h-auto" role="img" aria-label="Illustrative content performance chart">
+                  <line x1="0" y1="64" x2="360" y2="64" stroke="#E5EAF2"></line>
+                  <path d="M0 54 C55 48, 95 36, 150 38 C210 40, 255 18, 360 10 L360 64 L0 64 Z" fill="#EFF6FF"></path>
+                  <path d="M0 54 C55 48, 95 36, 150 38 C210 40, 255 18, 360 10" fill="none" stroke="#155EEF" stroke-width="2" stroke-linecap="round"></path>
+                  <circle cx="150" cy="38" r="3" fill="#FFFFFF" stroke="#155EEF" stroke-width="2"></circle>
+                  <circle cx="360" cy="10" r="3" fill="#155EEF"></circle>
+                </svg>
+              </div>
+
+              <!-- Bottom Split: Scheduled + AI Recommendation -->
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="p-gutter-sm rounded border border-outline bg-surface flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Upcoming Post</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary truncate">Q1 Strategy · LinkedIn</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">Today, 2:00 PM</span>
+                </div>
+                <div class="p-gutter-sm rounded border border-soft-blue bg-light-blue flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">AI Recommendation</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-deep-navy truncate">Carousel: Workflow QA</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">94% Relevance</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom: 3 Supporting Value Indicators -->
+      <div class="relative z-10 flex flex-wrap items-center gap-gutter-lg pt-gutter-md border-t border-soft-blue">
+        <div class="inline-flex items-center gap-gutter-xs text-deep-navy">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">AI-Powered Content</span>
+        </div>
+        <div class="inline-flex items-center gap-gutter-xs text-deep-navy">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">calendar_month</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Smart Scheduling</span>
+        </div>
+        <div class="inline-flex items-center gap-gutter-xs text-deep-navy">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">insights</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Performance Insights</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         RIGHT SECTION — SIGN IN FORM
+         ===================================================================== -->
+    <main class="bg-surface-card flex flex-col justify-between px-gutter-lg py-gutter-lg lg:p-gutter-xl">
+      <!-- Mobile Compact Header -->
+      <div class="flex lg:hidden items-center justify-between pb-gutter-lg">
+        <a href="/" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight">SOCIALYX</span>
+        </a>
+        <a href="/" class="text-on-surface-secondary hover:text-on-surface">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+        </a>
+      </div>
+
+      <!-- Centered Auth Form Container (max-w 420px) -->
+      <div class="w-full max-w-[420px] mx-auto my-auto flex flex-col gap-gutter-lg py-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-navy">
+            <span data-design-text-token="headline-lg">Welcome back</span>
+          </h2>
+          <p class="font-body text-body-md text-on-surface-secondary">
+            <span data-design-text-token="body-md">Sign in to continue managing your social media workflow.</span>
+          </p>
+        </div>
+
+        <!-- Global Form Alert (Auth Failure / Network Error / Success) -->
+        <div id="auth-alert" role="alert" hidden class="rounded border px-gutter-md py-gutter-sm flex items-start gap-gutter-sm">
+          <span id="auth-alert-icon" class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <p id="auth-alert-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface"></p>
+        </div>
+
+        <form id="signin-form" novalidate class="flex flex-col gap-gutter-md">
+          <!-- Work Email -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="signin-email" class="font-label text-label-md text-deep-navy">
+              <span data-design-text-token="label-md">Work Email</span>
+            </label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="signin-email" name="email" type="email" required autocomplete="email" aria-describedby="email-error" placeholder="Enter your work email" class="w-full rounded border border-outline bg-surface-card pl-10 pr-gutter-md py-gutter-sm min-h-[48px] text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none transition-colors duration-state-change">
+            </div>
+            <p id="email-error" hidden class="font-body text-body-sm text-error">Enter a valid email address.</p>
+          </div>
+
+          <!-- Password -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="signin-password" class="font-label text-label-md text-deep-navy">
+              <span data-design-text-token="label-md">Password</span>
+            </label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="signin-password" name="password" type="password" required autocomplete="current-password" aria-describedby="password-error" placeholder="Enter your password." class="w-full rounded border border-outline bg-surface-card pl-10 pr-11 py-gutter-sm min-h-[48px] text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-soft-blue focus:outline-none transition-colors duration-state-change">
+              <button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p id="password-error" hidden class="font-body text-body-sm text-error">Password is required.</p>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <label for="remember-me" class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input id="remember-me" name="remember" type="checkbox" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-2 focus:ring-soft-blue">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Remember me</span>
+            </label>
+            <a href="/forgot-password" class="text-primary hover:text-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Forgot password?</span>
+            </a>
+          </div>
+
+          <!-- Primary Sign In Button (48px height, #155EEF) -->
+          <button id="signin-submit" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm rounded bg-primary hover:bg-primary-hover text-on-primary px-gutter-lg min-h-[48px] shadow-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60 disabled:pointer-events-none">
+            <span id="signin-spinner" hidden class="material-symbols-outlined text-title-md animate-spin" aria-hidden="true">progress_activity</span>
+            <span id="signin-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Sign In</span>
+          </button>
+        </form>
+
+        <!-- Create Account Link -->
+        <div class="pt-gutter-md border-t border-outline text-center">
+          <p class="font-body text-body-sm text-on-surface-secondary">
+            <span data-design-text-token="body-sm">Don&#39;t have an account? <a href="/signup" class="text-primary hover:text-primary-hover font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">Create an account</a></span>
+          </p>
+        </div>
+
+        <!-- Terms & Privacy -->
+        <p class="font-body text-body-sm text-on-surface-secondary text-center text-pretty">
+          <span data-design-text-token="body-sm">By continuing, you agree to our <a href="/terms" class="underline hover:text-deep-navy">Terms of Service</a> and <a href="/privacy" class="underline hover:text-deep-navy">Privacy Policy</a>.</span>
+        </p>
+      </div>
+
+      <!-- Subtle Footer -->
+      <div class="text-center pt-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">© 2026 SOCIALYX · Velnix Solutions</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('signin-form');
+      var emailInput = document.getElementById('signin-email');
+      var passwordInput = document.getElementById('signin-password');
+      var emailError = document.getElementById('email-error');
+      var passwordError = document.getElementById('password-error');
+      var toggleBtn = document.getElementById('toggle-password');
+      var submitBtn = document.getElementById('signin-submit');
+      var spinner = document.getElementById('signin-spinner');
+      var btnLabel = document.getElementById('signin-btn-label');
+      var alertBox = document.getElementById('auth-alert');
+      var alertIcon = document.getElementById('auth-alert-icon');
+      var alertText = document.getElementById('auth-alert-text');
+
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', function () {
+          var isPwd = passwordInput.type === 'password';
+          passwordInput.type = isPwd ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
+          toggleBtn.setAttribute('aria-pressed', String(isPwd));
+          toggleBtn.querySelector('span').textContent = isPwd ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      function showAlert(type, message) {
+        if (!alertBox || !alertIcon || !alertText) return;
+        alertBox.hidden = false;
+        alertBox.className = 'rounded border px-gutter-md py-gutter-sm flex items-start gap-gutter-sm';
+        if (type === 'success') {
+          alertBox.classList.add('bg-success-soft', 'border-success');
+          alertIcon.className = 'material-symbols-outlined text-title-md text-success shrink-0 mt-0.5';
+          alertIcon.textContent = 'check_circle';
+        } else {
+          alertBox.classList.add('bg-error-soft', 'border-error');
+          alertIcon.className = 'material-symbols-outlined text-title-md text-error shrink-0 mt-0.5';
+          alertIcon.textContent = 'error';
+        }
+        alertText.textContent = message;
+      }
+
+      function setLoading(loading) {
+        if (!submitBtn || !spinner || !btnLabel) return;
+        submitBtn.disabled = loading;
+        spinner.hidden = !loading;
+        btnLabel.textContent = loading ? 'Signing in...' : 'Sign In';
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var emailVal = emailInput ? emailInput.value.trim() : '';
+          var pwdVal = passwordInput ? passwordInput.value : '';
+          var validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+          var hasError = false;
+
+          if (alertBox) alertBox.hidden = true;
+
+          if (!validEmail) {
+            if (emailError) emailError.hidden = false;
+            if (emailInput) emailInput.setAttribute('aria-invalid', 'true');
+            hasError = true;
+          } else {
+            if (emailError) emailError.hidden = true;
+            if (emailInput) emailInput.removeAttribute('aria-invalid');
+          }
+
+          if (!pwdVal) {
+            if (passwordError) passwordError.hidden = false;
+            if (passwordInput) passwordInput.setAttribute('aria-invalid', 'true');
+            hasError = true;
+          } else {
+            if (passwordError) passwordError.hidden = true;
+            if (passwordInput) passwordInput.removeAttribute('aria-invalid');
+          }
+
+          if (hasError) return;
+
+          setLoading(true);
+          setTimeout(function () {
+            setLoading(false);
+            showAlert('success', 'Signed in. Redirecting to your SOCIALYX workspace...');
+          }, 700);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
