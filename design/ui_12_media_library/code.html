@@ -1,0 +1,1619 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Library — SOCIALYX</title>
+  <meta name="description" content="Upload, organize, preview, and reuse visual assets across your brands and content workflows in SOCIALYX.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-deep-navy/40 lg:hidden"></div>
+
+  <!-- =====================================================================
+       LEFT SIDEBAR NAVIGATION (Shared App Shell)
+       ===================================================================== -->
+  <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 lg:static lg:z-auto w-[248px] bg-surface-card border-r border-outline flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-state-change">
+    <div class="flex flex-col flex-1 min-h-0">
+      <div class="h-16 px-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <a href="/dashboard" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-sidebar-text data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight truncate">SOCIALYX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex w-8 h-8 items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-sm border-b border-outline">
+        <div class="w-full p-gutter-xs rounded border border-outline bg-surface flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col text-left min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Marketing</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Marketing Agency</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">OVERVIEW</span>
+          <a href="/dashboard" title="Dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">CONTENT</span>
+          <a href="/brands" title="Brand Hub" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">work</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Brand Hub</span>
+          </a>
+          <a href="/trends" title="Trend Discovery" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">trending_up</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Trend Discovery</span>
+          </a>
+          <a href="/content-ideas" title="Content Ideas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lightbulb</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Ideas</span>
+          </a>
+          <a href="/content-studio" title="Content Studio" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Studio</span>
+          </a>
+          <a href="/media" aria-current="page" title="Media Library" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-blue text-primary">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">photo_library</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Media Library</span>
+          </a>
+          <a href="/calendar" title="Content Calendar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Calendar</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">PUBLISHING</span>
+          <a href="/social-accounts" title="Social Accounts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">share</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Social Accounts</span>
+          </a>
+          <a href="/publishing" title="Publishing Center" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">send</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Publishing Center</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">INSIGHTS</span>
+          <a href="/analytics" title="Analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Analytics</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">WORKSPACE</span>
+          <a href="/notifications" title="Notifications" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Notifications</span>
+          </a>
+          <a href="/team" title="Team Management" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Team Management</span>
+          </a>
+          <a href="/settings/workspace" title="Workspace Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Workspace Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-gutter-sm border-t border-outline shrink-0">
+      <div class="p-gutter-xs rounded hover:bg-surface flex items-center justify-between gap-gutter-sm">
+        <a href="/profile" title="Profile &amp; Account Settings" class="flex items-center gap-gutter-sm min-w-0 flex-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-8 h-8 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Owner</span>
+          </div>
+        </a>
+        <a data-sidebar-text href="/login" aria-label="Sign out" class="w-8 h-8 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL
+       ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-card border-b border-outline px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded border border-outline text-deep-navy hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+          <a href="/dashboard" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hover:text-deep-navy hidden sm:inline">Dashboard</a>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hidden sm:inline">/</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Media Library</span>
+        </nav>
+      </div>
+
+      <div class="hidden md:block flex-1 max-w-md min-w-0">
+        <div class="relative">
+          <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search-input" type="search" placeholder="Search assets, brands, or drafts..." class="w-full rounded border border-outline bg-surface pl-10 pr-gutter-md py-gutter-xs h-10 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="/help" aria-label="Help" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        </a>
+        <a href="/notifications" aria-label="Notifications" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy relative">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-primary absolute top-2.5 right-2.5" aria-hidden="true"></span>
+        </a>
+        <a href="/profile" aria-label="Profile and account settings" class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- 1. PAGE HEADER -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy">Media Library</h1>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-light-blue px-gutter-sm py-1 text-primary">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">cloud_done</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Workspace Synced</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+            Upload, organize, preview, and reuse visual assets across your brands and content workflows.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <a href="/content-studio" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Open Content Studio</span>
+          </a>
+          <button id="open-upload-modal-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Upload Media</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. OVERVIEW KPI CARDS -->
+      <section aria-label="Media library summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Total Assets</span>
+            <span id="stat-total-assets" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">8</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Across 3 active brands</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">perm_media</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Images</span>
+            <span id="stat-total-images" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">6</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">PNG, JPG &amp; WebP assets</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">image</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Videos</span>
+            <span id="stat-total-videos" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">MP4 clips &amp; reels</span>
+          </div>
+          <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">movie</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Storage Used</span>
+              <span id="stat-storage-used" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">46.4 MB</span>
+            </div>
+            <span class="w-10 h-10 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="w-full h-1.5 rounded-full bg-light-blue overflow-hidden">
+              <div id="storage-progress-bar" class="h-full bg-primary rounded-full" style="width: 12%"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">of 10 GB workspace quota</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SEARCH & FILTER TOOLBAR -->
+      <section aria-label="Filter and search media" class="bg-surface-card border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <!-- Media Type Segmented Tabs -->
+          <div role="tablist" aria-label="Media type filter" class="inline-flex p-1 rounded-lg bg-surface border border-outline self-start">
+            <button type="button" role="tab" aria-selected="true" data-type-tab="all" class="min-h-[40px] px-gutter-md rounded text-label-md font-label bg-surface-card text-deep-navy shadow-sm whitespace-nowrap shrink-0">
+              All Media
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-type-tab="image" class="min-h-[40px] px-gutter-md rounded text-label-md font-label text-on-surface-secondary hover:text-deep-navy whitespace-nowrap shrink-0">
+              Images
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-type-tab="video" class="min-h-[40px] px-gutter-md rounded text-label-md font-label text-on-surface-secondary hover:text-deep-navy whitespace-nowrap shrink-0">
+              Videos
+            </button>
+          </div>
+
+          <!-- Search + View Switcher -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm flex-1 lg:max-w-xl">
+            <div class="relative flex-1 min-w-0">
+              <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="media-search-input" type="search" placeholder="Search by filename, tag, brand, or alt text..." class="w-full min-h-[40px] rounded border border-outline bg-surface pl-10 pr-gutter-md text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+            </div>
+
+            <div class="inline-flex rounded border border-outline bg-surface p-0.5 self-start sm:self-auto shrink-0" role="group" aria-label="View mode">
+              <button id="view-grid-btn" type="button" aria-pressed="true" aria-label="Grid view" class="min-h-[40px] px-3 rounded bg-surface-card text-primary inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Grid</span>
+              </button>
+              <button id="view-list-btn" type="button" aria-pressed="false" aria-label="List view" class="min-h-[40px] px-3 rounded text-on-surface-secondary hover:text-deep-navy inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_list</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">List</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Filters Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-outline">
+          <div class="flex flex-col gap-1">
+            <label for="filter-brand" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Brand</label>
+            <select id="filter-brand" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+              <option value="all">All Brands</option>
+              <option value="Acme Cloud">Acme Cloud</option>
+              <option value="Velnix Studio">Velnix Studio</option>
+              <option value="Nova Retail">Nova Retail</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="filter-format" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">File Format</label>
+            <select id="filter-format" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+              <option value="all">All Formats</option>
+              <option value="PNG">PNG</option>
+              <option value="JPG">JPG</option>
+              <option value="WebP">WebP</option>
+              <option value="MP4">MP4</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="filter-date" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Upload Date</label>
+            <select id="filter-date" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+              <option value="all">Any Time</option>
+              <option value="7">Last 7 Days</option>
+              <option value="30">Last 30 Days</option>
+              <option value="90">Last 90 Days</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="sort-assets" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Sort By</label>
+            <select id="sort-assets" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="name">Name (A–Z)</option>
+              <option value="size">File Size (Largest)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Bulk Selection / Active Filter Bar -->
+        <div id="toolbar-status-bar" class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+          <div class="flex items-center gap-gutter-sm">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="select-all-checkbox" type="checkbox" class="w-4 h-4 rounded border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Select all visible</span>
+            </label>
+            <span id="results-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Showing 8 of 8 assets</span>
+          </div>
+
+          <div id="bulk-actions-bar" hidden class="flex flex-wrap items-center gap-gutter-sm">
+            <span id="selected-count-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-light-blue px-gutter-sm py-1 rounded-full">0 selected</span>
+            <button id="bulk-attach-btn" type="button" class="min-h-[40px] px-gutter-sm rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">add_to_queue</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Attach to Content</span>
+            </button>
+            <button id="bulk-delete-btn" type="button" class="min-h-[40px] px-gutter-sm rounded border border-error/30 bg-error-soft text-error hover:bg-error hover:text-on-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Delete Selected</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MEDIA GRID VIEW -->
+      <section id="media-grid-view" aria-label="Media assets grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-md">
+        <!-- Populated by JavaScript -->
+      </section>
+
+      <!-- 5. MEDIA LIST VIEW -->
+      <section id="media-list-view" hidden aria-label="Media assets list" class="bg-surface-card border border-outline rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline bg-surface">
+                <th class="py-3 px-gutter-md w-10">
+                  <span class="sr-only">Select</span>
+                </th>
+                <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary">Asset</th>
+                <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary">Type / Format</th>
+                <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary">Brand</th>
+                <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary">Dimensions &amp; Size</th>
+                <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary">Uploaded</th>
+                <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary">Usage</th>
+                <th data-design-text-token="label-sm" class="py-3 px-gutter-md font-label text-label-sm text-on-surface-secondary text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="media-list-tbody" class="divide-y divide-outline">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. EMPTY STATE -->
+      <section id="media-empty-state" hidden class="bg-surface-card border border-outline rounded-lg p-gutter-xl text-center flex flex-col items-center justify-center gap-gutter-md">
+        <span class="w-14 h-14 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_library</span>
+        </span>
+        <div class="flex flex-col gap-1 max-w-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">No matching media assets</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+            Try adjusting your search query, brand filter, or file format, or upload new assets to your workspace library.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <button id="reset-filters-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">filter_alt_off</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Reset Filters</span>
+          </button>
+          <button id="empty-upload-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Upload Media</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       UPLOAD MEDIA MODAL
+       ===================================================================== -->
+  <div id="upload-modal" hidden role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-deep-navy/50">
+    <div class="bg-surface-card border border-outline rounded-xl w-full max-w-2xl max-h-[921px] flex flex-col overflow-hidden shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <h2 id="upload-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Upload Media Assets</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Add images or videos to your SOCIALYX workspace library.</p>
+        </div>
+        <button id="close-upload-modal-btn" type="button" aria-label="Close upload modal" class="w-10 h-10 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-md">
+        <!-- Drop Zone -->
+        <div id="upload-dropzone" tabindex="0" class="border-2 border-dashed border-outline hover:border-primary focus-visible:border-primary focus-visible:outline-none rounded-xl bg-surface p-gutter-lg text-center flex flex-col items-center gap-gutter-sm transition-colors cursor-pointer">
+          <span class="w-12 h-12 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_upload</span>
+          </span>
+          <div class="flex flex-col gap-1">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">Drag and drop files here</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Supported formats: JPG, JPEG, PNG, WebP, MP4 · Max 50 MB per file
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-1">
+            <label class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Browse Files</span>
+              <input id="file-input" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.mp4" class="sr-only">
+            </label>
+            <button id="simulate-upload-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Add Sample Asset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Metadata Defaults -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <label for="upload-brand-select" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Assign Brand (Optional)</label>
+            <select id="upload-brand-select" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+              <option value="Acme Cloud">Acme Cloud</option>
+              <option value="Velnix Studio">Velnix Studio</option>
+              <option value="Nova Retail">Nova Retail</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="upload-tags-input" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Tags (Comma-separated)</label>
+            <input id="upload-tags-input" type="text" placeholder="e.g. launch, product, linkedin" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="upload-alt-input" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Alt Text / Description (Optional)</label>
+          <input id="upload-alt-input" type="text" placeholder="Describe the visual for accessibility and AI context..." class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+        </div>
+
+        <!-- Upload Queue -->
+        <div id="upload-queue-section" hidden class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Upload Queue</span>
+          <div id="upload-queue-list" class="flex flex-col gap-gutter-xs"></div>
+        </div>
+      </div>
+
+      <div class="px-gutter-lg py-gutter-md border-t border-outline bg-surface flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-upload-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MEDIA DETAIL DRAWER
+       ===================================================================== -->
+  <div id="detail-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex justify-end">
+    <aside id="media-detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-asset-title" class="w-full max-w-lg bg-surface-card border-l border-outline h-full flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <div class="min-w-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Asset Details</span>
+          <h2 id="drawer-asset-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy truncate">asset-preview.png</h2>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close asset details" class="w-10 h-10 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface hover:text-deep-navy shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Large Preview -->
+        <div id="drawer-preview-box" class="w-full aspect-[16/10] rounded-lg border border-outline bg-surface overflow-hidden flex items-center justify-center relative">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Primary Action Row -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="drawer-attach-btn" type="button" class="min-h-[40px] px-gutter-sm rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Attach to Content</span>
+          </button>
+          <button id="drawer-replace-btn" type="button" class="min-h-[40px] px-gutter-sm rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Replace File</span>
+          </button>
+        </div>
+
+        <!-- Metadata Specs -->
+        <div class="grid grid-cols-2 gap-gutter-sm p-gutter-md rounded-lg bg-surface border border-outline">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Format</span>
+            <span id="drawer-meta-format" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">PNG</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Dimensions</span>
+            <span id="drawer-meta-dimensions" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">1200 × 630</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">File Size</span>
+            <span id="drawer-meta-size" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">2.4 MB</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Uploaded</span>
+            <span id="drawer-meta-uploaded" data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Dec 16, 2026</span>
+          </div>
+        </div>
+
+        <!-- Editable Metadata Form -->
+        <form id="drawer-metadata-form" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <label for="drawer-filename-input" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Filename</label>
+            <input id="drawer-filename-input" type="text" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="drawer-brand-select" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Brand</label>
+            <select id="drawer-brand-select" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+              <option value="Acme Cloud">Acme Cloud</option>
+              <option value="Velnix Studio">Velnix Studio</option>
+              <option value="Nova Retail">Nova Retail</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="drawer-tags-input" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Tags</label>
+            <input id="drawer-tags-input" type="text" class="min-h-[40px] rounded border border-outline bg-surface px-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="drawer-alt-input" data-design-text-token="label-sm" class="font-label text-label-sm text-deep-navy">Alt Text</label>
+            <textarea id="drawer-alt-input" rows="2" class="rounded border border-outline bg-surface p-gutter-sm text-body-sm text-on-surface focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none"></textarea>
+          </div>
+
+          <button type="submit" class="min-h-[40px] px-gutter-md rounded bg-deep-navy hover:bg-primary text-on-primary inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Save Metadata</span>
+          </button>
+        </form>
+
+        <!-- Linked Content Usage -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-outline">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Used in Content</span>
+          <div id="drawer-usage-list" class="flex flex-col gap-gutter-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="px-gutter-lg py-gutter-md border-t border-outline bg-surface flex items-center justify-between gap-gutter-sm shrink-0">
+        <button id="drawer-download-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Download</span>
+        </button>
+        <button id="drawer-delete-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-error/30 bg-error-soft text-error hover:bg-error hover:text-on-primary inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Delete</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       ATTACH TO CONTENT MODAL (Content Studio Integration)
+       ===================================================================== -->
+  <div id="attach-modal" hidden role="dialog" aria-modal="true" aria-labelledby="attach-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-deep-navy/50">
+    <div class="bg-surface-card border border-outline rounded-xl w-full max-w-md overflow-hidden shadow-xl">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline flex items-center justify-between">
+        <h2 id="attach-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Attach to Content</h2>
+        <button id="close-attach-modal-btn" type="button" aria-label="Close attach modal" class="w-10 h-10 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <p id="attach-modal-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+          Select a destination draft in Content Studio or start a new post with this asset.
+        </p>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label class="p-gutter-sm rounded-lg border border-outline hover:border-primary bg-surface flex items-start gap-gutter-sm cursor-pointer">
+            <input type="radio" name="attach-target" value="new" checked class="mt-1 text-primary focus:ring-primary">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">New Draft in AI Content Studio</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Launch Content Studio with selected media pre-attached.</span>
+            </div>
+          </label>
+          <label class="p-gutter-sm rounded-lg border border-outline hover:border-primary bg-surface flex items-start gap-gutter-sm cursor-pointer">
+            <input type="radio" name="attach-target" value="draft-101" class="mt-1 text-primary focus:ring-primary">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Q4 AI Analytics Launch — LinkedIn</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">Draft · Acme Cloud · Last edited 2h ago</span>
+            </div>
+          </label>
+          <label class="p-gutter-sm rounded-lg border border-outline hover:border-primary bg-surface flex items-start gap-gutter-sm cursor-pointer">
+            <input type="radio" name="attach-target" value="draft-102" class="mt-1 text-primary focus:ring-primary">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy">Brand Design System Reel — Instagram</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">In Review · Velnix Studio · Updated yesterday</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="px-gutter-lg py-gutter-md border-t border-outline bg-surface flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-attach-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
+        </button>
+        <button id="confirm-attach-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Confirm &amp; Open</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       DELETE CONFIRMATION MODAL
+       ===================================================================== -->
+  <div id="delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-deep-navy/50">
+    <div class="bg-surface-card border border-outline rounded-xl w-full max-w-md overflow-hidden shadow-xl">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-error-soft text-error inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+          </span>
+          <div class="flex flex-col gap-1">
+            <h2 id="delete-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Delete Media Asset?</h2>
+            <p id="delete-modal-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              This action permanently removes the selected asset from your workspace library.
+            </p>
+          </div>
+        </div>
+        <div id="delete-usage-warning" hidden class="p-gutter-sm rounded-lg bg-warning-soft border border-warning/20 text-warning">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">
+            Warning: This asset is currently attached to active content drafts. Deleting it will unlink it from those drafts.
+          </span>
+        </div>
+      </div>
+      <div class="px-gutter-lg py-gutter-md border-t border-outline bg-surface flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-delete-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
+        </button>
+        <button id="confirm-delete-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-error hover:bg-error/90 text-on-primary whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Delete Asset</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 max-w-sm bg-deep-navy text-on-dark-surface px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-secondary-blue" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Action completed</span>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar Mobile & Collapse
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+        });
+      }
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-[72px]');
+          sidebar.classList.toggle('w-[248px]', !isCollapsed);
+          sidebar.querySelectorAll('[data-sidebar-text]').forEach((el) => {
+            el.hidden = isCollapsed;
+          });
+        });
+      }
+
+      // Inline SVG Artwork Generators (No external stock URLs)
+      function getArtworkSVG(kind, accent) {
+        const bg = accent === 'navy' ? '#102A56' : accent === 'slate' ? '#F1F5F9' : '#EFF6FF';
+        const fg = accent === 'navy' ? '#FFFFFF' : '#102A56';
+        const blue = '#155EEF';
+
+        if (kind === 'dashboard-ui') {
+          return `<svg viewBox="0 0 320 220" class="w-full h-full object-cover" aria-hidden="true">
+            <rect width="320" height="220" fill="${bg}"/>
+            <rect x="24" y="24" width="272" height="172" rx="10" fill="#FFFFFF" stroke="#E5EAF2"/>
+            <rect x="40" y="40" width="84" height="12" rx="4" fill="${blue}"/>
+            <rect x="40" y="64" width="110" height="54" rx="6" fill="#EFF6FF"/>
+            <rect x="162" y="64" width="118" height="54" rx="6" fill="#F7F9FC" stroke="#E5EAF2"/>
+            <path d="M52 104 L74 86 L94 96 L136 74" stroke="${blue}" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <rect x="40" y="132" width="240" height="44" rx="6" fill="#F7F9FC"/>
+            <rect x="52" y="144" width="140" height="8" rx="4" fill="#102A56"/>
+            <rect x="52" y="158" width="90" height="6" rx="3" fill="#627188"/>
+          </svg>`;
+        }
+        if (kind === 'video-reel') {
+          return `<svg viewBox="0 0 320 220" class="w-full h-full object-cover" aria-hidden="true">
+            <rect width="320" height="220" fill="#102A56"/>
+            <circle cx="160" cy="100" r="46" fill="#155EEF" fill-opacity="0.25"/>
+            <rect x="96" y="24" width="128" height="172" rx="14" fill="#14233B" stroke="#3978F6" stroke-width="2"/>
+            <rect x="112" y="44" width="96" height="90" rx="8" fill="#155EEF" fill-opacity="0.35"/>
+            <circle cx="160" cy="89" r="18" fill="#FFFFFF"/>
+            <polygon points="155,81 170,89 155,97" fill="#155EEF"/>
+            <rect x="112" y="148" width="76" height="8" rx="4" fill="#FFFFFF"/>
+            <rect x="112" y="164" width="52" height="6" rx="3" fill="#94A3B8"/>
+          </svg>`;
+        }
+        if (kind === 'brand-kit') {
+          return `<svg viewBox="0 0 320 220" class="w-full h-full object-cover" aria-hidden="true">
+            <rect width="320" height="220" fill="#F7F9FC"/>
+            <rect x="28" y="30" width="120" height="160" rx="10" fill="#155EEF"/>
+            <text x="46" y="78" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="28" font-weight="700">Aa</text>
+            <rect x="46" y="146" width="84" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.8"/>
+            <rect x="164" y="30" width="128" height="74" rx="10" fill="#FFFFFF" stroke="#E5EAF2"/>
+            <circle cx="194" cy="67" r="16" fill="#102A56"/>
+            <circle cx="230" cy="67" r="16" fill="#155EEF"/>
+            <circle cx="266" cy="67" r="16" fill="#DBEAFE"/>
+            <rect x="164" y="116" width="128" height="74" rx="10" fill="#FFFFFF" stroke="#E5EAF2"/>
+            <rect x="182" y="138" width="92" height="10" rx="5" fill="#102A56"/>
+            <rect x="182" y="158" width="64" height="8" rx="4" fill="#627188"/>
+          </svg>`;
+        }
+        if (kind === 'carousel-slide') {
+          return `<svg viewBox="0 0 320 220" class="w-full h-full object-cover" aria-hidden="true">
+            <rect width="320" height="220" fill="#EFF6FF"/>
+            <rect x="34" y="28" width="160" height="164" rx="12" fill="#FFFFFF" stroke="#E5EAF2"/>
+            <rect x="52" y="48" width="46" height="18" rx="9" fill="#EFF6FF"/>
+            <rect x="52" y="80" width="120" height="14" rx="4" fill="#102A56"/>
+            <rect x="52" y="102" width="96" height="10" rx="4" fill="#627188"/>
+            <rect x="52" y="138" width="84" height="28" rx="6" fill="#155EEF"/>
+            <rect x="208" y="42" width="92" height="136" rx="10" fill="#102A56"/>
+            <circle cx="254" cy="96" r="24" fill="#3978F6"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 320 220" class="w-full h-full object-cover" aria-hidden="true">
+          <rect width="320" height="220" fill="${bg}"/>
+          <circle cx="240" cy="60" r="64" fill="#3978F6" fill-opacity="0.18"/>
+          <rect x="36" y="48" width="180" height="124" rx="12" fill="#FFFFFF" stroke="#E5EAF2"/>
+          <rect x="56" y="72" width="112" height="14" rx="4" fill="${fg === '#FFFFFF' ? '#102A56' : fg}"/>
+          <rect x="56" y="96" width="140" height="10" rx="4" fill="#627188"/>
+          <rect x="56" y="128" width="76" height="24" rx="6" fill="${blue}"/>
+        </svg>`;
+      }
+
+      // Initial Media Dataset
+      let mediaAssets = [
+        {
+          id: 'med-1',
+          filename: 'q4-analytics-hero.png',
+          type: 'image',
+          format: 'PNG',
+          dimensions: '1200 × 630',
+          sizeMB: 2.4,
+          daysAgo: 2,
+          uploadedLabel: 'Dec 16, 2026',
+          author: 'Alex Morgan',
+          brand: 'Acme Cloud',
+          tags: ['launch', 'analytics', 'linkedin'],
+          alt: 'Clean SaaS analytics dashboard hero graphic for Q4 product release',
+          artwork: 'dashboard-ui',
+          accent: 'light',
+          usedIn: [
+            { id: 'draft-101', title: 'Q4 AI Analytics Launch — LinkedIn', channel: 'LinkedIn' },
+            { id: 'draft-104', title: 'Product Changelog Thread — X', channel: 'X' }
+          ]
+        },
+        {
+          id: 'med-2',
+          filename: 'velnix-brand-system-reel.mp4',
+          type: 'video',
+          format: 'MP4',
+          dimensions: '1080 × 1920',
+          sizeMB: 18.6,
+          duration: '0:34',
+          daysAgo: 4,
+          uploadedLabel: 'Dec 14, 2026',
+          author: 'Alex Morgan',
+          brand: 'Velnix Studio',
+          tags: ['reel', 'design-system', 'instagram'],
+          alt: 'Vertical walkthrough reel showcasing Velnix Studio design tokens',
+          artwork: 'video-reel',
+          accent: 'navy',
+          usedIn: [
+            { id: 'draft-102', title: 'Brand Design System Reel — Instagram', channel: 'Instagram' }
+          ]
+        },
+        {
+          id: 'med-3',
+          filename: 'velnix-typography-palette-card.webp',
+          type: 'image',
+          format: 'WebP',
+          dimensions: '1080 × 1080',
+          sizeMB: 1.1,
+          daysAgo: 6,
+          uploadedLabel: 'Dec 12, 2026',
+          author: 'Maya Lin',
+          brand: 'Velnix Studio',
+          tags: ['branding', 'typography', 'carousel'],
+          alt: 'Brand typography and electric blue palette reference card',
+          artwork: 'brand-kit',
+          accent: 'slate',
+          usedIn: []
+        },
+        {
+          id: 'med-4',
+          filename: 'nova-holiday-carousel-slide1.png',
+          type: 'image',
+          format: 'PNG',
+          dimensions: '1080 × 1350',
+          sizeMB: 1.9,
+          daysAgo: 9,
+          uploadedLabel: 'Dec 09, 2026',
+          author: 'Jordan Lee',
+          brand: 'Nova Retail',
+          tags: ['campaign', 'carousel', 'retail'],
+          alt: 'First slide of Nova Retail winter editorial carousel',
+          artwork: 'carousel-slide',
+          accent: 'light',
+          usedIn: [
+            { id: 'draft-105', title: 'Winter Lookbook Carousel — Instagram', channel: 'Instagram' }
+          ]
+        },
+        {
+          id: 'med-5',
+          filename: 'acme-webinar-invite-banner.jpg',
+          type: 'image',
+          format: 'JPG',
+          dimensions: '1600 × 900',
+          sizeMB: 2.8,
+          daysAgo: 15,
+          uploadedLabel: 'Dec 03, 2026',
+          author: 'Alex Morgan',
+          brand: 'Acme Cloud',
+          tags: ['webinar', 'event', 'banner'],
+          alt: 'Acme Cloud live AI workflow webinar promotional banner',
+          artwork: 'promo',
+          accent: 'navy',
+          usedIn: []
+        },
+        {
+          id: 'med-6',
+          filename: 'product-demo-walkthrough.mp4',
+          type: 'video',
+          format: 'MP4',
+          dimensions: '1920 × 1080',
+          sizeMB: 15.2,
+          duration: '1:12',
+          daysAgo: 21,
+          uploadedLabel: 'Nov 27, 2026',
+          author: 'Maya Lin',
+          brand: 'Acme Cloud',
+          tags: ['demo', 'product', 'youtube'],
+          alt: 'Full HD walkthrough of automated publishing workflows',
+          artwork: 'video-reel',
+          accent: 'navy',
+          usedIn: []
+        },
+        {
+          id: 'med-7',
+          filename: 'nova-sustainability-infographic.png',
+          type: 'image',
+          format: 'PNG',
+          dimensions: '1080 × 1350',
+          sizeMB: 2.9,
+          daysAgo: 38,
+          uploadedLabel: 'Nov 10, 2026',
+          author: 'Jordan Lee',
+          brand: 'Nova Retail',
+          tags: ['infographic', 'impact', 'linkedin'],
+          alt: 'Annual packaging reduction metrics visual card',
+          artwork: 'dashboard-ui',
+          accent: 'slate',
+          usedIn: []
+        },
+        {
+          id: 'med-8',
+          filename: 'velnix-agency-case-study.jpg',
+          type: 'image',
+          format: 'JPG',
+          dimensions: '1200 × 630',
+          sizeMB: 1.5,
+          daysAgo: 52,
+          uploadedLabel: 'Oct 27, 2026',
+          author: 'Alex Morgan',
+          brand: 'Velnix Studio',
+          tags: ['case-study', 'b2b', 'linkedin'],
+          alt: 'B2B agency case study header visual',
+          artwork: 'carousel-slide',
+          accent: 'light',
+          usedIn: []
+        }
+      ];
+
+      // State
+      let state = {
+        typeFilter: 'all',
+        brandFilter: 'all',
+        formatFilter: 'all',
+        dateFilter: 'all',
+        sortBy: 'newest',
+        searchQuery: '',
+        viewMode: 'grid',
+        selectedIds: new Set(),
+        activeDrawerId: null,
+        pendingAttachIds: [],
+        pendingDeleteIds: []
+      };
+
+      // Elements
+      const gridViewEl = document.getElementById('media-grid-view');
+      const listViewEl = document.getElementById('media-list-view');
+      const listTbodyEl = document.getElementById('media-list-tbody');
+      const emptyStateEl = document.getElementById('media-empty-state');
+      const resultsCountEl = document.getElementById('results-count-label');
+      const selectAllCheckbox = document.getElementById('select-all-checkbox');
+      const bulkActionsBar = document.getElementById('bulk-actions-bar');
+      const selectedCountBadge = document.getElementById('selected-count-badge');
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.hidden = true;
+        }, 3200);
+      }
+
+      function updateOverviewStats() {
+        const total = mediaAssets.length;
+        const images = mediaAssets.filter((m) => m.type === 'image').length;
+        const videos = mediaAssets.filter((m) => m.type === 'video').length;
+        const totalMB = mediaAssets.reduce((sum, m) => sum + m.sizeMB, 0);
+
+        document.getElementById('stat-total-assets').textContent = String(total);
+        document.getElementById('stat-total-images').textContent = String(images);
+        document.getElementById('stat-total-videos').textContent = String(videos);
+        document.getElementById('stat-storage-used').textContent = `${totalMB.toFixed(1)} MB`;
+      }
+
+      function getFilteredAssets() {
+        const q = state.searchQuery.trim().toLowerCase();
+        let list = mediaAssets.filter((item) => {
+          if (state.typeFilter !== 'all' && item.type !== state.typeFilter) return false;
+          if (state.brandFilter !== 'all' && item.brand !== state.brandFilter) return false;
+          if (state.formatFilter !== 'all' && item.format !== state.formatFilter) return false;
+          if (state.dateFilter !== 'all' && item.daysAgo > Number(state.dateFilter)) return false;
+          if (q) {
+            const haystack = `${item.filename} ${item.brand} ${item.alt} ${item.tags.join(' ')}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sortBy === 'newest') return a.daysAgo - b.daysAgo;
+          if (state.sortBy === 'oldest') return b.daysAgo - a.daysAgo;
+          if (state.sortBy === 'name') return a.filename.localeCompare(b.filename);
+          if (state.sortBy === 'size') return b.sizeMB - a.sizeMB;
+          return 0;
+        });
+
+        return list;
+      }
+
+      function updateBulkBar(filtered) {
+        const count = state.selectedIds.size;
+        bulkActionsBar.hidden = count === 0;
+        selectedCountBadge.textContent = `${count} selected`;
+        const visibleIds = filtered.map((m) => m.id);
+        selectAllCheckbox.checked = visibleIds.length > 0 && visibleIds.every((id) => state.selectedIds.has(id));
+      }
+
+      function renderMedia() {
+        updateOverviewStats();
+        const filtered = getFilteredAssets();
+        resultsCountEl.textContent = `Showing ${filtered.length} of ${mediaAssets.length} assets`;
+        updateBulkBar(filtered);
+
+        if (filtered.length === 0) {
+          gridViewEl.hidden = true;
+          listViewEl.hidden = true;
+          emptyStateEl.hidden = false;
+          return;
+        }
+
+        emptyStateEl.hidden = true;
+        gridViewEl.hidden = state.viewMode !== 'grid';
+        listViewEl.hidden = state.viewMode !== 'list';
+
+        // Render Grid
+        gridViewEl.innerHTML = filtered.map((item) => {
+          const isSelected = state.selectedIds.has(item.id);
+          const usageText = item.usedIn.length > 0 ? `Used in ${item.usedIn.length} draft${item.usedIn.length > 1 ? 's' : ''}` : 'Unused';
+          return `
+            <article data-asset-id="${item.id}" class="bg-surface-card border ${isSelected ? 'border-primary ring-2 ring-soft-blue' : 'border-outline hover:border-primary/50'} rounded-lg overflow-hidden flex flex-col transition-all">
+              <div class="relative aspect-[4/3] bg-surface border-b border-outline overflow-hidden group cursor-pointer" data-action="preview" data-id="${item.id}">
+                ${getArtworkSVG(item.artwork, item.accent)}
+                <div class="absolute top-2.5 left-2.5 z-10" onclick="event.stopPropagation()">
+                  <input type="checkbox" ${isSelected ? 'checked' : ''} data-action="select" data-id="${item.id}" aria-label="Select ${item.filename}" class="w-4 h-4 rounded border-outline bg-surface-card text-primary focus:ring-primary cursor-pointer" />
+                </div>
+                <span class="absolute top-2.5 right-2.5 rounded px-2 py-0.5 bg-deep-navy/85 text-on-dark-surface text-label-sm font-label">
+                  ${item.format}
+                </span>
+                ${item.type === 'video' ? `
+                  <span class="absolute bottom-2.5 right-2.5 rounded px-2 py-0.5 bg-deep-navy/85 text-on-dark-surface inline-flex items-center gap-1 text-label-sm font-label">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">play_arrow</span>
+                    ${item.duration || '0:30'}
+                  </span>
+                ` : ''}
+              </div>
+
+              <div class="p-gutter-sm flex-1 flex flex-col gap-1.5 min-w-0">
+                <button type="button" data-action="preview" data-id="${item.id}" class="text-left font-label text-label-md text-deep-navy hover:text-primary truncate" data-design-text-token="label-md">
+                  ${item.filename}
+                </button>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center rounded-full bg-light-blue px-2 py-0.5 text-primary text-label-sm font-label">${item.brand}</span>
+                  <span class="text-label-sm font-label text-on-surface-secondary">${usageText}</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">
+                  ${item.dimensions} · ${item.sizeMB.toFixed(1)} MB
+                </p>
+              </div>
+
+              <div class="px-gutter-sm py-2 border-t border-outline bg-surface flex items-center justify-between gap-2">
+                <button type="button" data-action="preview" data-id="${item.id}" class="min-h-[40px] px-2.5 rounded text-on-surface-secondary hover:text-deep-navy hover:bg-surface-card inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Preview</span>
+                </button>
+                <button type="button" data-action="attach" data-id="${item.id}" class="min-h-[40px] px-2.5 rounded bg-light-blue hover:bg-primary text-primary hover:text-on-primary inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_to_queue</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Attach</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Render List
+        listTbodyEl.innerHTML = filtered.map((item) => {
+          const isSelected = state.selectedIds.has(item.id);
+          return `
+            <tr class="hover:bg-surface/70 transition-colors">
+              <td class="py-3 px-gutter-md">
+                <input type="checkbox" ${isSelected ? 'checked' : ''} data-action="select" data-id="${item.id}" aria-label="Select ${item.filename}" class="w-4 h-4 rounded border-outline text-primary focus:ring-primary cursor-pointer" />
+              </td>
+              <td class="py-3 px-gutter-md">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <div class="w-12 h-9 rounded border border-outline overflow-hidden shrink-0 cursor-pointer" data-action="preview" data-id="${item.id}">
+                    ${getArtworkSVG(item.artwork, item.accent)}
+                  </div>
+                  <div class="flex flex-col min-w-0">
+                    <button type="button" data-action="preview" data-id="${item.id}" class="text-left font-label text-label-md text-deep-navy hover:text-primary truncate">${item.filename}</button>
+                    <span class="font-body text-body-sm text-on-surface-secondary truncate max-w-xs">${item.alt}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-gutter-md whitespace-nowrap">
+                <span class="inline-flex items-center rounded bg-surface border border-outline px-2 py-0.5 font-label text-label-sm text-deep-navy">${item.format}</span>
+              </td>
+              <td class="py-3 px-gutter-md whitespace-nowrap">
+                <span class="inline-flex items-center rounded-full bg-light-blue px-2.5 py-0.5 font-label text-label-sm text-primary">${item.brand}</span>
+              </td>
+              <td class="py-3 px-gutter-md whitespace-nowrap font-body text-body-sm text-on-surface-secondary">
+                ${item.dimensions} · ${item.sizeMB.toFixed(1)} MB
+              </td>
+              <td class="py-3 px-gutter-md whitespace-nowrap font-body text-body-sm text-on-surface-secondary">
+                ${item.uploadedLabel}
+              </td>
+              <td class="py-3 px-gutter-md whitespace-nowrap font-label text-label-sm text-on-surface-secondary">
+                ${item.usedIn.length > 0 ? `${item.usedIn.length} draft${item.usedIn.length > 1 ? 's' : ''}` : 'Unused'}
+              </td>
+              <td class="py-3 px-gutter-md whitespace-nowrap text-right">
+                <div class="inline-flex items-center justify-end gap-1">
+                  <button type="button" data-action="preview" data-id="${item.id}" aria-label="Preview ${item.filename}" class="w-10 h-10 rounded inline-flex items-center justify-center text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                  <button type="button" data-action="attach" data-id="${item.id}" aria-label="Attach ${item.filename}" class="w-10 h-10 rounded inline-flex items-center justify-center text-primary hover:bg-light-blue">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_to_queue</span>
+                  </button>
+                  <button type="button" data-action="delete" data-id="${item.id}" aria-label="Delete ${item.filename}" class="w-10 h-10 rounded inline-flex items-center justify-center text-error hover:bg-error-soft">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Event Delegation for Grid & List
+      function handleContainerClick(e) {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.dataset.action;
+        const id = target.dataset.id;
+
+        if (action === 'select') {
+          if (target.checked) state.selectedIds.add(id);
+          else state.selectedIds.delete(id);
+          renderMedia();
+        } else if (action === 'preview') {
+          openDetailDrawer(id);
+        } else if (action === 'attach') {
+          openAttachModal([id]);
+        } else if (action === 'delete') {
+          openDeleteModal([id]);
+        }
+      }
+
+      gridViewEl.addEventListener('click', handleContainerClick);
+      listViewEl.addEventListener('click', handleContainerClick);
+
+      // Filters & Search
+      document.querySelectorAll('[data-type-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.typeFilter = tab.dataset.typeTab;
+          document.querySelectorAll('[data-type-tab]').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'min-h-[40px] px-gutter-md rounded text-label-md font-label bg-surface-card text-deep-navy shadow-sm whitespace-nowrap shrink-0'
+              : 'min-h-[40px] px-gutter-md rounded text-label-md font-label text-on-surface-secondary hover:text-deep-navy whitespace-nowrap shrink-0';
+          });
+          renderMedia();
+        });
+      });
+
+      const mediaSearchInput = document.getElementById('media-search-input');
+      const globalSearchInput = document.getElementById('global-search-input');
+
+      mediaSearchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        if (globalSearchInput) globalSearchInput.value = e.target.value;
+        renderMedia();
+      });
+      if (globalSearchInput) {
+        globalSearchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          mediaSearchInput.value = e.target.value;
+          renderMedia();
+        });
+      }
+
+      document.getElementById('filter-brand').addEventListener('change', (e) => {
+        state.brandFilter = e.target.value;
+        renderMedia();
+      });
+      document.getElementById('filter-format').addEventListener('change', (e) => {
+        state.formatFilter = e.target.value;
+        renderMedia();
+      });
+      document.getElementById('filter-date').addEventListener('change', (e) => {
+        state.dateFilter = e.target.value;
+        renderMedia();
+      });
+      document.getElementById('sort-assets').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderMedia();
+      });
+
+      // View Switcher
+      const viewGridBtn = document.getElementById('view-grid-btn');
+      const viewListBtn = document.getElementById('view-list-btn');
+
+      viewGridBtn.addEventListener('click', () => {
+        state.viewMode = 'grid';
+        viewGridBtn.setAttribute('aria-pressed', 'true');
+        viewListBtn.setAttribute('aria-pressed', 'false');
+        viewGridBtn.className = 'min-h-[40px] px-3 rounded bg-surface-card text-primary inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0';
+        viewListBtn.className = 'min-h-[40px] px-3 rounded text-on-surface-secondary hover:text-deep-navy inline-flex items-center gap-1.5 whitespace-nowrap shrink-0';
+        renderMedia();
+      });
+
+      viewListBtn.addEventListener('click', () => {
+        state.viewMode = 'list';
+        viewListBtn.setAttribute('aria-pressed', 'true');
+        viewGridBtn.setAttribute('aria-pressed', 'false');
+        viewListBtn.className = 'min-h-[40px] px-3 rounded bg-surface-card text-primary inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0';
+        viewGridBtn.className = 'min-h-[40px] px-3 rounded text-on-surface-secondary hover:text-deep-navy inline-flex items-center gap-1.5 whitespace-nowrap shrink-0';
+        renderMedia();
+      });
+
+      // Select All & Reset Filters
+      selectAllCheckbox.addEventListener('change', (e) => {
+        const filtered = getFilteredAssets();
+        if (e.target.checked) {
+          filtered.forEach((m) => state.selectedIds.add(m.id));
+        } else {
+          filtered.forEach((m) => state.selectedIds.delete(m.id));
+        }
+        renderMedia();
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        state.typeFilter = 'all';
+        state.brandFilter = 'all';
+        state.formatFilter = 'all';
+        state.dateFilter = 'all';
+        state.searchQuery = '';
+        mediaSearchInput.value = '';
+        if (globalSearchInput) globalSearchInput.value = '';
+        document.getElementById('filter-brand').value = 'all';
+        document.getElementById('filter-format').value = 'all';
+        document.getElementById('filter-date').value = 'all';
+        document.querySelector('[data-type-tab="all"]').click();
+      });
+
+      // Upload Modal Logic
+      const uploadModal = document.getElementById('upload-modal');
+      const uploadQueueSection = document.getElementById('upload-queue-section');
+      const uploadQueueList = document.getElementById('upload-queue-list');
+      const fileInput = document.getElementById('file-input');
+
+      function openUploadModal() {
+        uploadModal.hidden = false;
+      }
+      function closeUploadModal() {
+        uploadModal.hidden = true;
+      }
+
+      document.getElementById('open-upload-modal-btn').addEventListener('click', openUploadModal);
+      document.getElementById('empty-upload-btn').addEventListener('click', openUploadModal);
+      document.getElementById('close-upload-modal-btn').addEventListener('click', closeUploadModal);
+      document.getElementById('cancel-upload-btn').addEventListener('click', closeUploadModal);
+
+      function processUploadFile(fileName, fileSizeMB, format) {
+        uploadQueueSection.hidden = false;
+        const rowId = 'up-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+        const brand = document.getElementById('upload-brand-select').value;
+        const tagsRaw = document.getElementById('upload-tags-input').value;
+        const altRaw = document.getElementById('upload-alt-input').value;
+        const isVideo = format === 'MP4';
+
+        const row = document.createElement('div');
+        row.id = rowId;
+        row.className = 'p-gutter-sm rounded-lg border border-outline bg-surface flex flex-col gap-1.5';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-deep-navy truncate">${fileName}</span>
+            <span data-status class="font-label text-label-sm text-primary">Uploading 45%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-light-blue overflow-hidden">
+            <div data-bar class="h-full bg-primary rounded-full transition-all" style="width: 45%"></div>
+          </div>
+        `;
+        uploadQueueList.prepend(row);
+
+        setTimeout(() => {
+          const bar = row.querySelector('[data-bar]');
+          const status = row.querySelector('[data-status]');
+          if (bar) bar.style.width = '100%';
+          if (status) {
+            status.textContent = 'Completed';
+            status.className = 'font-label text-label-sm text-success';
+          }
+
+          mediaAssets.unshift({
+            id: 'med-' + Date.now(),
+            filename: fileName,
+            type: isVideo ? 'video' : 'image',
+            format: format,
+            dimensions: isVideo ? '1080 × 1920' : '1200 × 630',
+            sizeMB: fileSizeMB,
+            duration: isVideo ? '0:28' : undefined,
+            daysAgo: 0,
+            uploadedLabel: 'Dec 18, 2026',
+            author: 'Alex Morgan',
+            brand: brand,
+            tags: tagsRaw ? tagsRaw.split(',').map((t) => t.trim()).filter(Boolean) : ['new-upload'],
+            alt: altRaw || `Uploaded ${format} asset for ${brand}`,
+            artwork: isVideo ? 'video-reel' : 'carousel-slide',
+            accent: isVideo ? 'navy' : 'light',
+            usedIn: []
+          });
+          renderMedia();
+          showToast(`${fileName} uploaded to Media Library`);
+        }, 550);
+      }
+
+      fileInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        files.forEach((f) => {
+          const ext = (f.name.split('.').pop() || 'PNG').toUpperCase();
+          const format = ['JPG', 'JPEG', 'PNG', 'WEBP', 'MP4'].includes(ext) ? (ext === 'JPEG' ? 'JPG' : ext === 'WEBP' ? 'WebP' : ext) : 'PNG';
+          const mb = Math.max(0.4, Number((f.size / (1024 * 1024)).toFixed(1)));
+          processUploadFile(f.name, mb, format);
+        });
+        fileInput.value = '';
+      });
+
+      document.getElementById('simulate-upload-btn').addEventListener('click', () => {
+        const sampleNum = mediaAssets.length + 1;
+        processUploadFile(`socialyx-campaign-visual-${sampleNum}.png`, 1.7, 'PNG');
+      });
+
+      // Detail Drawer Logic
+      const drawerBackdrop = document.getElementById('detail-drawer-backdrop');
+      const drawerTitle = document.getElementById('drawer-asset-title');
+      const drawerPreviewBox = document.getElementById('drawer-preview-box');
+
+      function openDetailDrawer(id) {
+        const item = mediaAssets.find((m) => m.id === id);
+        if (!item) return;
+        state.activeDrawerId = id;
+
+        drawerTitle.textContent = item.filename;
+        drawerPreviewBox.innerHTML = getArtworkSVG(item.artwork, item.accent);
+        document.getElementById('drawer-meta-format').textContent = item.format;
+        document.getElementById('drawer-meta-dimensions').textContent = item.dimensions;
+        document.getElementById('drawer-meta-size').textContent = `${item.sizeMB.toFixed(1)} MB`;
+        document.getElementById('drawer-meta-uploaded').textContent = item.uploadedLabel;
+
+        document.getElementById('drawer-filename-input').value = item.filename;
+        document.getElementById('drawer-brand-select').value = item.brand;
+        document.getElementById('drawer-tags-input').value = item.tags.join(', ');
+        document.getElementById('drawer-alt-input').value = item.alt;
+
+        const usageList = document.getElementById('drawer-usage-list');
+        if (item.usedIn.length === 0) {
+          usageList.innerHTML = `<p class="font-body text-body-sm text-on-surface-secondary">Not attached to any content drafts yet.</p>`;
+        } else {
+          usageList.innerHTML = item.usedIn.map((u) => `
+            <a href="/content-studio/${u.id}" class="p-gutter-sm rounded border border-outline bg-surface hover:border-primary flex items-center justify-between gap-2">
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-sm text-deep-navy truncate">${u.title}</span>
+                <span class="font-body text-body-sm text-on-surface-secondary">${u.channel}</span>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">open_in_new</span>
+            </a>
+          `).join('');
+        }
+
+        drawerBackdrop.hidden = false;
+      }
+
+      function closeDetailDrawer() {
+        drawerBackdrop.hidden = true;
+        state.activeDrawerId = null;
+      }
+
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDetailDrawer);
+      drawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === drawerBackdrop) closeDetailDrawer();
+      });
+
+      document.getElementById('drawer-metadata-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const item = mediaAssets.find((m) => m.id === state.activeDrawerId);
+        if (!item) return;
+        item.filename = document.getElementById('drawer-filename-input').value.trim() || item.filename;
+        item.brand = document.getElementById('drawer-brand-select').value;
+        item.tags = document.getElementById('drawer-tags-input').value.split(',').map((t) => t.trim()).filter(Boolean);
+        item.alt = document.getElementById('drawer-alt-input').value.trim();
+        drawerTitle.textContent = item.filename;
+        renderMedia();
+        showToast('Asset metadata updated');
+      });
+
+      document.getElementById('drawer-replace-btn').addEventListener('click', () => {
+        showToast('File replacement queued — select a new file in Upload Media');
+        openUploadModal();
+      });
+
+      document.getElementById('drawer-download-btn').addEventListener('click', () => {
+        const item = mediaAssets.find((m) => m.id === state.activeDrawerId);
+        if (item) showToast(`Preparing download for ${item.filename}`);
+      });
+
+      document.getElementById('drawer-attach-btn').addEventListener('click', () => {
+        if (state.activeDrawerId) openAttachModal([state.activeDrawerId]);
+      });
+
+      document.getElementById('drawer-delete-btn').addEventListener('click', () => {
+        if (state.activeDrawerId) openDeleteModal([state.activeDrawerId]);
+      });
+
+      // Attach to Content Modal
+      const attachModal = document.getElementById('attach-modal');
+      function openAttachModal(ids) {
+        state.pendingAttachIds = ids;
+        document.getElementById('attach-modal-subtitle').textContent =
+          ids.length > 1
+            ? `Attach ${ids.length} selected media assets to a Content Studio draft.`
+            : 'Select a destination draft in Content Studio or start a new post with this asset.';
+        attachModal.hidden = false;
+      }
+      function closeAttachModal() {
+        attachModal.hidden = true;
+      }
+
+      document.getElementById('bulk-attach-btn').addEventListener('click', () => {
+        if (state.selectedIds.size > 0) openAttachModal(Array.from(state.selectedIds));
+      });
+      document.getElementById('close-attach-modal-btn').addEventListener('click', closeAttachModal);
+      document.getElementById('cancel-attach-btn').addEventListener('click', closeAttachModal);
+      document.getElementById('confirm-attach-btn').addEventListener('click', () => {
+        const count = state.pendingAttachIds.length;
+        closeAttachModal();
+        showToast(`Attached ${count} asset${count > 1 ? 's' : ''} to Content Studio`);
+      });
+
+      // Delete Confirmation Modal
+      const deleteModal = document.getElementById('delete-modal');
+      const deleteWarning = document.getElementById('delete-usage-warning');
+
+      function openDeleteModal(ids) {
+        state.pendingDeleteIds = ids;
+        const hasUsage = ids.some((id) => {
+          const item = mediaAssets.find((m) => m.id === id);
+          return item && item.usedIn.length > 0;
+        });
+        deleteWarning.hidden = !hasUsage;
+        document.getElementById('delete-modal-desc').textContent =
+          ids.length > 1
+            ? `This action permanently removes ${ids.length} selected assets from your workspace library.`
+            : 'This action permanently removes the selected asset from your workspace library.';
+        deleteModal.hidden = false;
+      }
+      function closeDeleteModal() {
+        deleteModal.hidden = true;
+      }
+
+      document.getElementById('bulk-delete-btn').addEventListener('click', () => {
+        if (state.selectedIds.size > 0) openDeleteModal(Array.from(state.selectedIds));
+      });
+      document.getElementById('cancel-delete-btn').addEventListener('click', closeDeleteModal);
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        const toDelete = new Set(state.pendingDeleteIds);
+        mediaAssets = mediaAssets.filter((m) => !toDelete.has(m.id));
+        toDelete.forEach((id) => state.selectedIds.delete(id));
+        if (toDelete.has(state.activeDrawerId)) closeDetailDrawer();
+        closeDeleteModal();
+        renderMedia();
+        showToast(`Deleted ${toDelete.size} asset${toDelete.size > 1 ? 's' : ''}`);
+      });
+
+      // Initial render
+      renderMedia();
+    })();
+  </script>
+
+
+</body></html>
