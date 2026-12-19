@@ -1,0 +1,1478 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — SOCIALYX</title>
+  <meta name="description" content="Understand your social media performance, compare platforms, and discover evidence-based content insights in SOCIALYX.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#155EEF',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#104BC4',
+        'deep-navy': '#102A56',
+        'on-deep-navy': '#FFFFFF',
+        'secondary-blue': '#3978F6',
+        'light-blue': '#EFF6FF',
+        'soft-blue': '#DBEAFE',
+        'surface': '#F7F9FC',
+        'surface-card': '#FFFFFF',
+        'surface-secondary': '#F1F5F9',
+        'on-surface': '#14233B',
+        'on-surface-secondary': '#627188',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#E5EAF2',
+        'success': '#12843D',
+        'success-soft': '#F0FDF4',
+        'warning': '#AD5F05',
+        'warning-soft': '#FFFBEB',
+        'error': '#CA2323',
+        'error-soft': '#FEF2F2',
+        'info': '#0279B7',
+        'info-soft': '#F0F9FF',
+        'dark-surface': '#102A56',
+        'on-dark-surface': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-deep-navy/40 lg:hidden"></div>
+
+  <!-- =====================================================================
+       LEFT SIDEBAR NAVIGATION (Shared App Shell)
+       ===================================================================== -->
+  <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 lg:static lg:z-auto w-[248px] bg-surface-card border-r border-outline flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-state-change">
+    <div class="flex flex-col flex-1 min-h-0">
+      <div class="h-16 px-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm shrink-0">
+        <a href="/dashboard" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#155EEF"></rect>
+            <path d="M9.5 11.5C9.5 10.3954 10.3954 9.5 11.5 9.5H20.5C21.6046 9.5 22.5 10.3954 22.5 11.5C22.5 12.6046 21.6046 13.5 20.5 13.5H13.5V15.5H18.5C20.7091 15.5 22.5 17.2909 22.5 19.5C22.5 21.7091 20.7091 23.5 18.5 23.5H11.5C10.3954 23.5 9.5 22.6046 9.5 21.5C9.5 20.3954 10.3954 19.5 11.5 19.5H18.5V17.5H13.5C11.2909 17.5 9.5 15.7091 9.5 13.5V11.5Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-sidebar-text data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy tracking-tight truncate">SOCIALYX</span>
+        </a>
+        <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex w-8 h-8 items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-sm border-b border-outline">
+        <div class="w-full p-gutter-xs rounded border border-outline bg-surface flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col text-left min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Acme Marketing</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Marketing Agency</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">OVERVIEW</span>
+          <a href="/dashboard" title="Dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">CONTENT</span>
+          <a href="/brands" title="Brand Hub" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">work</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Brand Hub</span>
+          </a>
+          <a href="/trends" title="Trend Discovery" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">trending_up</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Trend Discovery</span>
+          </a>
+          <a href="/content-ideas" title="Content Ideas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lightbulb</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Ideas</span>
+          </a>
+          <a href="/content-studio" title="Content Studio" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">auto_awesome</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Studio</span>
+          </a>
+          <a href="/media" title="Media Library" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">photo_library</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Media Library</span>
+          </a>
+          <a href="/calendar" title="Content Calendar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Content Calendar</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">PUBLISHING</span>
+          <a href="/social-accounts" title="Social Accounts" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">share</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Social Accounts</span>
+          </a>
+          <a href="/publishing" title="Publishing Center" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">send</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Publishing Center</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">INSIGHTS</span>
+          <a href="/analytics" aria-current="page" title="Analytics" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-blue text-primary">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">monitoring</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Analytics</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span data-sidebar-text data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary px-gutter-sm py-1">WORKSPACE</span>
+          <a href="/notifications" title="Notifications" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Notifications</span>
+          </a>
+          <a href="/team" title="Team Management" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">group</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Team Management</span>
+          </a>
+          <a href="/settings/workspace" title="Workspace Settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span data-sidebar-text data-design-text-token="label-md" class="font-label text-label-md truncate">Workspace Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-gutter-sm border-t border-outline shrink-0">
+      <div class="p-gutter-xs rounded hover:bg-surface flex items-center justify-between gap-gutter-sm">
+        <a href="/profile" title="Profile &amp; Account Settings" class="flex items-center gap-gutter-sm min-w-0 flex-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="w-8 h-8 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+          </span>
+          <div data-sidebar-text class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Alex Morgan</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Owner</span>
+          </div>
+        </a>
+        <a data-sidebar-text href="/login" aria-label="Sign out" class="w-8 h-8 inline-flex items-center justify-center rounded text-on-surface-secondary hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN APPLICATION SHELL
+       ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface-card border-b border-outline px-gutter-md md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded border border-outline text-deep-navy hover:bg-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+          <a href="/dashboard" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hover:text-deep-navy hidden sm:inline">Workspace</a>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-secondary hidden sm:inline">/</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Analytics</span>
+        </nav>
+      </div>
+
+      <div class="hidden md:block flex-1 max-w-md min-w-0">
+        <div class="relative">
+          <span class="material-symbols-outlined text-on-surface-secondary text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="global-search-input" type="search" placeholder="Search posts, platforms, or brands..." class="w-full rounded border border-outline bg-surface pl-10 pr-gutter-md py-gutter-xs h-10 text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:bg-surface-card focus:ring-2 focus:ring-soft-blue focus:outline-none">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="/help" aria-label="Help" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+        </a>
+        <a href="/notifications" aria-label="Notifications" class="w-10 h-10 inline-flex items-center justify-center rounded text-on-surface-secondary hover:bg-surface hover:text-deep-navy relative">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-primary absolute top-2.5 right-2.5" aria-hidden="true"></span>
+        </a>
+        <a href="/profile" aria-label="Profile and account settings" class="w-10 h-10 rounded-full bg-light-blue border border-soft-blue text-primary-hover inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AL</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md md:p-gutter-xl pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+      <!-- 1. PAGE HEADER & GLOBAL FILTERS -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-navy truncate max-w-full">Analytics</h1>
+              <span id="freshness-pill" class="inline-flex items-center gap-1.5 rounded-full bg-light-blue px-gutter-sm py-1 text-primary-hover whitespace-nowrap shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                <span id="freshness-text" data-design-text-token="label-sm" class="font-label text-label-sm">Last updated Dec 18, 9:58 AM PST · Partial Data</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-secondary">
+              Understand your social media performance, compare platforms, and discover what is working across your content.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <button id="refresh-data-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">sync</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Refresh Data</span>
+            </button>
+            <button id="open-export-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0 transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Export Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Filter Bar -->
+        <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="filter-range" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Date Range</label>
+              <select id="filter-range" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="30d" selected>Last 30 Days (Nov 19 – Dec 18)</option>
+                <option value="7d">Last 7 Days (Dec 12 – Dec 18)</option>
+                <option value="90d">Last 90 Days (Sep 20 – Dec 18)</option>
+                <option value="this-month">This Month (Dec 1 – Dec 18)</option>
+                <option value="last-month">Last Month (Nov 1 – Nov 30)</option>
+                <option value="custom">Custom Range</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="filter-platform" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Platform</label>
+              <select id="filter-platform" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all">All Connected Platforms (3)</option>
+                <option value="Instagram">Instagram (@velnix.studio)</option>
+                <option value="LinkedIn">LinkedIn (@acme-cloud)</option>
+                <option value="Facebook">Facebook (Nova Retail Page)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="filter-brand" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Brand</label>
+              <select id="filter-brand" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all">All Brands</option>
+                <option value="Velnix Studio">Velnix Studio</option>
+                <option value="Acme Cloud">Acme Cloud</option>
+                <option value="Nova Retail">Nova Retail</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="filter-format" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Content Format</label>
+              <select id="filter-format" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all">All Formats</option>
+                <option value="Video / Reel">Video / Reel</option>
+                <option value="Carousel">Carousel</option>
+                <option value="Single Image">Single Image</option>
+                <option value="Text Post">Text Post</option>
+              </select>
+            </div>
+            <div class="flex flex-col justify-end">
+              <button id="clear-filters-btn" type="button" class="min-h-[40px] px-3 rounded border border-outline bg-surface text-deep-navy hover:bg-surface-secondary font-label text-label-sm whitespace-nowrap">
+                Clear All Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Range Inputs (Hidden unless Custom Range chosen) -->
+          <div id="custom-range-row" hidden class="pt-2 border-t border-outline flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Custom Window:</span>
+            <input id="custom-start" type="date" value="2026-11-19" aria-label="Start date" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface">
+            <span class="text-body-sm text-on-surface-secondary">to</span>
+            <input id="custom-end" type="date" value="2026-12-18" aria-label="End date" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface">
+            <button id="apply-custom-range" type="button" class="min-h-[40px] px-3 rounded bg-primary text-on-primary font-label text-label-sm">Apply Range</button>
+          </div>
+
+          <!-- Scope & Partial Data Notice -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-outline">
+            <span id="scope-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Scope: Nov 19 – Dec 18, 2026 · 3 connected accounts · Compared against Oct 20 – Nov 18
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-warning font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">info</span>
+              <span>Facebook sync paused Dec 16 (OAuth expired)</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. FIVE ANALYTICS OVERVIEW KPI CARDS -->
+      <section aria-label="Analytics overview" class="flex flex-col gap-gutter-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-gutter-md">
+          <!-- Card 1: Total Reach -->
+          <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Combined Platform Reach</span>
+              <span class="w-9 h-9 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">podcasts</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span id="kpi-reach" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">48.2K</span>
+              <div class="flex items-center gap-1 text-success">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_upward</span>
+                <span id="kpi-reach-delta" data-design-text-token="label-sm" class="font-label text-label-sm">+12.4% vs prev. period</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Non-deduplicated platform sum</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Impressions -->
+          <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Impressions</span>
+              <span class="w-9 h-9 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span id="kpi-impressions" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">84.6K</span>
+              <div class="flex items-center gap-1 text-success">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_upward</span>
+                <span id="kpi-impressions-delta" data-design-text-token="label-sm" class="font-label text-label-sm">+9.8% vs prev. period</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Platform-reported views</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Engagement -->
+          <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Engagement</span>
+              <span class="w-9 h-9 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span id="kpi-engagement" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">3,420</span>
+              <div class="flex items-center gap-1 text-success">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_upward</span>
+                <span id="kpi-engagement-delta" data-design-text-token="label-sm" class="font-label text-label-sm">+14.1% vs prev. period</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Normalized interactions</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Engagement Rate -->
+          <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Engagement Rate</span>
+              <span class="w-9 h-9 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">percent</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span id="kpi-rate" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">4.04%</span>
+              <div class="flex items-center gap-1 text-success">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_upward</span>
+                <span id="kpi-rate-delta" data-design-text-token="label-sm" class="font-label text-label-sm">+0.16 pp vs prev. period</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Calculated: Engagement ÷ Impressions</span>
+            </div>
+          </div>
+
+          <!-- Card 5: Published Posts -->
+          <div class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-start justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary truncate">Published Posts</span>
+              <span class="w-9 h-9 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span id="kpi-posts" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">18</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Selected period · 3 platforms</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Confirmed via Publishing Center</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PERFORMANCE OVERVIEW LINE CHART -->
+      <section aria-label="Performance overview chart" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Performance Overview</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Track how your social media performance changes over time. Missing sync intervals are shown as dashed gaps.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Metric Selector -->
+            <div role="tablist" aria-label="Chart metric" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-surface border border-outline">
+              <button type="button" data-chart-metric="reach" role="tab" aria-selected="true" class="min-h-[36px] px-3 rounded-md bg-surface-card text-primary font-label text-label-sm border border-outline whitespace-nowrap">Reach</button>
+              <button type="button" data-chart-metric="impressions" role="tab" aria-selected="false" class="min-h-[36px] px-3 rounded-md text-on-surface-secondary hover:text-deep-navy font-label text-label-sm whitespace-nowrap">Impressions</button>
+              <button type="button" data-chart-metric="engagement" role="tab" aria-selected="false" class="min-h-[36px] px-3 rounded-md text-on-surface-secondary hover:text-deep-navy font-label text-label-sm whitespace-nowrap">Engagement</button>
+              <button type="button" data-chart-metric="rate" role="tab" aria-selected="false" class="min-h-[36px] px-3 rounded-md text-on-surface-secondary hover:text-deep-navy font-label text-label-sm whitespace-nowrap">Eng. Rate</button>
+            </div>
+            <!-- Date Grouping -->
+            <div role="group" aria-label="Date grouping" class="inline-flex items-center gap-1 p-1 rounded-lg bg-surface border border-outline">
+              <button type="button" data-chart-group="daily" class="min-h-[36px] px-2.5 rounded-md bg-surface-card text-deep-navy font-label text-label-sm border border-outline">Daily</button>
+              <button type="button" data-chart-group="weekly" class="min-h-[36px] px-2.5 rounded-md text-on-surface-secondary hover:text-deep-navy font-label text-label-sm">Weekly</button>
+              <button type="button" data-chart-group="monthly" class="min-h-[36px] px-2.5 rounded-md text-on-surface-secondary hover:text-deep-navy font-label text-label-sm">Monthly</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend & Active Point Readout -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-sm py-2 rounded-lg bg-surface border border-outline">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-deep-navy">
+              <span class="w-3 h-1 rounded-full bg-primary inline-block"></span> Instagram (@velnix.studio)
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-deep-navy">
+              <span class="w-3 h-1 rounded-full bg-secondary-blue inline-block"></span> LinkedIn (@acme-cloud)
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-deep-navy">
+              <span class="w-3 h-1 rounded-full bg-deep-navy inline-block"></span> Facebook (Nova Retail · Dashed = Sync Gap)
+            </span>
+          </div>
+          <span id="chart-hover-readout" data-design-text-token="label-sm" class="font-label text-label-sm text-primary-hover">
+            Select or hover a point to inspect interval metrics
+          </span>
+        </div>
+
+        <!-- Responsive SVG Chart -->
+        <figure class="w-full overflow-x-auto">
+          <div id="performance-chart-container" class="min-w-[560px]"></div>
+          <figcaption class="sr-only">Line chart comparing Reach, Impressions, Engagement, and Engagement Rate across Instagram, LinkedIn, and Facebook over the selected reporting period.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 4. PLATFORM PERFORMANCE COMPARISON -->
+      <section aria-label="Platform performance" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Platform Performance</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Per-account breakdown for the same reporting period. Unavailable platform metrics are marked explicitly rather than zeroed.
+            </p>
+          </div>
+          <span data-design-text-token="label-sm" class="self-start sm:self-auto rounded-full bg-surface-card border border-outline px-gutter-sm py-1 font-label text-label-sm text-on-surface-secondary whitespace-nowrap shrink-0">3 Connected Accounts</span>
+        </div>
+
+        <div id="platform-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- 5. ENGAGEMENT BREAKDOWN & CONTENT FORMAT PERFORMANCE -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+        <!-- Engagement Breakdown -->
+        <section aria-label="Engagement breakdown" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Engagement Breakdown</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                Normalized interaction categories. Platform-specific metrics note their account scope.
+              </p>
+            </div>
+            <span class="self-start sm:self-auto rounded px-2 py-0.5 bg-light-blue text-primary-hover font-label text-label-sm whitespace-nowrap shrink-0">3,420 Total</span>
+          </div>
+          <div id="engagement-breakdown-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Content Format Performance -->
+        <section aria-label="Content format performance" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy truncate">Content Format Performance</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                Average engagement rate and publishing volume across active content formats.
+              </p>
+            </div>
+            <span class="self-start sm:self-auto rounded px-2 py-0.5 bg-surface border border-outline text-on-surface-secondary font-label text-label-sm whitespace-nowrap shrink-0">18 Published Posts</span>
+          </div>
+          <div id="format-performance-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+      </div>
+
+      <!-- 6. TOP-PERFORMING CONTENT -->
+      <section aria-label="Top-performing content" class="bg-surface-card border border-outline rounded-xl overflow-hidden flex flex-col">
+        <div class="p-gutter-lg border-b border-outline flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Top-Performing Content</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Ranked strictly by the selected metric within the active reporting window.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <label for="sort-content" class="sr-only">Sort content by</label>
+            <select id="sort-content" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="reach">Sort: Highest Reach</option>
+              <option value="engagement">Sort: Highest Engagement</option>
+              <option value="rate">Sort: Highest Engagement Rate</option>
+              <option value="impressions">Sort: Most Impressions</option>
+              <option value="recent">Sort: Most Recent</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Desktop Table -->
+        <div id="top-content-table-wrap" class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline bg-surface">
+                <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Content</th>
+                <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Platform &amp; Brand</th>
+                <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary">Published</th>
+                <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary text-right">Reach</th>
+                <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary text-right">Impressions</th>
+                <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary text-right">Engagement</th>
+                <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary text-right">Eng. Rate</th>
+                <th data-design-text-token="label-sm" class="py-3 px-3 font-label text-label-sm text-on-surface-secondary text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="top-content-tbody" class="divide-y divide-outline"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Cards -->
+        <div id="top-content-mobile" class="md:hidden p-gutter-md flex flex-col gap-gutter-sm"></div>
+
+        <!-- Empty Filter State -->
+        <div id="top-content-empty" hidden class="p-gutter-xl text-center flex flex-col items-center justify-center gap-gutter-sm">
+          <span class="w-12 h-12 rounded-full bg-light-blue text-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+          </span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-navy">No content metrics match these filters.</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary max-w-md">
+            Adjust your platform, brand, or format filters to inspect available performance snapshots.
+          </p>
+          <button id="reset-empty-filters" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm">Clear All Filters</button>
+        </div>
+      </section>
+
+      <!-- 7. AI PERFORMANCE INSIGHTS & AUDIENCE INSIGHTS -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+        <!-- AI Performance Insights (2 cols) -->
+        <section aria-label="AI performance insights" class="lg:col-span-2 bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">AI Performance Insights</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+                Turn performance data into practical recommendations. Measured facts are separated from AI interpretation.
+              </p>
+            </div>
+            <span class="self-start sm:self-auto rounded-full bg-light-blue px-gutter-sm py-1 font-label text-label-sm text-primary-hover whitespace-nowrap shrink-0">Evidence-Based</span>
+          </div>
+          <div id="ai-insights-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Audience Insights (1 col) -->
+        <section aria-label="Audience insights" class="bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Audience Insights</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-secondary">
+              Aggregated platform-reported growth and top regions where supported.
+            </p>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-surface border border-outline flex items-center justify-between gap-2">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Net Follower Change (IG + LI)</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">+412</span>
+            </div>
+            <span class="rounded px-2 py-0.5 bg-success-soft text-success font-label text-label-sm">+3.1%</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-navy truncate">Top Regions (Instagram &amp; LinkedIn)</span>
+            <div class="flex flex-col gap-2.5">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-sm"><span class="text-deep-navy">United States</span><span class="font-label text-deep-navy">44%</span></div>
+                <div class="h-2 rounded-full bg-surface-secondary overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 44%"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-sm"><span class="text-deep-navy">United Kingdom</span><span class="font-label text-deep-navy">18%</span></div>
+                <div class="h-2 rounded-full bg-surface-secondary overflow-hidden"><div class="h-full bg-secondary-blue rounded-full" style="width: 18%"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-sm"><span class="text-deep-navy">Canada</span><span class="font-label text-deep-navy">12%</span></div>
+                <div class="h-2 rounded-full bg-surface-secondary overflow-hidden"><div class="h-full bg-secondary-blue rounded-full" style="width: 12%"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-sm"><span class="text-deep-navy">Germany</span><span class="font-label text-deep-navy">9%</span></div>
+                <div class="h-2 rounded-full bg-surface-secondary overflow-hidden"><div class="h-full bg-deep-navy rounded-full" style="width: 9%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex items-start gap-2 mt-auto">
+            <span class="material-symbols-outlined text-body-md text-on-surface-secondary shrink-0" aria-hidden="true">shield</span>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">
+              Facebook audience demographics unavailable (sync paused). Only aggregated platform-reported totals are displayed.
+            </p>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       DETAIL DRAWER (Content Performance & Source Attribution)
+       ===================================================================== -->
+  <div id="detail-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-lg bg-surface-card h-full border-l border-outline flex flex-col justify-between overflow-y-auto">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2 pb-gutter-sm border-b border-outline">
+          <div class="flex flex-col gap-1 min-w-0">
+            <span id="drawer-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm text-primary-hover">Performance Snapshot</span>
+            <h2 id="drawer-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy truncate">Content Details</h2>
+          </div>
+          <button id="close-drawer-btn" type="button" aria-label="Close details" class="w-10 h-10 rounded border border-outline inline-flex items-center justify-center text-on-surface-secondary hover:text-deep-navy shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="drawer-body" class="flex flex-col gap-gutter-md"></div>
+      </div>
+      <div class="p-gutter-md border-t border-outline bg-surface flex items-center justify-end gap-gutter-sm">
+        <a id="drawer-studio-link" href="/content-studio" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center font-label text-label-sm">Open in Content Studio</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       EXPORT REPORT MODAL
+       ===================================================================== -->
+  <div id="export-modal-backdrop" hidden class="fixed inset-0 z-50 bg-deep-navy/40 flex items-center justify-center p-gutter-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="export-modal-title" class="w-full max-w-md bg-surface-card border border-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="export-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-deep-navy">Export Analytics Report</h2>
+        <button id="close-export-btn" type="button" aria-label="Close export dialog" class="w-9 h-9 rounded border border-outline inline-flex items-center justify-center text-on-surface-secondary hover:text-deep-navy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Format</span>
+          <select id="export-format-select" class="h-10 rounded border border-outline bg-surface px-3 text-body-sm text-on-surface">
+            <option value="CSV">CSV (Normalized Metrics Table)</option>
+            <option value="PDF">PDF (Executive Summary &amp; Charts)</option>
+          </select>
+        </label>
+        <div class="flex flex-col gap-1.5 pt-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-secondary">Include Sections</span>
+          <label class="inline-flex items-center gap-2 text-body-sm text-deep-navy">
+            <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> Platform Performance &amp; KPIs
+          </label>
+          <label class="inline-flex items-center gap-2 text-body-sm text-deep-navy">
+            <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> Top-Performing Content
+          </label>
+          <label class="inline-flex items-center gap-2 text-body-sm text-deep-navy">
+            <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary"> Evidence-Based AI Insights
+          </label>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-2 border-t border-outline">
+        <button id="cancel-export-btn" type="button" class="min-h-[40px] px-gutter-md rounded border border-outline bg-surface text-deep-navy font-label text-label-sm">Cancel</button>
+        <button id="confirm-export-btn" type="button" class="min-h-[40px] px-gutter-md rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm">Generate Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 bg-deep-navy text-on-deep-navy px-gutter-md py-3 rounded-lg border border-outline flex items-center gap-2">
+    <span class="material-symbols-outlined text-title-md text-secondary-blue" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md">Report ready</span>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar Mobile & Collapse
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+        });
+      }
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-[72px]');
+          sidebar.classList.toggle('w-[248px]', !isCollapsed);
+          sidebar.querySelectorAll('[data-sidebar-text]').forEach((el) => {
+            el.hidden = isCollapsed;
+          });
+        });
+      }
+
+      // Toast
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastBanner.hidden = true; }, 3200);
+      }
+
+      // Data
+      const platformData = [
+        {
+          id: 'Instagram',
+          account: '@velnix.studio',
+          brand: 'Velnix Studio',
+          freshness: 'Up to Date',
+          freshnessTone: 'bg-success-soft text-success',
+          reach: '22.4K',
+          impressions: '41.2K',
+          engagement: '1,980',
+          rate: '4.81%',
+          posts: 7,
+          period: 'Nov 19 – Dec 18',
+          note: 'Includes Reels & Carousels. Directly reported via Meta Graph API.',
+          spark: [28, 34, 31, 42, 46, 52, 58]
+        },
+        {
+          id: 'LinkedIn',
+          account: '@acme-cloud',
+          brand: 'Acme Cloud',
+          freshness: 'Up to Date',
+          freshnessTone: 'bg-success-soft text-success',
+          reach: '16.9K',
+          impressions: '29.8K',
+          engagement: '1,090',
+          rate: '3.66%',
+          posts: 6,
+          period: 'Nov 19 – Dec 18',
+          note: 'Saves metric unavailable from LinkedIn Organization API.',
+          spark: [22, 25, 29, 30, 35, 39, 44]
+        },
+        {
+          id: 'Facebook',
+          account: 'Nova Retail Page',
+          brand: 'Nova Retail',
+          freshness: 'Partial Data',
+          freshnessTone: 'bg-warning-soft text-warning',
+          reach: '8.9K',
+          impressions: '13.6K',
+          engagement: '350',
+          rate: '2.57%',
+          posts: 5,
+          period: 'Nov 19 – Dec 15',
+          note: 'Sync paused Dec 16 (OAuth expired). Figures exclude Dec 16–18.',
+          spark: [19, 18, 21, 16, 15, null, null]
+        }
+      ];
+
+      const engagementBreakdown = [
+        { label: 'Likes / Reactions', value: 1840, pct: 53.8, scope: 'All 3 platforms (Normalized)' },
+        { label: 'Shares / Reposts', value: 580, pct: 17.0, scope: 'All 3 platforms (Normalized)' },
+        { label: 'Comments', value: 490, pct: 14.3, scope: 'All 3 platforms (Normalized)' },
+        { label: 'Link Clicks', value: 310, pct: 9.1, scope: 'LinkedIn & Facebook only' },
+        { label: 'Saves', value: 200, pct: 5.8, scope: 'Instagram only (Unavailable on LI/FB)' }
+      ];
+
+      const formatPerformance = [
+        { format: 'Video / Reel', posts: 5, rate: '5.12%', avgEng: 268, width: 88 },
+        { format: 'Carousel', posts: 6, rate: '4.24%', avgEng: 214, width: 74 },
+        { format: 'Single Image', posts: 5, rate: '2.95%', avgEng: 112, width: 50 },
+        { format: 'Text Post', posts: 2, rate: '2.30%', avgEng: 78, width: 38 }
+      ];
+
+      const topContent = [
+        {
+          id: 'cnt_101',
+          title: 'Design System Token Reel',
+          brand: 'Velnix Studio',
+          platform: 'Instagram',
+          account: '@velnix.studio',
+          format: 'Video / Reel',
+          published: 'Dec 15, 2026',
+          reach: 9400,
+          impressions: 16200,
+          engagement: 890,
+          rate: 5.49,
+          thumb: 'video',
+          sourceUrl: 'https://instagram.com/p/demo-101',
+          notes: 'High watch-through completion on first 3 seconds.'
+        },
+        {
+          id: 'cnt_102',
+          title: 'Q4 Analytics Benchmarks',
+          brand: 'Acme Cloud',
+          platform: 'LinkedIn',
+          account: '@acme-cloud',
+          format: 'Carousel',
+          published: 'Dec 14, 2026',
+          reach: 7100,
+          impressions: 12800,
+          engagement: 540,
+          rate: 4.22,
+          thumb: 'carousel',
+          sourceUrl: 'https://linkedin.com/feed/update/demo-102',
+          notes: 'Strong repost velocity among B2B marketing leads.'
+        },
+        {
+          id: 'cnt_103',
+          title: 'AI Workflow Automation Guide',
+          brand: 'Velnix Studio',
+          platform: 'Instagram',
+          account: '@velnix.studio',
+          format: 'Carousel',
+          published: 'Dec 10, 2026',
+          reach: 6200,
+          impressions: 10900,
+          engagement: 470,
+          rate: 4.31,
+          thumb: 'carousel',
+          sourceUrl: 'https://instagram.com/p/demo-103',
+          notes: '112 Saves recorded via Instagram Graph API.'
+        },
+        {
+          id: 'cnt_104',
+          title: 'Enterprise Brand Governance',
+          brand: 'Acme Cloud',
+          platform: 'LinkedIn',
+          account: '@acme-cloud',
+          format: 'Single Image',
+          published: 'Dec 06, 2026',
+          reach: 4800,
+          impressions: 8400,
+          engagement: 295,
+          rate: 3.51,
+          thumb: 'image',
+          sourceUrl: 'https://linkedin.com/feed/update/demo-104',
+          notes: 'Consistent link clicks from workspace admins.'
+        },
+        {
+          id: 'cnt_105',
+          title: 'Winter Retail Lookbook Preview',
+          brand: 'Nova Retail',
+          platform: 'Facebook',
+          account: 'Nova Retail Page',
+          format: 'Single Image',
+          published: 'Dec 03, 2026',
+          reach: 3900,
+          impressions: 6100,
+          engagement: 170,
+          rate: 2.79,
+          thumb: 'image',
+          sourceUrl: null,
+          notes: 'Snapshot captured prior to Dec 16 Facebook OAuth expiration.'
+        }
+      ];
+
+      let aiInsights = [
+        {
+          id: 'ins_1',
+          type: 'Content Opportunity',
+          confidence: 'Moderate Confidence',
+          fact: 'Video / Reel posts averaged 5.12% engagement rate (n=5) vs. 2.95% for Single Image posts (n=5) during Nov 19 – Dec 18.',
+          interpretation: 'Short-form product walkthroughs appear to attract higher interaction per impression on Instagram.',
+          actionLabel: 'Create Content from Insight',
+          linkedContentId: 'cnt_101'
+        },
+        {
+          id: 'ins_2',
+          type: 'Platform Observation',
+          confidence: 'High Confidence',
+          fact: 'LinkedIn (@acme-cloud) recorded 1,090 normalized engagements across 6 posts (+16.2% vs. prior 30-day window).',
+          interpretation: 'Carousel benchmarks drove 49% of total LinkedIn engagements in this period.',
+          actionLabel: 'Create Content from Insight',
+          linkedContentId: 'cnt_102'
+        },
+        {
+          id: 'ins_3',
+          type: 'Data Limitation Notice',
+          confidence: 'Action Required',
+          fact: 'Facebook (Nova Retail Page) has no new snapshots after Dec 15 due to expired OAuth authorization.',
+          interpretation: 'Reauthorize the Facebook account in Social Accounts before comparing December totals.',
+          actionLabel: 'Create Content from Insight',
+          linkedContentId: 'cnt_105'
+        }
+      ];
+
+      const chartSeries = {
+        reach: {
+          unit: '',
+          labels: ['Nov 20', 'Nov 25', 'Nov 30', 'Dec 05', 'Dec 10', 'Dec 15', 'Dec 18'],
+          ig: [2400, 2900, 2700, 3400, 3600, 4100, 4300],
+          li: [1800, 2000, 2300, 2400, 2700, 2900, 3100],
+          fb: [1500, 1400, 1600, 1300, 1450, 1250, null]
+        },
+        impressions: {
+          unit: '',
+          labels: ['Nov 20', 'Nov 25', 'Nov 30', 'Dec 05', 'Dec 10', 'Dec 15', 'Dec 18'],
+          ig: [4200, 5100, 4800, 6200, 6500, 7200, 7600],
+          li: [3100, 3500, 4000, 4200, 4700, 5100, 5400],
+          fb: [2200, 2100, 2400, 2000, 2200, 1900, null]
+        },
+        engagement: {
+          unit: '',
+          labels: ['Nov 20', 'Nov 25', 'Nov 30', 'Dec 05', 'Dec 10', 'Dec 15', 'Dec 18'],
+          ig: [190, 240, 220, 290, 310, 360, 380],
+          li: [110, 130, 150, 160, 175, 190, 205],
+          fb: [62, 58, 65, 52, 59, 48, null]
+        },
+        rate: {
+          unit: '%',
+          labels: ['Nov 20', 'Nov 25', 'Nov 30', 'Dec 05', 'Dec 10', 'Dec 15', 'Dec 18'],
+          ig: [4.5, 4.7, 4.6, 4.7, 4.8, 5.0, 5.0],
+          li: [3.5, 3.7, 3.7, 3.8, 3.7, 3.7, 3.8],
+          fb: [2.8, 2.7, 2.7, 2.6, 2.7, 2.5, null]
+        }
+      };
+
+      let state = {
+        range: '30d',
+        platform: 'all',
+        brand: 'all',
+        format: 'all',
+        search: '',
+        sortBy: 'reach',
+        chartMetric: 'reach',
+        chartGroup: 'daily'
+      };
+
+      function getThumbSVG(kind) {
+        if (kind === 'video') {
+          return `<svg viewBox="0 0 120 72" class="w-full h-full object-cover" aria-hidden="true">
+            <rect width="120" height="72" fill="#102A56"/>
+            <circle cx="60" cy="36" r="14" fill="#155EEF"/>
+            <polygon points="56,30 68,36 56,42" fill="#FFFFFF"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 120 72" class="w-full h-full object-cover" aria-hidden="true">
+          <rect width="120" height="72" fill="#EFF6FF"/>
+          <rect x="14" y="12" width="92" height="48" rx="6" fill="#FFFFFF" stroke="#E5EAF2"/>
+          <rect x="24" y="22" width="44" height="6" rx="3" fill="#102A56"/>
+          <rect x="24" y="34" width="64" height="5" rx="2.5" fill="#627188"/>
+          <rect x="24" y="45" width="32" height="8" rx="3" fill="#155EEF"/>
+        </svg>`;
+      }
+
+      function getPlatformLogo(platform) {
+        if (platform === 'Instagram') {
+          return `<span class="w-9 h-9 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </span>`;
+        }
+        if (platform === 'LinkedIn') {
+          return `<span class="w-9 h-9 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 8.5H3.5V20H6.5V8.5ZM5 3.5C4 3.5 3.2 4.3 3.2 5.3C3.2 6.3 4 7.1 5 7.1C6 7.1 6.8 6.3 6.8 5.3C6.8 4.3 6 3.5 5 3.5ZM20.5 13.5C20.5 10.3 18.8 8.3 15.9 8.3C14.1 8.3 13 9.3 12.5 10.1V8.5H9.6V20H12.6V13.9C12.6 12.3 13.5 11.2 14.9 11.2C16.3 11.2 17.5 12.1 17.5 13.9V20H20.5V13.5Z"/></svg>
+          </span>`;
+        }
+        return `<span class="w-9 h-9 rounded-lg bg-light-blue text-primary inline-flex items-center justify-center shrink-0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"/></svg>
+        </span>`;
+      }
+
+      function renderChart() {
+        const series = chartSeries[state.chartMetric];
+        const w = 780, h = 240, padL = 52, padR = 24, padT = 20, padB = 34;
+        const innerW = w - padL - padR;
+        const innerH = h - padT - padB;
+
+        const allVals = [...series.ig, ...series.li, ...series.fb].filter((v) => v !== null);
+        const maxVal = Math.max(...allVals) * 1.12;
+        const xFor = (i) => padL + (i / (series.labels.length - 1)) * innerW;
+        const yFor = (v) => padT + innerH - (v / maxVal) * innerH;
+
+        function buildPath(arr) {
+          let d = '';
+          arr.forEach((v, i) => {
+            if (v === null) return;
+            const cmd = (i === 0 || arr[i - 1] === null) ? 'M' : 'L';
+            d += `${cmd}${xFor(i).toFixed(1)},${yFor(v).toFixed(1)} `;
+          });
+          return d.trim();
+        }
+
+        // Grid lines
+        let grid = '';
+        for (let g = 0; g <= 4; g++) {
+          const val = (maxVal * (g / 4));
+          const y = yFor(val);
+          const label = state.chartMetric === 'rate'
+            ? val.toFixed(1) + '%'
+            : (val >= 1000 ? (val / 1000).toFixed(1) + 'K' : Math.round(val));
+          grid += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E5EAF2" stroke-width="1"/>`;
+          grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#627188" font-size="11" font-family="Inter, sans-serif">${label}</text>`;
+        }
+
+        // X labels
+        let xLabels = series.labels.map((lbl, i) =>
+          `<text x="${xFor(i)}" y="${h - 8}" text-anchor="middle" fill="#627188" font-size="11" font-family="Inter, sans-serif">${lbl}</text>`
+        ).join('');
+
+        // Dashed gap for Facebook last point
+        const fbGap = `<line x1="${xFor(5)}" y1="${yFor(series.fb[5])}" x2="${xFor(6)}" y2="${yFor(series.fb[5])}" stroke="#102A56" stroke-width="2" stroke-dasharray="4 4" opacity="0.5"/>`;
+
+        // Interactive circles
+        let dots = '';
+        series.labels.forEach((lbl, i) => {
+          const igV = series.ig[i], liV = series.li[i], fbV = series.fb[i];
+          const fmt = (v) => v === null ? 'Unavailable' : (state.chartMetric === 'rate' ? v + '%' : v.toLocaleString());
+          const readout = `${lbl} — IG: ${fmt(igV)} · LI: ${fmt(liV)} · FB: ${fmt(fbV)}`;
+          if (state.platform === 'all' || state.platform === 'Instagram') {
+            dots += `<circle cx="${xFor(i)}" cy="${yFor(igV)}" r="4.5" fill="#155EEF" stroke="#FFFFFF" stroke-width="1.5" class="cursor-pointer" data-readout="${readout}"/>`;
+          }
+          if (state.platform === 'all' || state.platform === 'LinkedIn') {
+            dots += `<circle cx="${xFor(i)}" cy="${yFor(liV)}" r="4.5" fill="#3978F6" stroke="#FFFFFF" stroke-width="1.5" class="cursor-pointer" data-readout="${readout}"/>`;
+          }
+          if ((state.platform === 'all' || state.platform === 'Facebook') && fbV !== null) {
+            dots += `<circle cx="${xFor(i)}" cy="${yFor(fbV)}" r="4.5" fill="#102A56" stroke="#FFFFFF" stroke-width="1.5" class="cursor-pointer" data-readout="${readout}"/>`;
+          }
+        });
+
+        const showIg = state.platform === 'all' || state.platform === 'Instagram';
+        const showLi = state.platform === 'all' || state.platform === 'LinkedIn';
+        const showFb = state.platform === 'all' || state.platform === 'Facebook';
+
+        document.getElementById('performance-chart-container').innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto" role="img" aria-label="Performance overview line chart">
+            ${grid}
+            ${xLabels}
+            ${showFb ? fbGap : ''}
+            ${showFb ? `<path d="${buildPath(series.fb)}" fill="none" stroke="#102A56" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+            ${showLi ? `<path d="${buildPath(series.li)}" fill="none" stroke="#3978F6" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+            ${showIg ? `<path d="${buildPath(series.ig)}" fill="none" stroke="#155EEF" stroke-width="2.5" stroke-linecap="round"/>` : ''}
+            ${dots}
+          </svg>
+        `;
+
+        document.querySelectorAll('[data-readout]').forEach((el) => {
+          el.addEventListener('mouseenter', () => {
+            document.getElementById('chart-hover-readout').textContent = el.dataset.readout;
+          });
+          el.addEventListener('click', () => {
+            document.getElementById('chart-hover-readout').textContent = el.dataset.readout;
+          });
+        });
+      }
+
+      function renderPlatforms() {
+        const list = platformData.filter((p) => {
+          if (state.platform !== 'all' && p.id !== state.platform) return false;
+          if (state.brand !== 'all' && p.brand !== state.brand) return false;
+          return true;
+        });
+
+        document.getElementById('platform-cards-grid').innerHTML = list.map((p) => {
+          const pts = p.spark.map((v, i) => v === null ? null : `${i * 22 + 4},${34 - (v / 62) * 28}`).filter(Boolean).join(' ');
+          return `
+            <article class="bg-surface-card border border-outline rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  ${getPlatformLogo(p.id)}
+                  <div class="flex flex-col min-w-0">
+                    <h3 class="font-title text-title-md text-deep-navy truncate">${p.id}</h3>
+                    <span class="font-body text-body-sm text-on-surface-secondary truncate">${p.account} · ${p.brand}</span>
+                  </div>
+                </div>
+                <span class="rounded px-2 py-0.5 font-label text-label-sm shrink-0 ${p.freshnessTone}">${p.freshness}</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div class="p-2 rounded bg-surface border border-outline">
+                  <span class="block font-label text-label-sm text-on-surface-secondary">Reach</span>
+                  <span class="font-title text-title-md text-deep-navy">${p.reach}</span>
+                </div>
+                <div class="p-2 rounded bg-surface border border-outline">
+                  <span class="block font-label text-label-sm text-on-surface-secondary">Impressions</span>
+                  <span class="font-title text-title-md text-deep-navy">${p.impressions}</span>
+                </div>
+                <div class="p-2 rounded bg-surface border border-outline">
+                  <span class="block font-label text-label-sm text-on-surface-secondary">Engagement</span>
+                  <span class="font-title text-title-md text-deep-navy">${p.engagement}</span>
+                </div>
+                <div class="p-2 rounded bg-surface border border-outline">
+                  <span class="block font-label text-label-sm text-on-surface-secondary">Eng. Rate</span>
+                  <span class="font-title text-title-md text-deep-navy">${p.rate}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="font-label text-label-sm text-on-surface-secondary">${p.posts} posts · ${p.period}</span>
+                <svg viewBox="0 0 140 38" class="w-24 h-7 shrink-0" aria-hidden="true">
+                  <polyline fill="none" stroke="#155EEF" stroke-width="2" stroke-linecap="round" points="${pts}"/>
+                </svg>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-secondary border-t border-outline pt-2">${p.note}</p>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderBreakdowns() {
+        document.getElementById('engagement-breakdown-list').innerHTML = engagementBreakdown.map((item) => `
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-deep-navy">${item.label}</span>
+              <span class="font-label text-label-sm text-deep-navy">${item.value.toLocaleString()} (${item.pct}%)</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-surface-secondary overflow-hidden">
+              <div class="h-full bg-primary rounded-full" style="width: ${item.pct}%"></div>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-secondary">${item.scope}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('format-performance-list').innerHTML = formatPerformance.map((f) => `
+          <div class="p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-deep-navy">${f.format}</span>
+              <span class="font-label text-label-sm text-primary-hover">${f.rate} avg. rate · ${f.posts} posts</span>
+            </div>
+            <div class="h-2 rounded-full bg-surface-secondary overflow-hidden">
+              <div class="h-full bg-secondary-blue rounded-full" style="width: ${f.width}%"></div>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-secondary">Avg. ${f.avgEng} normalized engagements per post</span>
+          </div>
+        `).join('');
+      }
+
+      function renderTopContent() {
+        const q = state.search.trim().toLowerCase();
+        let list = topContent.filter((c) => {
+          if (state.platform !== 'all' && c.platform !== state.platform) return false;
+          if (state.brand !== 'all' && c.brand !== state.brand) return false;
+          if (state.format !== 'all' && c.format !== state.format) return false;
+          if (q && !`${c.title} ${c.brand} ${c.platform} ${c.format}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sortBy === 'engagement') return b.engagement - a.engagement;
+          if (state.sortBy === 'rate') return b.rate - a.rate;
+          if (state.sortBy === 'impressions') return b.impressions - a.impressions;
+          if (state.sortBy === 'recent') return b.published.localeCompare(a.published);
+          return b.reach - a.reach;
+        });
+
+        const tableWrap = document.getElementById('top-content-table-wrap');
+        const mobileWrap = document.getElementById('top-content-mobile');
+        const emptyWrap = document.getElementById('top-content-empty');
+
+        if (list.length === 0) {
+          tableWrap.className = 'hidden';
+          mobileWrap.className = 'hidden';
+          emptyWrap.hidden = false;
+          return;
+        }
+
+        tableWrap.className = 'hidden md:block overflow-x-auto';
+        mobileWrap.className = 'md:hidden p-gutter-md flex flex-col gap-gutter-sm';
+        emptyWrap.hidden = true;
+
+        document.getElementById('top-content-tbody').innerHTML = list.map((c) => `
+          <tr class="hover:bg-surface/70 transition-colors">
+            <td class="py-3 px-3 max-w-[230px]">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-11 h-7 rounded border border-outline overflow-hidden shrink-0">${getThumbSVG(c.thumb)}</div>
+                <div class="flex flex-col min-w-0">
+                  <button type="button" data-open-content="${c.id}" class="text-left font-label text-label-md text-deep-navy hover:text-primary truncate">${c.title}</button>
+                  <span class="font-body text-body-sm text-on-surface-secondary truncate">${c.format}</span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-deep-navy">${c.platform}</span>
+                <span class="font-body text-body-sm text-on-surface-secondary">${c.brand}</span>
+              </div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap font-body text-body-sm text-on-surface-secondary">${c.published}</td>
+            <td class="py-3 px-3 whitespace-nowrap text-right font-label text-label-sm text-deep-navy">${c.reach.toLocaleString()}</td>
+            <td class="py-3 px-3 whitespace-nowrap text-right font-body text-body-sm text-on-surface-secondary">${c.impressions.toLocaleString()}</td>
+            <td class="py-3 px-3 whitespace-nowrap text-right font-label text-label-sm text-deep-navy">${c.engagement.toLocaleString()}</td>
+            <td class="py-3 px-3 whitespace-nowrap text-right">
+              <span class="rounded px-2 py-0.5 bg-light-blue text-primary-hover font-label text-label-sm">${c.rate.toFixed(2)}%</span>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap text-right">
+              <button type="button" data-open-content="${c.id}" class="min-h-[40px] px-2.5 rounded border border-outline bg-surface text-deep-navy hover:bg-surface-card font-label text-label-sm">Details</button>
+            </td>
+          </tr>
+        `).join('');
+
+        mobileWrap.innerHTML = list.map((c) => `
+          <article class="p-gutter-md rounded-xl border border-outline bg-surface flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <button type="button" data-open-content="${c.id}" class="text-left font-title text-title-md text-deep-navy hover:text-primary truncate min-w-0">${c.title}</button>
+              <span class="rounded px-2 py-0.5 bg-light-blue text-primary-hover font-label text-label-sm shrink-0">${c.rate.toFixed(2)}%</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-secondary">${c.platform} · ${c.brand} · ${c.format}</span>
+            <span class="font-label text-label-sm text-deep-navy">Reach: ${c.reach.toLocaleString()} · Eng: ${c.engagement.toLocaleString()}</span>
+            <div class="pt-1">
+              <button type="button" data-open-content="${c.id}" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy font-label text-label-sm">Performance Details</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderInsights() {
+        document.getElementById('ai-insights-list').innerHTML = aiInsights.map((ins) => `
+          <article class="p-gutter-md rounded-xl border border-outline bg-surface flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-title text-title-md text-deep-navy">${ins.type}</span>
+              <span class="rounded px-2 py-0.5 bg-surface-card border border-outline text-on-surface-secondary font-label text-label-sm">${ins.confidence}</span>
+            </div>
+            <p class="font-body text-body-sm text-deep-navy"><strong class="font-label">Measured fact:</strong> ${ins.fact}</p>
+            <p class="font-body text-body-sm text-on-surface-secondary"><strong class="font-label text-deep-navy">Interpretation:</strong> ${ins.interpretation}</p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" data-open-content="${ins.linkedContentId}" class="min-h-[40px] px-3 rounded border border-outline bg-surface-card text-deep-navy hover:bg-surface font-label text-label-sm">View Supporting Data</button>
+              <a href="/content-studio" class="min-h-[40px] px-3 rounded bg-primary hover:bg-primary-hover text-on-primary inline-flex items-center font-label text-label-sm">${ins.actionLabel}</a>
+              <button type="button" data-dismiss-insight="${ins.id}" class="min-h-[40px] px-3 rounded text-on-surface-secondary hover:text-deep-navy font-label text-label-sm">Dismiss</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // Drawer
+      const drawerBackdrop = document.getElementById('detail-drawer-backdrop');
+      function openContentDrawer(id) {
+        const c = topContent.find((x) => x.id === id);
+        if (!c) return;
+        document.getElementById('drawer-title').textContent = c.title;
+        document.getElementById('drawer-subtitle').textContent = `${c.platform} (${c.account}) · ${c.brand}`;
+        document.getElementById('drawer-body').innerHTML = `
+          <div class="w-full h-36 rounded-lg border border-outline overflow-hidden">${getThumbSVG(c.thumb)}</div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-3 rounded-lg bg-surface border border-outline">
+              <span class="block font-label text-label-sm text-on-surface-secondary">Reach</span>
+              <span class="font-title text-title-lg text-deep-navy">${c.reach.toLocaleString()}</span>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline">
+              <span class="block font-label text-label-sm text-on-surface-secondary">Impressions</span>
+              <span class="font-title text-title-lg text-deep-navy">${c.impressions.toLocaleString()}</span>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline">
+              <span class="block font-label text-label-sm text-on-surface-secondary">Engagement</span>
+              <span class="font-title text-title-lg text-deep-navy">${c.engagement.toLocaleString()}</span>
+            </div>
+            <div class="p-3 rounded-lg bg-surface border border-outline">
+              <span class="block font-label text-label-sm text-on-surface-secondary">Engagement Rate</span>
+              <span class="font-title text-title-lg text-primary-hover">${c.rate.toFixed(2)}%</span>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg bg-surface border border-outline flex flex-col gap-1">
+            <span class="font-label text-label-sm text-deep-navy">Source &amp; Definition</span>
+            <p class="font-body text-body-sm text-on-surface-secondary">${c.notes}</p>
+            <span class="font-label text-label-sm text-on-surface-secondary">Formula: Normalized Engagements ÷ Platform Impressions</span>
+          </div>
+        `;
+        drawerBackdrop.hidden = false;
+      }
+
+      document.getElementById('close-drawer-btn').addEventListener('click', () => { drawerBackdrop.hidden = true; });
+      drawerBackdrop.addEventListener('click', (e) => { if (e.target === drawerBackdrop) drawerBackdrop.hidden = true; });
+
+      // Export Modal
+      const exportBackdrop = document.getElementById('export-modal-backdrop');
+      document.getElementById('open-export-btn').addEventListener('click', () => { exportBackdrop.hidden = false; });
+      document.getElementById('close-export-btn').addEventListener('click', () => { exportBackdrop.hidden = true; });
+      document.getElementById('cancel-export-btn').addEventListener('click', () => { exportBackdrop.hidden = true; });
+      document.getElementById('confirm-export-btn').addEventListener('click', () => {
+        const fmt = document.getElementById('export-format-select').value;
+        exportBackdrop.hidden = true;
+        showToast(`${fmt} analytics report generated`);
+      });
+
+      // Delegated clicks
+      document.addEventListener('click', (e) => {
+        const openBtn = e.target.closest('[data-open-content]');
+        if (openBtn) openContentDrawer(openBtn.dataset.openContent);
+        const dismissBtn = e.target.closest('[data-dismiss-insight]');
+        if (dismissBtn) {
+          aiInsights = aiInsights.filter((i) => i.id !== dismissBtn.dataset.dismissInsight);
+          renderInsights();
+          showToast('Insight dismissed');
+        }
+      });
+
+      // Chart controls
+      document.querySelectorAll('[data-chart-metric]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.chartMetric = btn.dataset.chartMetric;
+          document.querySelectorAll('[data-chart-metric]').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'min-h-[36px] px-3 rounded-md bg-surface-card text-primary font-label text-label-sm border border-outline whitespace-nowrap'
+              : 'min-h-[36px] px-3 rounded-md text-on-surface-secondary hover:text-deep-navy font-label text-label-sm whitespace-nowrap';
+          });
+          renderChart();
+        });
+      });
+
+      document.querySelectorAll('[data-chart-group]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.chartGroup = btn.dataset.chartGroup;
+          document.querySelectorAll('[data-chart-group]').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'min-h-[36px] px-2.5 rounded-md bg-surface-card text-deep-navy font-label text-label-sm border border-outline'
+              : 'min-h-[36px] px-2.5 rounded-md text-on-surface-secondary hover:text-deep-navy font-label text-label-sm';
+          });
+          showToast(`Grouping updated to ${state.chartGroup}`);
+        });
+      });
+
+      // Filters
+      function applyAll() {
+        renderChart();
+        renderPlatforms();
+        renderTopContent();
+      }
+
+      document.getElementById('filter-range').addEventListener('change', (e) => {
+        state.range = e.target.value;
+        document.getElementById('custom-range-row').hidden = state.range !== 'custom';
+        applyAll();
+      });
+      document.getElementById('apply-custom-range').addEventListener('click', () => {
+        showToast('Custom reporting window applied');
+        applyAll();
+      });
+      document.getElementById('filter-platform').addEventListener('change', (e) => { state.platform = e.target.value; applyAll(); });
+      document.getElementById('filter-brand').addEventListener('change', (e) => { state.brand = e.target.value; applyAll(); });
+      document.getElementById('filter-format').addEventListener('change', (e) => { state.format = e.target.value; applyAll(); });
+      document.getElementById('sort-content').addEventListener('change', (e) => { state.sortBy = e.target.value; renderTopContent(); });
+      document.getElementById('global-search-input').addEventListener('input', (e) => { state.search = e.target.value; renderTopContent(); });
+
+      function resetAllFilters() {
+        state.platform = 'all';
+        state.brand = 'all';
+        state.format = 'all';
+        state.search = '';
+        document.getElementById('filter-platform').value = 'all';
+        document.getElementById('filter-brand').value = 'all';
+        document.getElementById('filter-format').value = 'all';
+        document.getElementById('global-search-input').value = '';
+        applyAll();
+      }
+      document.getElementById('clear-filters-btn').addEventListener('click', resetAllFilters);
+      document.getElementById('reset-empty-filters').addEventListener('click', resetAllFilters);
+      document.getElementById('refresh-data-btn').addEventListener('click', () => {
+        showToast('Analytics snapshots synchronized');
+      });
+
+      // Init
+      renderChart();
+      renderPlatforms();
+      renderBreakdowns();
+      renderTopContent();
+      renderInsights();
+    })();
+  </script>
+
+
+</body></html>
