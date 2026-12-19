@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOCIALYX — AI-Powered Social Media Content Intelligence &amp; Automation</title>
+    <meta
+      name="description"
+      content="Discover trends, create on-brand content, plan campaigns, publish across platforms, and understand performance—all from one intelligent workspace by Velnix Solutions."
+    />
+    <meta property="og:title" content="SOCIALYX — AI-Powered Social Media Content Intelligence &amp; Automation" />
+    <meta
+      property="og:description"
+      content="Discover trends, create on-brand content, plan campaigns, publish across platforms, and understand performance—all from one intelligent workspace by Velnix Solutions."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var pref = localStorage.getItem('socialyx_theme_preference') || 'light';
+          var isDark =
+            pref === 'dark' ||
+            (pref === 'system' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+          var accent = localStorage.getItem('socialyx_accent_color') || 'socialyx-blue';
+          var density = localStorage.getItem('socialyx_interface_density') || 'standard';
+          var motion = localStorage.getItem('socialyx_motion_preference') || 'enhanced';
+          var osReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          root.setAttribute('data-accent', accent);
+          root.setAttribute('data-density', density);
+          root.setAttribute('data-motion', (motion === 'reduced' || osReduced) ? 'reduced' : 'enhanced');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased selection:bg-light-blue selection:text-on-surface">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
